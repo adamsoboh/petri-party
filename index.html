@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Petri Party</title>
+<meta name="claude:search" content="Petri Party is a cartoon lab-themed study game for the MCAT, DAT, OAT, GRE and PA-CAT. Every correct answer hatches a smiling cartoon microbe in your Petri dish, and rarer answers grow rarer critters. Modes include Daily Culture, Unlimited, Flashcards, Review Misses, Progress, a searchable Lab Manual and Party Mode for friends, with a light and dark mode toggle. It resembles rare-answer trivia crossed with flashcards.">
+<script>try{const t=localStorage.getItem('pp-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="bank.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14111f);--ink:light-dark(#211a33,#f4f0ff);--dim:light-dark(#625a78,#bdb4d9);--card:light-dark(#ffffff,#1e1a2e);--surf:light-dark(#f6f3ff,#2a2540);--edge:light-dark(#211a33,#5f5585);--shadow:light-dark(#211a33,#05030b);--plate:light-dark(#ffffff,#2b2642);--agar:light-dark(#fff3c4,#352d58);
+--c1:#ffc21a;--c2:#7ed321;--c3:#36b9ff;--c4:#9b5cff;--c5:#ff4f9a;--go:#ff4f9a;
+--t0:light-dark(#8a8499,#958ead);--t1:light-dark(#9a6400,#ffd34d);--t2:light-dark(#3d8400,#9be84a);--t3:light-dark(#0a6fbf,#6fcbff);--t4:light-dark(#6b2fe0,#bd94ff);--t5:light-dark(#cc1464,#ff7ab4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.08;margin:0;letter-spacing:.2px}
+button,input,select{font:inherit;font-size:16px}
+button{cursor:pointer;border:3px solid var(--edge);border-radius:999px;min-height:46px;padding:0 20px;font-weight:900;background:var(--card);color:var(--ink);box-shadow:0 4px 0 var(--shadow);transition:transform .08s,box-shadow .08s}
+button:hover{transform:translateY(-1px);box-shadow:0 5px 0 var(--shadow)}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--shadow)}
+button.go{background:var(--go);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 2px 0 var(--shadow)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:4px solid var(--c3);outline-offset:3px}
+input,select{min-height:50px;border-radius:18px;border:3px solid var(--edge);background:var(--card);color:var(--ink);padding:0 16px;width:100%;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-bottom:3px solid var(--edge);background:var(--card)}
+header{max-width:1160px;margin:0 auto;padding:16px 16px 8px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:10px;align-items:center;color:inherit;text-decoration:none}
+.brand h1{font-size:clamp(32px,5vw,44px)}
+.brand h1 span{color:var(--c5)}
+.brand p{margin:0;color:var(--dim);font-size:14px;font-weight:700}
+.hright{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills button{min-height:38px;padding:0 13px;font-size:14px;box-shadow:0 3px 0 var(--shadow)}
+.pills button[aria-pressed=true]{background:var(--exc,var(--c1));color:#211a33}
+#theme{width:46px;padding:0;display:grid;place-items:center}
+#theme svg{width:24px;height:24px}
+nav{max-width:1160px;margin:0 auto;padding:6px 16px 16px;display:flex;gap:8px;overflow-x:auto}
+nav button{flex:none;min-height:42px;padding:0 16px;box-shadow:0 3px 0 var(--shadow)}
+nav button[aria-current=page]{background:var(--c1);color:#211a33}
+</style>
+<div class="top">
+<header>
+  <a class="brand" id="home" href="#">
+    <svg width="64" height="64" viewBox="-60 -60 120 120" aria-hidden="true"><g id="logo"></g></svg>
+    <div><h1><span>Petri</span> Party</h1><p>Grow a culture of right answers · MCAT, DAT, OAT, GRE &amp; PA-CAT</p></div>
+  </a>
+  <div class="hright">
+    <div class="pills" role="group" aria-label="Exams to study (pick any combination)">
+      <button data-ex="m" style="--exc:var(--c5)">MCAT</button><button data-ex="d" style="--exc:var(--c3)">DAT</button><button data-ex="o" style="--exc:var(--c2)">OAT</button><button data-ex="g" style="--exc:var(--c1)">GRE</button><button data-ex="a" style="--exc:var(--c4)">PA-CAT</button><button data-ex="all">All</button>
+    </div>
+    <button id="theme" aria-label="Switch to dark mode" title="Toggle dark mode"></button>
+  </div>
+</header>
+<nav aria-label="Modes">
+  <button data-v="home">Home</button>
+  <button data-v="daily">Daily Culture</button>
+  <button data-v="unlimited">Unlimited</button>
+  <button data-v="cards">Flashcards</button>
+  <button data-v="review">Review Misses</button>
+  <button data-v="party">Party Mode</button>
+  <button data-v="guide">Lab Manual</button>
+  <button data-v="progress">Progress</button>
+</nav>
+</div>
+
+<style>
+main{max-width:1160px;margin:0 auto;padding:24px 16px 40px;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:24px;align-items:start}
+body[data-view=home] main{grid-template-columns:minmax(0,1fr)}body[data-view=home] .side{display:none}
+@media(max-width:880px){main{grid-template-columns:minmax(0,1fr)}.side{display:none}}
+.card{background:var(--card);border:3px solid var(--edge);border-radius:30px;padding:clamp(18px,4vw,34px);box-shadow:0 7px 0 var(--shadow)}
+.side{position:sticky;top:16px;text-align:center;padding:20px}
+.dish{width:100%;height:auto;display:block}
+.side .cap{font-family:"Lilita One",sans-serif;font-size:30px;margin:8px 0 0}
+.side .sub{color:var(--dim);font-size:14px;margin:0;font-weight:700}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:center;margin-bottom:28px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.herodish{max-width:300px;margin:0 auto}}
+.herot{font-size:clamp(38px,6vw,60px)}
+.hero p{font-size:18px;color:var(--dim);font-weight:700;max-width:34em}
+.herodish{width:100%;height:auto;display:block}
+.bob{animation:bob 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+.new{animation:hatch .7s cubic-bezier(.3,1.7,.5,1) backwards;transform-box:fill-box;transform-origin:center}@keyframes hatch{from{transform:scale(0) rotate(-40deg)}}
+.tag{display:inline-block;font-size:13px;font-weight:900;padding:5px 13px;border-radius:99px;background:var(--surf);color:var(--ink);border:2px solid var(--edge)}
+.prompt{font-size:clamp(28px,4.6vw,44px);margin:14px 0 18px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.row>input{flex:1 1 220px}
+.bar{height:16px;border-radius:99px;background:var(--surf);overflow:hidden;margin:16px 0;border:3px solid var(--edge)}
+.bar i{display:block;height:100%;background:repeating-linear-gradient(-45deg,var(--c2) 0 12px,#9be84a 12px 24px);width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{font-size:14px;font-weight:800;padding:5px 13px;border-radius:99px;border:3px solid currentColor;background:var(--card)}
+.chip.me{background:currentColor}.chip.me b{color:var(--card)}
+.chip.dim{opacity:.55;border-style:dashed}
+.t0{color:var(--t0)}.t1{color:var(--t1)}.t2{color:var(--t2)}.t3{color:var(--t3)}.t4{color:var(--t4)}.t5{color:var(--t5)}
+.big{font-family:"Lilita One",sans-serif;font-size:clamp(44px,8vw,72px);line-height:1}
+.muted{color:var(--dim)}
+.legend{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0}
+.legend div{border-radius:20px;padding:8px 10px;background:var(--surf);border:2px solid var(--edge);font-size:13px;display:flex;gap:6px;align-items:center;font-weight:700}
+.legend b{display:block;font-size:14px;font-weight:900}
+.legend .critter{flex:none;width:40px;height:40px}
+@media(max-width:620px){.legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.note{border:3px solid var(--edge);border-left:10px solid var(--c2);padding:10px 14px;background:var(--surf);border-radius:16px;margin:12px 0;font-size:15px;font-weight:700}
+.squares{font-size:28px;letter-spacing:4px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}.stats div{background:var(--surf);border:2px solid var(--edge);border-radius:18px;padding:8px 12px;font-size:13px;color:var(--dim);font-weight:800}.stats b{display:block;font-size:26px;color:var(--ink);font-family:"Lilita One",sans-serif;font-weight:400}
+.shake{animation:shk .35s}@keyframes shk{25%{transform:translateX(-7px) rotate(-1deg)}75%{transform:translateX(7px) rotate(1deg)}}
+.sect{font-size:28px;margin:8px 0 4px}
+.exgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:16px 0 10px}
+@media(max-width:1000px){.exgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.exgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.excard{min-height:0}}
+.excard{display:flex;flex-direction:column;align-items:flex-start;text-align:start;gap:4px;padding:14px;border-radius:22px;font-weight:700;min-height:150px;position:relative;box-shadow:0 5px 0 var(--shadow)}
+.excard b{font-family:"Lilita One",sans-serif;font-weight:400;font-size:26px;line-height:1}.excard span{font-size:13px;color:var(--dim);line-height:1.35}.excard i{font-style:normal;font-size:13px;margin-top:auto;font-weight:900}
+.excard[aria-pressed=true]{background:color-mix(in srgb,var(--exc) 22%,var(--card))}
+.excard[aria-pressed=true]::after{content:"✓";position:absolute;top:10px;right:12px;width:28px;height:28px;border-radius:50%;background:var(--exc);border:3px solid var(--edge);color:#211a33;display:grid;place-items:center;font-size:14px;font-weight:900}
+.mix{font-size:17px;margin:6px 0 22px;font-weight:700}
+.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+@media(max-width:600px){.modes{grid-template-columns:repeat(2,minmax(0,1fr))}.mode{padding:12px}.mode p{font-size:13px}.mode .critter{width:44px;height:44px}}
+.mode{background:var(--surf);border:3px solid var(--edge);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:6px;box-shadow:0 5px 0 var(--shadow)}
+.mode .head{display:flex;align-items:center;gap:8px}.mode h3{font-size:24px}.mode p{margin:0 0 8px;color:var(--dim);font-size:14px;flex:1;font-weight:700}.mode button{align-self:flex-start}
+.how{padding-left:22px;color:var(--dim);font-weight:700}.how li{margin:4px 0}
+.settings{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 18px}.settings label{display:flex;flex-direction:column;gap:6px;color:var(--dim);font-size:14px;flex:1 1 200px;font-weight:800}
+.who{display:flex;align-items:center;gap:6px;font-size:.55em;margin-bottom:6px}
+.streak{color:var(--t5);font-weight:900}
+.pop{animation:pop .5s cubic-bezier(.3,1.7,.5,1);position:relative}@keyframes pop{0%{transform:scale(.5) rotate(-6deg);opacity:0}100%{transform:none;opacity:1}}
+.burst{position:absolute;left:50%;top:50%;pointer-events:none}.burst i{position:absolute;width:16px;height:16px;border-radius:50%;border:3px solid var(--edge);opacity:0;animation:bub 1s ease-out forwards}
+.burst i:nth-child(1){--x:-80px;--y:-50px;background:var(--c1)}.burst i:nth-child(2){--x:80px;--y:-55px;background:var(--c2)}.burst i:nth-child(3){--x:-40px;--y:-90px;background:var(--c3)}.burst i:nth-child(4){--x:45px;--y:-95px;background:var(--c4)}.burst i:nth-child(5){--x:-105px;--y:-15px;background:var(--c5)}.burst i:nth-child(6){--x:105px;--y:-20px;background:var(--c3)}.burst i:nth-child(7){--x:0px;--y:-105px;background:var(--c1)}.burst i:nth-child(8){--x:25px;--y:-45px;background:var(--c2)}
+@keyframes bub{0%{opacity:1;transform:translate(0,0) scale(.3)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.2)}}
+.milestone{font-size:19px;text-align:center}
+.flash{min-height:260px;display:flex;flex-direction:column;justify-content:center;background:var(--surf);border:3px dashed var(--edge);border-radius:26px;padding:22px;margin:12px 0}
+.kbd{font-size:13px;color:var(--dim);font-weight:700}.kbd b{border:2px solid var(--edge);border-radius:8px;padding:1px 6px;margin:0 2px;color:var(--ink)}
+.pr{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr) minmax(0,12em) auto;gap:6px 12px;align-items:center;padding:10px 0;border-bottom:2px dashed var(--surf)}
+.pr .muted{font-size:14px;font-weight:700}.pr button{min-height:38px;padding:0 14px;font-size:14px;box-shadow:0 3px 0 var(--shadow)}
+.track{height:18px;border-radius:99px;background:var(--surf);overflow:hidden;position:relative;border:2px solid var(--edge)}.track i{position:absolute;left:0;top:0;bottom:0;background:var(--c3)}.track i.acc{background:var(--c5);height:5px;top:auto}
+@media(max-width:600px){body[data-view=home] .pills{display:none}.brand p{display:none}nav{flex-wrap:wrap;overflow:visible}nav button{min-height:40px;padding:0 12px;font-size:14px}.pr{grid-template-columns:minmax(0,1fr) auto}.pr .track{grid-column:1/-1}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.toast{padding:12px 16px;border-radius:18px;background:color-mix(in srgb,var(--c5) 16%,var(--card));border:3px solid var(--edge);margin:10px 0;font-weight:800}
+.toast.ok{background:color-mix(in srgb,var(--c2) 22%,var(--card))}
+.pl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;margin:8px 0}
+.pl .critter{width:48px;height:48px}
+.fishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px;margin-bottom:18px}
+.fish{text-align:center;border-radius:22px;padding:6px 4px 10px;background:var(--surf);border:3px solid var(--edge);font-size:14px;font-weight:900}
+.fish.now{background:color-mix(in srgb,var(--c1) 30%,var(--card));box-shadow:0 5px 0 var(--shadow)}
+.fish.now .critter{animation:bob 1.6s ease-in-out infinite}
+.fish.out{opacity:.65}
+.fish .critter{width:82px;height:82px;display:block;margin:0 auto}
+details{border-top:2px dashed var(--surf);padding:10px 0}
+summary{cursor:pointer;font-weight:900;min-height:36px;display:flex;align-items:center;gap:10px}
+table{width:100%;border-collapse:collapse}td,th{text-align:start;padding:8px 6px;border-bottom:2px dashed var(--surf)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--dim)}.stack td:empty{display:none}}
+.dish.mini{width:160px;flex:none}
+footer{max-width:1160px;margin:0 auto;padding:0 16px 40px;color:var(--dim);font-size:14px;font-weight:600}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<main>
+  <section class="card" id="app" aria-live="polite"></section>
+  <aside class="side card" aria-label="Your culture this session">
+    <div id="dishbox"></div>
+    <p class="cap" id="cfu">0 CFU</p>
+    <p class="sub" id="dishsub">Right answers hatch microbes here.</p>
+  </aside>
+</main>
+<footer>Petri Party is an independent study tool, not affiliated with the AAMC, ADA, ASCO, ETS or Exam Master. Progress is saved in this browser. Answer lists are hand-built study aids, not exhaustive. Spelling, word order, plurals and common abbreviations are forgiven. Rarity tiers reflect how often students tend to recall each answer, not real player data. In Party Mode the group can vote to accept a correct answer that isn't on the list.</footer>
+
+<script>
+{
+const TN=['Missed','Common','Uncommon','Rare','Exotic','Extremophile'];
+const PTS=[0,10,30,55,80,100];
+const SQ=['⚪','🟡','🟢','🔵','🟣','🔴'];
+// s=subject e=exam(m/o/mo) p=prompt n=note a=answers "name/alias:tier|..."
+const RAW=[
+{s:'Biochem',e:'mo',p:'Name an essential amino acid',n:'Mnemonic: PVT TIM HaLL — Phe, Val, Thr, Trp, Ile, Met, His, Arg (conditionally), Leu, Lys.',a:'Leucine/leu:1|Lysine/lys:1|Methionine/met:2|Tryptophan/trp:2|Phenylalanine/phe:2|Valine/val:3|Isoleucine/ile:3|Threonine/thr:4|Histidine/his:4'},
+{s:'Biochem',e:'m',p:'Name an amino acid with a polar, uncharged side chain',n:'Cysteine and tyrosine are sometimes grouped elsewhere (Cys as nonpolar, Tyr as aromatic) — know both conventions.',a:'Serine/ser:1|Glutamine/gln:2|Threonine/thr:2|Asparagine/asn:3|Tyrosine/tyr:4|Cysteine/cys:4'},
+{s:'Biochem',e:'m',p:'Name an amino acid with a charged (acidic or basic) side chain',n:'At pH 7.4: Asp and Glu are negative; Lys and Arg are positive; His (pKa ≈ 6) is mostly neutral but counted as basic.',a:'Lysine/lys:1|Arginine/arg:2|Aspartate/aspartic acid/asp:2|Glutamate/glutamic acid/glu:2|Histidine/his:3'},
+{s:'Biochem',e:'mo',p:'Name an enzyme of glycolysis',n:'Irreversible, regulated steps: hexokinase/glucokinase, PFK-1 (rate-limiting), pyruvate kinase.',a:'Hexokinase:1|Phosphofructokinase-1/phosphofructokinase/pfk/pfk1:1|Pyruvate kinase:1|Aldolase:2|Glucokinase:3|Enolase:3|Glyceraldehyde-3-phosphate dehydrogenase/gapdh/g3p dehydrogenase:3|Phosphoglycerate kinase/pgk:3|Phosphoglucose isomerase/glucose-6-phosphate isomerase/phosphohexose isomerase/pgi:4|Triose phosphate isomerase/triosephosphate isomerase/tpi:4|Phosphoglycerate mutase:5'},
+{s:'Biochem',e:'mo',p:'Name an intermediate of the citric acid (Krebs) cycle',n:'Order: Citrate → Isocitrate → α-KG → Succinyl-CoA → Succinate → Fumarate → Malate → OAA ("Can I Keep Selling Sex For Money, Officer?").',a:'Citrate/citric acid:1|Oxaloacetate/oaa/oxaloacetic acid:1|Succinate/succinic acid:2|Fumarate/fumaric acid:2|Malate/malic acid:2|Isocitrate:3|Alpha-ketoglutarate/α-ketoglutarate/a-ketoglutarate/akg/2-oxoglutarate:3|Succinyl-CoA/succinyl coa:3|Cis-aconitate/aconitate:5'},
+{s:'Biology',e:'mo',p:'Name a hormone released by the anterior pituitary',n:'FLAT PeG: FSH, LH, ACTH, TSH, Prolactin, (Endorphins), GH. Posterior pituitary releases ADH and oxytocin.',a:'Growth hormone/gh/somatotropin:1|TSH/thyroid-stimulating hormone/thyroid stimulating hormone/thyrotropin:1|FSH/follicle-stimulating hormone/follicle stimulating hormone:1|LH/luteinizing hormone:2|ACTH/adrenocorticotropic hormone/corticotropin:2|Prolactin/prl:2|Beta-endorphin/endorphin/endorphins:5'},
+{s:'Biology',e:'mo',p:'Name a hormone secreted by the adrenal gland',n:'Cortex makes steroids (glucocorticoids, mineralocorticoids, androgens); medulla makes catecholamines.',a:'Cortisol:1|Epinephrine/adrenaline:1|Aldosterone:2|Norepinephrine/noradrenaline:2|Adrenal androgens/androgens:3|DHEA/dehydroepiandrosterone:4|Androstenedione:5|Corticosterone:5'},
+{s:'Biology',e:'mo',p:'Name a structure of the eye',n:'Light path: cornea → aqueous humor → pupil → lens → vitreous → retina (photoreceptors at the back, ganglion cells in front).',a:'Retina:1|Cornea:1|Lens:1|Pupil:1|Iris:1|Sclera:2|Optic nerve:2|Rods/rod cells:2|Cones/cone cells:2|Fovea/fovea centralis:3|Choroid:3|Ciliary body:3|Vitreous humor/vitreous/vitreous body:3|Aqueous humor/aqueous:3|Macula/macula lutea:3|Optic disc/optic disk/blind spot:3|Conjunctiva:3|Ciliary muscle:4|Suspensory ligaments/zonules/zonular fibers/zonules of zinn:4|Ganglion cells/retinal ganglion cells:4|Bipolar cells:4|Anterior chamber:4|Posterior chamber:4|Retinal pigment epithelium/rpe:5|Trabecular meshwork:5|Canal of Schlemm/schlemm canal:5|Horizontal cells:5|Amacrine cells:5|Bruch membrane:5'},
+{s:'Biology',e:'mo',p:'Name a cranial nerve',n:'Eye-related: II (optic), III (oculomotor), IV (trochlear, superior oblique), VI (abducens, lateral rectus).',a:'Optic/cn ii/cn2/optic nerve:1|Vagus/cn x/cn10/vagus nerve:1|Olfactory/cn i/cn1:2|Oculomotor/cn iii/cn3:2|Facial/cn vii/cn7/facial nerve:2|Trigeminal/cn v/cn5:2|Vestibulocochlear/cn viii/cn8/auditory/acoustic:3|Abducens/cn vi/cn6/abducent:3|Trochlear/cn iv/cn4:4|Glossopharyngeal/cn ix/cn9:4|Accessory/spinal accessory/cn xi/cn11:4|Hypoglossal/cn xii/cn12:4'},
+{s:'Biology',e:'mo',p:'Name an organelle or structure inside a eukaryotic cell',a:'Nucleus:1|Mitochondrion/mitochondria:1|Ribosome:1|Golgi apparatus/golgi/golgi body/golgi complex:1|Endoplasmic reticulum/er:1|Rough ER/rough endoplasmic reticulum/rer:2|Smooth ER/smooth endoplasmic reticulum/ser:2|Lysosome:2|Vacuole:2|Chloroplast:2|Cell membrane/plasma membrane:2|Peroxisome:3|Nucleolus:3|Centrosome:3|Centriole:3|Cytoskeleton:3|Vesicle:3|Flagellum/flagella:3|Nuclear envelope/nuclear membrane:3|Cell wall:3|Microtubules:3|Endosome:4|Proteasome:4|Cilium/cilia:4|Microfilaments/actin filaments:4|Intermediate filaments:4'},
+{s:'Biology',e:'mo',p:'Name an enzyme or protein used in DNA replication',n:'Primase lays an RNA primer; Pol III extends (prokaryotes); Pol I removes primers; ligase seals Okazaki fragments.',a:'DNA polymerase III/dna polymerase/dna pol iii/pol iii/dna polymerase 3:1|Helicase:1|Primase:2|DNA ligase/ligase:2|Topoisomerase/dna gyrase/gyrase/topoisomerase ii:3|Single-strand binding protein/single stranded binding protein/ssb/ssbp:3|DNA polymerase I/dna pol i/pol i/dna polymerase 1:3|Telomerase:4|Sliding clamp/pcna/beta clamp:5|RNase H/rnaseh:5|Clamp loader:5|DNA polymerase delta/pol delta:5|DNA polymerase alpha/pol alpha:5|DNA polymerase epsilon/pol epsilon:5'},
+{s:'Biology',e:'mo',p:'Name a type of RNA',a:'mRNA/messenger rna:1|tRNA/transfer rna:1|rRNA/ribosomal rna:1|hnRNA/pre-mrna/heterogeneous nuclear rna:3|snRNA/small nuclear rna:3|miRNA/microrna/micro rna:3|siRNA/small interfering rna:3|lncRNA/long noncoding rna/long non-coding rna:4|snoRNA/small nucleolar rna:4|Ribozyme:4|Guide RNA/grna:4|piRNA:5|tmRNA:5|circRNA/circular rna:5'},
+{s:'Biochem',e:'mo',p:'Name a class or example of lipid',a:'Triglyceride/triacylglycerol/tag/triglycerides:1|Phospholipid:1|Cholesterol:1|Steroid:2|Fatty acid:2|Sphingolipid:3|Wax:3|Glycolipid:3|Eicosanoid/prostaglandin/thromboxane/leukotriene:4|Terpene/terpenoid/isoprenoid:4|Sphingomyelin:4|Ceramide:4|Fat-soluble vitamin/vitamin a/vitamin d/vitamin e/vitamin k:4|Cerebroside:5|Ganglioside:5|Carotenoid:5'},
+{s:'Biology',e:'mo',p:'Name a digestive enzyme',n:'Zymogens: pepsinogen → pepsin (HCl); trypsinogen → trypsin (enteropeptidase), which activates chymotrypsinogen and procarboxypeptidase.',a:'Amylase/salivary amylase/pancreatic amylase/ptyalin:1|Pepsin:1|Lipase/pancreatic lipase:1|Trypsin:1|Chymotrypsin:2|Lactase:2|Carboxypeptidase:3|Sucrase:3|Maltase:3|Elastase:4|Enteropeptidase/enterokinase:4|Aminopeptidase:4|Dipeptidase:4|Lingual lipase:5|Gastric lipase:5|Nuclease/ribonuclease/deoxyribonuclease:5|Isomaltase/alpha-dextrinase:5'},
+{s:'Biology',e:'mo',p:'Name a type of immune cell',a:'T cell/t lymphocyte:1|B cell/b lymphocyte:1|Macrophage:1|Neutrophil:2|Lymphocyte:2|Natural killer cell/nk cell:2|Dendritic cell:2|Helper T cell/cd4 t cell/cd4/th cell:2|Cytotoxic T cell/cd8 t cell/cd8/killer t cell:2|Mast cell:3|Eosinophil:3|Basophil:3|Monocyte:3|Plasma cell:3|Memory cell/memory b cell/memory t cell:3|Regulatory T cell/treg:4|Microglia:4|Kupffer cell:5|Langerhans cell:5'},
+{s:'Biology',e:'mo',p:'Name a part of the kidney or nephron',n:'Filtrate path: glomerulus → Bowman\'s capsule → PCT → descending limb → ascending limb → DCT → collecting duct.',a:'Glomerulus:1|Loop of Henle/henle loop:1|Proximal convoluted tubule/pct/proximal tubule:1|Collecting duct:1|Distal convoluted tubule/dct/distal tubule:2|Bowman capsule/bowmans capsule/glomerular capsule:2|Ureter:2|Afferent arteriole:3|Efferent arteriole:3|Descending limb:3|Ascending limb/thick ascending limb:3|Renal pelvis:3|Renal cortex:3|Renal medulla:3|Vasa recta:4|Juxtaglomerular apparatus/jga/juxtaglomerular cells:4|Macula densa:4|Peritubular capillaries:4|Podocytes:5'},
+{s:'Biology',e:'o',p:'Name a plant hormone',a:'Auxin/iaa:1|Ethylene:2|Gibberellin/gibberellic acid:2|Cytokinin:2|Abscisic acid/aba:2|Brassinosteroid:4|Jasmonic acid/jasmonate:4|Salicylic acid:4|Strigolactone:5|Florigen:5'},
+{s:'Biology',e:'o',p:'Name an animal phylum',a:'Chordata/chordates:1|Arthropoda/arthropods:1|Mollusca/molluscs/mollusks:2|Annelida/annelids:2|Cnidaria/cnidarians:2|Porifera/sponges:2|Echinodermata/echinoderms:3|Platyhelminthes/flatworms:3|Nematoda/nematodes/roundworms:3|Rotifera/rotifers:4|Ctenophora/comb jellies:4|Tardigrada/tardigrades:5|Bryozoa:5|Brachiopoda:5'},
+{s:'Biology',e:'mo',p:'Name a region of the brain',a:'Frontal lobe:1|Cerebellum:1|Hippocampus:1|Amygdala:1|Hypothalamus:1|Thalamus:2|Medulla oblongata/medulla:2|Occipital lobe:2|Temporal lobe:2|Parietal lobe:2|Pons:2|Prefrontal cortex:2|Corpus callosum:3|Broca area/brocas area:3|Wernicke area/wernickes area:3|Basal ganglia:3|Midbrain/mesencephalon:3|Limbic system:3|Motor cortex/primary motor cortex:3|Somatosensory cortex:3|Pineal gland:3|Reticular formation:4|Cingulate gyrus/cingulate cortex:4|Substantia nigra:4|Nucleus accumbens:4|Superior colliculus:5|Inferior colliculus:5|Ventral tegmental area/vta:5|Suprachiasmatic nucleus/scn:5'},
+{s:'Biology',e:'mo',p:'Name a neurotransmitter',a:'Dopamine:1|Serotonin/5-ht:1|Acetylcholine/ach:1|GABA/gamma-aminobutyric acid:2|Glutamate:2|Norepinephrine/noradrenaline:2|Epinephrine/adrenaline:3|Endorphins/endorphin/beta-endorphin:3|Glycine:4|Histamine:4|Substance P:4|Enkephalin:5|Nitric oxide/no:5|Aspartate:5|Anandamide/endocannabinoid:5'},
+{s:'Gen chem',e:'mo',p:'Name an alkali metal or alkaline earth metal',a:'Sodium/na:1|Potassium/k:1|Lithium/li:1|Calcium/ca:1|Magnesium/mg:1|Cesium/caesium/cs:3|Rubidium/rb:3|Beryllium/be:3|Barium/ba:3|Strontium/sr:4|Francium/fr:4|Radium/ra:5'},
+{s:'Gen chem',e:'mo',p:'Name a noble gas or halogen',a:'Helium/he:1|Neon/ne:1|Chlorine/cl:1|Fluorine/f:1|Argon/ar:2|Bromine/br:2|Iodine/i:2|Krypton/kr:3|Xenon/xe:3|Radon/rn:3|Astatine/at:4|Oganesson/og:5|Tennessine/ts:5'},
+{s:'Gen chem',e:'mo',p:'Name a strong acid or a strong base',n:'Strong bases are Group 1 hydroxides plus Ca, Sr and Ba hydroxides. HF is a WEAK acid.',a:'HCl/hydrochloric acid:1|H2SO4/sulfuric acid/sulphuric acid:1|HNO3/nitric acid:1|NaOH/sodium hydroxide:1|HBr/hydrobromic acid:2|KOH/potassium hydroxide:2|HI/hydroiodic acid:3|HClO4/perchloric acid:3|LiOH/lithium hydroxide:3|Ca(OH)2/calcium hydroxide:3|Ba(OH)2/barium hydroxide:4|HClO3/chloric acid:5|Sr(OH)2/strontium hydroxide:5|CsOH/cesium hydroxide:5|RbOH/rubidium hydroxide:5'},
+{s:'Gen chem',e:'mo',p:'Name a thermodynamic state function',n:'Heat (q) and work (w) are PATH functions, not state functions.',a:'Enthalpy/h:1|Entropy/s:1|Gibbs free energy/gibbs energy/free energy/g:1|Internal energy/u:2|Temperature/t:2|Pressure/p:2|Volume/v:3|Density:4|Helmholtz free energy/helmholtz energy:5|Amount of substance/moles:5'},
+{s:'Gen chem',e:'mo',p:'Name a type of chemical bond or intermolecular force',a:'Hydrogen bond/hydrogen bonding:1|Covalent bond/covalent:1|London dispersion forces/london dispersion/dispersion forces/van der waals:1|Ionic bond/ionic:2|Dipole-dipole/dipole dipole:2|Ion-dipole:3|Metallic bond/metallic:3|Polar covalent:3|Nonpolar covalent:3|Peptide bond:3|Coordinate covalent bond/dative bond/coordinate bond:4|Disulfide bond/disulfide bridge:4|Glycosidic bond:4|Phosphodiester bond:4|Dipole-induced dipole/debye force:5|Pi bond:3|Sigma bond:3'},
+{s:'Orgo',e:'mo',p:'Name an organic functional group',a:'Alcohol/hydroxyl:1|Carboxylic acid/carboxyl:1|Ketone:1|Aldehyde:1|Amine:1|Ester:2|Ether:2|Amide:2|Alkene:2|Alkyne:3|Alkyl halide/haloalkane:3|Phenol:3|Thiol/sulfhydryl:3|Nitrile/cyano:3|Anhydride/acid anhydride:4|Acyl halide/acid chloride/acyl chloride:4|Imine:4|Enamine:4|Epoxide:4|Acetal:4|Hemiacetal:4|Nitro:4|Ketal:5|Hemiketal:5|Enol:4|Sulfide/thioether:5|Peroxide:5|Carbamate:5|Isocyanate:5'},
+{s:'Orgo',e:'mo',p:'Name a named organic reaction or mechanism',a:'SN2:1|SN1:1|E2:1|E1:1|Aldol condensation/aldol/aldol reaction:2|Diels-Alder/diels alder:2|Grignard reaction/grignard:2|Fischer esterification/esterification:2|Saponification:3|Wittig reaction/wittig:3|Friedel-Crafts/friedel crafts alkylation/friedel crafts acylation:3|Claisen condensation/claisen:3|Hydroboration-oxidation/hydroboration:3|Ozonolysis:3|Williamson ether synthesis/williamson:3|Michael addition/michael reaction:4|Gabriel synthesis:4|Strecker synthesis:4|Transesterification:4|Wolff-Kishner reduction/wolff kishner:4|Clemmensen reduction/clemmensen:5|Hofmann elimination:5|Cannizzaro reaction:5|Baeyer-Villiger oxidation/baeyer villiger:5|Robinson annulation:5|Birch reduction:5|Sandmeyer reaction:5|Swern oxidation:5|Hell-Volhard-Zelinsky/hvz:5'},
+{s:'Orgo',e:'mo',p:'Name an oxidizing agent',a:'KMnO4/potassium permanganate:1|CrO3/chromium trioxide/jones reagent:2|PCC/pyridinium chlorochromate:1|K2Cr2O7/potassium dichromate/dichromate/na2cr2o7/sodium dichromate:2|O3/ozone:3|OsO4/osmium tetroxide:3|H2O2/hydrogen peroxide:3|mCPBA/peroxyacid:4|Tollens reagent/ag2o/silver oxide:4|NaOCl/bleach/sodium hypochlorite:4|HNO3/nitric acid:4|Dess-Martin periodinane/dmp:5|Swern reagent/dmso and oxalyl chloride:5|PDC/pyridinium dichromate:5|NaIO4/sodium periodate:5'},
+{s:'Orgo',e:'mo',p:'Name a reducing agent',n:'NaBH4 reduces aldehydes and ketones; LiAlH4 is strong enough for esters, acids and amides.',a:'LiAlH4/lah/lithium aluminum hydride:1|NaBH4/sodium borohydride:1|H2 with Pd/h2pd/h2 pd/hydrogen/h2/catalytic hydrogenation/pd on carbon:2|DIBAL-H/dibal:3|Na in NH3/birch/sodium in ammonia/na nh3:4|Zn(Hg) and HCl/znhg/zinc amalgam/clemmensen:5|Hydrazine/n2h4/wolff kishner:4|NaBH3CN/sodium cyanoborohydride:5|Lindlar catalyst/lindlar:4|BH3/borane:4|Fe and HCl/fe hcl/iron and hcl:5|Sn and HCl/sn hcl/tin and hcl:5'},
+{s:'Orgo',e:'mo',p:'Name a lab technique for separation, purification or identification',a:'Distillation/simple distillation:1|Chromatography:1|NMR/nuclear magnetic resonance/h nmr/1h nmr/c13 nmr:1|IR spectroscopy/infrared spectroscopy/ir:1|Extraction/liquid-liquid extraction:2|Mass spectrometry/mass spec/ms:2|Recrystallization:2|Thin-layer chromatography/tlc:2|Fractional distillation:3|Gel electrophoresis/electrophoresis:2|Centrifugation:3|UV-Vis spectroscopy/uv vis/uv-vis:3|Column chromatography:3|Gas chromatography/gc:3|HPLC/high performance liquid chromatography:4|SDS-PAGE/sds page:3|Titration:3|Filtration/vacuum filtration:3|PCR/polymerase chain reaction:3|Western blot:4|Southern blot:4|Northern blot:5|ELISA:4|X-ray crystallography:5|Size-exclusion chromatography/gel filtration:5|Ion-exchange chromatography/ion exchange:5|Affinity chromatography:5|Vacuum distillation:5|Isoelectric focusing:5'},
+{s:'Physics',e:'mo',p:'Name a named law or principle in physics or chemistry',a:'Newton\'s second law/newtons second law/f=ma/newtons laws/newton\'s laws:1|Ohm\'s law/ohms law:1|Ideal gas law/pv=nrt:1|Boyle\'s law/boyles law:1|Charles\'s law/charles law/charless law:2|Coulomb\'s law/coulombs law:2|Snell\'s law/snells law:2|Bernoulli\'s principle/bernoullis principle/bernoulli equation:2|Archimedes\' principle/archimedes principle:2|Pascal\'s principle/pascals principle/pascals law:2|Hooke\'s law/hookes law:2|Le Chatelier\'s principle/le chateliers principle:2|Dalton\'s law/daltons law:3|Avogadro\'s law/avogadros law:3|Gay-Lussac\'s law/gay lussacs law:3|Kirchhoff\'s laws/kirchhoffs laws/kirchhoffs law:3|Faraday\'s law/faradays law:3|Graham\'s law/grahams law:3|Hess\'s law/hesss law:3|Henry\'s law/henrys law:4|Raoult\'s law/raoults law:4|Lenz\'s law/lenzs law:4|Poiseuille\'s law/poiseuilles law:4|Continuity equation:4|Beer-Lambert law/beers law:4|Gauss\'s law/gausss law/gauss law:5|Ampère\'s law/amperes law/ampere law:5|Stefan-Boltzmann law:5|Wien\'s law/wiens law:5|Heisenberg uncertainty principle/uncertainty principle:3|Pauli exclusion principle:3|Hund\'s rule/hunds rule:3|Aufbau principle:3'},
+{s:'Physics',e:'mo',p:'Name a behavior or phenomenon of light',a:'Reflection:1|Refraction:1|Diffraction:2|Interference:2|Polarization:2|Dispersion:3|Total internal reflection:3|Scattering/rayleigh scattering:3|Absorption:3|Photoelectric effect:3|Doppler effect/doppler shift/redshift:4|Chromatic aberration:4|Spherical aberration:5|Fluorescence:4|Birefringence:5|Thin-film interference:5|Compton scattering:5'},
+{s:'Physics',e:'mo',p:'Name a vector quantity',n:'Scalars to avoid: speed, distance, mass, energy, work, power, time, temperature, charge, current, pressure.',a:'Velocity:1|Force:1|Acceleration:1|Displacement:1|Momentum:2|Weight:2|Electric field:2|Torque:3|Impulse:3|Magnetic field:3|Angular momentum:3|Angular velocity:4|Angular acceleration:4|Gravitational field:4|Current density:5|Electric dipole moment/dipole moment:5'},
+{s:'Physics',e:'mo',p:'Name an SI unit (base or derived)',a:'Meter/metre/m:1|Kilogram/kg:1|Second/s:1|Newton/n:1|Joule/j:1|Watt/w:2|Kelvin/k:2|Mole/mol:2|Ampere/amp/a:2|Pascal/pa:2|Volt/v:2|Coulomb/c:3|Ohm:3|Hertz/hz:3|Farad/f:4|Tesla/t:4|Candela/cd:4|Weber/wb:5|Henry/h:5|Siemens:5|Becquerel/bq:5|Gray/gy:5|Sievert/sv:5|Lumen/lm:5|Lux/lx:5|Radian/rad:5|Katal:5'},
+{s:'Psych/Soc',e:'m',p:'Name an ego defense mechanism',a:'Denial:1|Repression:1|Projection:1|Displacement:2|Rationalization:2|Sublimation:2|Reaction formation:3|Regression:3|Intellectualization:4|Suppression:4|Undoing:5|Altruism:5|Humor:5'},
+{s:'Psych/Soc',e:'m',p:'Name a cognitive bias or heuristic',a:'Confirmation bias:1|Availability heuristic:1|Representativeness heuristic:2|Anchoring/anchoring bias:2|Hindsight bias:2|Fundamental attribution error:2|Self-serving bias:3|Actor-observer bias:3|Overconfidence/overconfidence bias:3|Framing effect:3|Belief perseverance:4|Halo effect:3|Just-world hypothesis/just world:4|Optimism bias:4|False consensus effect:4|In-group bias/ingroup bias:4|Base rate fallacy:5|Sunk cost fallacy:4|Bystander effect:5|Self-fulfilling prophecy:5'},
+{s:'Psych/Soc',e:'m',p:'Name a learning or conditioning term',a:'Classical conditioning:1|Operant conditioning:1|Positive reinforcement:1|Negative reinforcement:2|Positive punishment:2|Negative punishment:2|Extinction:2|Habituation:2|Observational learning/modeling:3|Shaping:3|Spontaneous recovery:3|Generalization/stimulus generalization:3|Discrimination/stimulus discrimination:4|Sensitization:4|Latent learning:4|Variable ratio:4|Fixed ratio:4|Fixed interval:4|Variable interval:4|Escape learning:5|Avoidance learning:5|Instinctive drift:5|Dishabituation:5|Acquisition:5'},
+{s:'Psych/Soc',e:'m',p:'Name a theoretical approach in sociology',a:'Functionalism/structural functionalism:1|Conflict theory:1|Symbolic interactionism:1|Social constructionism/social construction:2|Rational choice theory/rational choice:3|Social exchange theory/exchange theory:3|Feminist theory:4|Critical theory:5|Dramaturgy/dramaturgical approach:5'},
+{s:'Psych/Soc',e:'m',p:'Name one of Erikson\'s psychosocial stages',a:'Trust vs. mistrust/trust:1|Identity vs. role confusion/identity:1|Autonomy vs. shame and doubt/autonomy:2|Initiative vs. guilt/initiative:3|Industry vs. inferiority/industry:3|Intimacy vs. isolation/intimacy:3|Generativity vs. stagnation/generativity:4|Integrity vs. despair/integrity/ego integrity:4'},
+{s:'Psych/Soc',e:'m',p:'Name a type of memory or memory process',a:'Short-term memory/short term memory/stm:1|Long-term memory/long term memory/ltm:1|Working memory:1|Sensory memory:2|Episodic memory:2|Semantic memory:2|Procedural memory:2|Explicit memory/declarative memory:2|Implicit memory/nondeclarative memory:3|Iconic memory:3|Echoic memory:3|Encoding:3|Retrieval:3|Consolidation:4|Flashbulb memory:4|Priming:4|Prospective memory:5|Retrospective memory:5|Recognition:4|Recall:4|Relearning:5|Long-term potentiation/ltp:5'}
+];
+const STOP=new Set(['the','a','an','of','and','in','to','is','its','are','called','with','for','on','by','vs','versus','it','that','which']);
+const NEG=new Set(['non','not','anti','un','no']);
+const GR={'π':' pi ','α':' alpha ','β':' beta ','γ':' gamma ','λ':' lambda ','ρ':' rho ','Δ':' delta ','θ':' theta ','μ':' mu ','°':' '};
+function toks(s){s=String(s).replace(/[παβγλρΔθμ°]/g,c=>GR[c]).normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/['’]/g,'');const t=s.split(/[^a-z0-9]+/).filter(Boolean);const f=t.filter(w=>!STOP.has(w));return f.length?f:t}
+const key=s=>toks(s).join('');
+const norm=key;
+const dep=n=>n.length>3?n.replace(/s$/,''):n;
+const NUMRE=/^[-+−]?\d+(\.\d+)?$/;
+const sgnOf=x=>/(^|[^\w.])[-−]\s*\d|\b(negative|minus)\b/i.test(String(x));
+function prep(al){return al.map(r=>{const T=toks(r);const k=T.join('');const sg=sgnOf(r);return{r,T,k,d:dep(k),so:[...T].sort().join(''),sg,dig:sg||/\d/.test(r),num:NUMRE.test(r.trim())?Math.abs(parseFloat(r.replace('−','-'))):null}}).filter(x=>x.k)}
+function parseA(str){return str.split('|').map(x=>{const i=x.lastIndexOf(':');const al=x.slice(0,i).split('/');return{name:al[0],raw:al,P:prep(al),t:+x.slice(i+1)}})}
+const CATS=RAW.concat(window.EXTRA_MULTI||[]).map((c,i)=>({...c,id:'m'+i,A:parseA(c.a)}));
+const SINGLES=[];{let s='Biology',e='mo';(window.SINGLE_TEXT||'').split('\n').forEach(l=>{l=l.trim();if(!l)return;if(l[0]=='#'){[s,e]=l.slice(1).split('|');return}const f=l.split('|');if(f.length<3)return;const al=f[2].split('/');SINGLES.push({s,e,p:f[1],n:f[3]||'',single:true,t:+f[0],id:'s'+SINGLES.length,A:[{name:al[0],raw:al,P:prep(al),t:+f[0]}]})})}
+function lev(a,b){if(Math.abs(a.length-b.length)>3)return 99;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]==b[j-1]?0:1));p=c}return p[b.length]}
+// Forgiving matcher: exact, plural, word order, numbers, typos (~1 edit per 5 letters), extra words.
+function match(inp,cat){
+  const T=toks(inp);if(!T.length)return -1;const k=T.join(''),d=dep(k),so=[...T].sort().join('');
+  const neg=sgnOf(inp);const ok=p=>!p.dig||p.sg===neg;const A=cat.A;const find=f=>{for(let i=0;i<A.length;i++)if(A[i].P.some(p=>ok(p)&&f(p)))return i;return -1};
+  let m=find(p=>p.k==k);if(m>=0)return m;
+  m=find(p=>p.d==d);if(m>=0)return m;
+  m=find(p=>p.so==so);if(m>=0)return m;
+  const raw=String(inp).replace(/,/g,'');const nums=(raw.match(/\d+(\.\d+)?/g)||[]).map(Number);(raw.match(/\d+(\.\d+)?\s*\/\s*\d+(\.\d+)?/g)||[]).forEach(f=>{const [a,b]=f.split('/').map(Number);if(b)nums.push(a/b)});const pm=raw.match(/(\d+(\.\d+)?)\s*%/);if(pm)nums.push(+pm[1]/100);
+  if(nums.length){m=find(p=>p.num!=null&&nums.some(n=>Math.abs(n-p.num)<=Math.abs(p.num)*0.01+1e-9));if(m>=0)return m}
+  if(d.length>=4){let best=-1,bs=0;A.forEach((a,i)=>a.P.forEach(p=>{if(!ok(p)||p.d.length<4||p.d[0]!=d[0]||/\d/.test(d)||/\d/.test(p.d))return;const L=Math.max(p.d.length,d.length);const r=1-lev(d,p.d)/L;const need=L>=12?0.78:L>=5?0.8:0.75;if(r>=need&&r>bs){bs=r;best=i}}));if(best>=0)return best}
+  const ts=new Set(T);let best=-1,bl=0;
+  A.forEach((a,i)=>a.P.forEach(p=>{if(!ok(p)||p.k.length<3||!p.T.every(w=>ts.has(w)||T.some(x=>x.length>=5&&w.length>=5&&x[0]==w[0]&&lev(x,w)<=1)))return;if(T.some(w=>NEG.has(w)&&!p.T.includes(w)))return;if(p.k.length>bl){bl=p.k.length;best=i}}));
+  return best}
+function nearMiss(inp,q){const d=dep(key(inp));if(d.length<4)return false;let b=0;q.A.forEach(a=>a.P.forEach(p=>{if(/\d/.test(p.d))return;const L=Math.max(p.d.length,d.length);b=Math.max(b,1-lev(d,p.d)/L)}));return b>=0.6}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function rng(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;let t=(h>>>0)+0x6D2B79F5;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(a,r=Math.random){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+// ---- Original cartoon microbe characters ----
+const OL='#211a33';
+function face(m,sc=1,y=0){
+  const T=`transform="translate(0 ${y}) scale(${sc})"`;
+  if(m=='dead')return `<g ${T}><path d="M-19 -10l10 10m0-10l-10 10M9 -10l10 10m0-10l-10 10" stroke="${OL}" stroke-width="4.5" stroke-linecap="round"/><path d="M-9 14q9 -6 18 0" stroke="${OL}" stroke-width="4.5" fill="none" stroke-linecap="round"/></g>`;
+  let g=`<circle cx="-12" cy="-5" r="9.5" fill="#fff" stroke="${OL}" stroke-width="3.5"/><circle cx="12" cy="-5" r="9.5" fill="#fff" stroke="${OL}" stroke-width="3.5"/>`;
+  const px=m=='worried'?-1:1.5;
+  g+=`<circle cx="${-11+px}" cy="-3.5" r="4.6" fill="${OL}"/><circle cx="${13+px}" cy="-3.5" r="4.6" fill="${OL}"/><circle cx="${-9.5+px}" cy="-5.5" r="1.7" fill="#fff"/><circle cx="${14.5+px}" cy="-5.5" r="1.7" fill="#fff"/>`;
+  if(m=='happy')g+=`<path d="M-11 9q11 15 22 0z" fill="${OL}" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/><path d="M-5 15q5 -4 10 0q-5 4 -10 0z" fill="#ff7aa8"/><ellipse cx="-23" cy="8" rx="5" ry="3" fill="#ff7aa8" opacity=".7"/><ellipse cx="23" cy="8" rx="5" ry="3" fill="#ff7aa8" opacity=".7"/>`;
+  else if(m=='worried')g+=`<path d="M-21 -18l11 4M21 -18l-11 4" stroke="${OL}" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="0" cy="14" rx="5" ry="6" fill="${OL}"/>`;
+  else g+=`<path d="M-21 -17l11 3M21 -17l-11 3" stroke="${OL}" stroke-width="3.5" stroke-linecap="round"/><path d="M-11 15q3.7 -6 7.3 0t7.3 0t7.3 0" stroke="${OL}" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M26 -14q4 6 0 9q-4 -3 0 -9z" fill="#7fd4ff" stroke="${OL}" stroke-width="2"/>`;
+  return `<g ${T}>${g}</g>`}
+const shine=(x,y,rx,ry)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff" opacity=".55" transform="rotate(-25 ${x} ${y})"/>`;
+const KINDS=[
+ // 0 Blobby coccus with bumps
+ c=>{let g='';for(let i=0;i<7;i++){const a=i*Math.PI*2/7-.4;g+=`<circle cx="${(Math.cos(a)*33).toFixed(1)}" cy="${(Math.sin(a)*33).toFixed(1)}" r="8" fill="${c}" stroke="${OL}" stroke-width="4"/>`}return g+`<circle r="34" fill="${c}" stroke="${OL}" stroke-width="4"/>${shine(-14,-18,9,5)}`},
+ // 1 Rod bacillus with flagellum
+ c=>`<path d="M36 2q10 -10 16 0t14 0" stroke="${OL}" stroke-width="4" fill="none" stroke-linecap="round" transform="translate(-6 0)"/><rect x="-44" y="-26" width="86" height="52" rx="26" fill="${c}" stroke="${OL}" stroke-width="4"/>${shine(-26,-12,10,5)}`,
+ // 2 Wiggly spirillum
+ c=>`<path d="M-46 10C-34 -24 -14 -24 0 0S34 24 46 -10" stroke="${OL}" stroke-width="34" fill="none" stroke-linecap="round"/><path d="M-46 10C-34 -24 -14 -24 0 0S34 24 46 -10" stroke="${c}" stroke-width="26" fill="none" stroke-linecap="round"/><circle r="27" fill="${c}" stroke="${OL}" stroke-width="4"/>${shine(-10,-14,7,4)}`,
+ // 3 Gloopy amoeba
+ c=>`<path d="M-36 -8C-46 -32 -18 -42 -6 -31C5 -48 32 -42 31 -22C48 -17 47 9 33 15C39 36 10 44 0 31C-14 46 -42 35 -35 16C-50 10 -47 -3 -36 -8Z" fill="${c}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>${shine(-16,-20,9,5)}`,
+ // 4 Spiky virus with knobs
+ c=>{let g='';for(let i=0;i<10;i++){const a=i*Math.PI/5,x=Math.cos(a),y=Math.sin(a);g+=`<line x1="${(x*28).toFixed(1)}" y1="${(y*28).toFixed(1)}" x2="${(x*45).toFixed(1)}" y2="${(y*45).toFixed(1)}" stroke="${OL}" stroke-width="4"/><circle cx="${(x*46).toFixed(1)}" cy="${(y*46).toFixed(1)}" r="6" fill="${c}" stroke="${OL}" stroke-width="3.5"/>`}return g+`<circle r="31" fill="${c}" stroke="${OL}" stroke-width="4"/>${shine(-12,-15,8,4.5)}`},
+ // 5 Starry spore
+ c=>{let d='';for(let i=0;i<12;i++){const a=i*Math.PI/6-Math.PI/2,r=i%2?27:45;d+=(i?'L':'M')+(Math.cos(a)*r).toFixed(1)+' '+(Math.sin(a)*r).toFixed(1)}return `<path d="${d}Z" fill="${c}" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>${shine(-12,-16,7,4)}`},
+ // 6 Diplococcus twins
+ c=>`<circle cx="-20" r="28" fill="${c}" stroke="${OL}" stroke-width="4"/><circle cx="20" r="28" fill="${c}" stroke="${OL}" stroke-width="4"/><path d="M0 -17v34" stroke="${c}" stroke-width="10"/>${shine(-30,-12,8,4.5)}`,
+ // 7 Fuzzy ciliate
+ c=>{let g='';for(let i=0;i<22;i++){const a=i*Math.PI*2/22,x=Math.cos(a),y=Math.sin(a);g+=`<line x1="${(x*36).toFixed(1)}" y1="${(y*29).toFixed(1)}" x2="${(x*46).toFixed(1)}" y2="${(y*39).toFixed(1)}" stroke="${OL}" stroke-width="3.5" stroke-linecap="round"/>`}return g+`<ellipse rx="38" ry="31" fill="${c}" stroke="${OL}" stroke-width="4"/>${shine(-16,-15,9,5)}`}
+];
+const FACE_SC=[.95,.95,.8,.95,.9,.75,.9,.95];
+function creature(k,col,mood='happy'){k=((k%KINDS.length)+KINDS.length)%KINDS.length;const c=mood=='dead'?'#c9c4d6':col;
+  let g=KINDS[k](c);if(mood=='sick')g+=`<circle cx="-18" cy="15" r="4" fill="${OL}" opacity=".18"/><circle cx="17" cy="17" r="3" fill="${OL}" opacity=".18"/>`;
+  return g+face(mood,FACE_SC[k])}
+const critter=(k,col,mood,size=64,cls='')=>`<svg class="critter ${cls}" width="${size}" height="${size}" viewBox="-60 -60 120 120" aria-hidden="true">${creature(k,col,mood)}</svg>`;
+// Tiers: kind + bright fill color
+const TK=[0,0,1,2,3,4];
+const TC=['','var(--c1)','var(--c2)','var(--c3)','var(--c4)','var(--c5)'];
+function plate(inner){return `<circle r="97" fill="var(--plate)" stroke="var(--edge)" stroke-width="4"/><circle r="86" fill="var(--agar)" stroke="var(--edge)" stroke-opacity=".25" stroke-width="3"/><path d="M-62 -50A80 80 0 0 1 8 -84" stroke="#fff" stroke-opacity=".8" stroke-width="7" fill="none" stroke-linecap="round"/>${inner}`}
+function dishSVG(tiers,cls='dish'){
+  const L=tiers.filter(t=>t>0).slice(-60);let g='';
+  L.forEach((t,i)=>{const rr=rng('colony'+i),a=rr()*Math.PI*2,d=62*Math.sqrt(.02+.98*rr()),x=Math.cos(a)*d,y=Math.sin(a)*d,s=.17+t*.025,rot=(rr()*40-20).toFixed(0);
+    g+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot}) scale(${s.toFixed(3)})"><g class="${i==L.length-1?'new':''}">${creature(TK[t],TC[t],'happy')}</g></g>`});
+  return `<svg class="${cls}" viewBox="-100 -100 200 200" role="img" aria-label="Petri dish with ${L.length} microbe ${L.length==1?'colony':'colonies'}">${plate(g)}</svg>`}
+function heroDish(){
+  const P=[[0,-42,4,'var(--c5)',.42],[-48,-6,1,'var(--c3)',.36],[46,-8,3,'var(--c4)',.38],[-22,42,0,'var(--c1)',.36],[30,44,6,'var(--c2)',.34],[-58,-54,5,'var(--c2)',.24],[60,-56,0,'var(--c3)',.22],[0,10,7,'#ff8a3d',.3],[-70,30,2,'var(--c5)',.26],[70,28,5,'var(--c1)',.26]];
+  return `<svg class="herodish" viewBox="-100 -100 200 200" role="img" aria-label="A Petri dish full of smiling cartoon microbes">${plate(P.map(([x,y,k,c,s],i)=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="bob" style="animation-delay:${-i*0.37}s">${creature(k,c,'happy')}</g></g>`).join(''))}</svg>`}
+document.getElementById('logo').innerHTML=`<g transform="translate(-16 6) scale(.5)">${creature(0,'#ffc21a','happy')}</g><g transform="translate(20 -14) scale(.38)">${creature(4,'#ff4f9a','happy')}</g><g transform="translate(18 26) scale(.32)">${creature(1,'#36b9ff','happy')}</g>`;
+
+
+
+/* ---------- EXAMS ---------- */
+const EX=[{k:'m',n:'MCAT',d:'Bio, biochem, gen chem, orgo, physics, psych/soc'},{k:'d',n:'DAT',d:'Bio, gen chem, orgo, quantitative reasoning'},{k:'o',n:'OAT',d:'Bio, gen chem, orgo, physics, quantitative reasoning'},{k:'g',n:'GRE',d:'Verbal (vocabulary), quantitative reasoning, data analysis'},{k:'a',n:'PA-CAT',d:'Anatomy, physiology, bio, chem, micro, genetics, behavioral sci, stats'}];
+const ALL='mdoga';
+const EXC={m:'var(--c5)',d:'var(--c3)',o:'var(--c2)',g:'var(--c1)',a:'var(--c4)'};
+function X(s,e){if(/[dga]/.test(e))return e;if(s=='Psych/Soc')return 'ma';if(s=='Physics')return 'mo';if(e=='o')return 'do';if(e=='m')return 'ma';return 'mdoa'}
+CATS.forEach(c=>c.x=X(c.s,c.e));SINGLES.forEach(c=>c.x=X(c.s,c.e));
+let exam=String(store.get('pp-exams2',ALL)).replace(/[^mdoga]/g,'');if(!exam)exam=ALL;
+let view='home',timer=null;
+const app=document.getElementById('app');
+const fits=c=>[...exam].some(k=>c.x.includes(k));
+const pool=()=>CATS.filter(fits);
+const poolAll=()=>CATS.concat(SINGLES).filter(fits);
+const exName=()=>exam.length==ALL.length?'All 5 exams':EX.filter(e=>exam.includes(e.k)).map(e=>e.n).join(' + ');
+function setExam(next){exam=ALL.split('').filter(k=>next.includes(k)).join('')||exam;store.set('pp-exams2',exam);syncPills();G=null;go(view)}
+function toggleExam(k){const s=exam.includes(k)?exam.replace(k,''):exam+k;if(!s)return;setExam(s)}
+function syncPills(){document.querySelectorAll('[data-ex]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ex=='all'?exam.length==ALL.length:exam.includes(b.dataset.ex)))}
+function setGauge(tiers){tiers=tiers||[];document.getElementById('dishbox').innerHTML=dishSVG(tiers);const n=tiers.filter(t=>t>0).length;document.getElementById('cfu').textContent=(tiers.reduce((s,t)=>s+PTS[t],0)*10).toLocaleString()+' CFU';document.getElementById('dishsub').textContent=n?`${n} ${n==1?'colony':'colonies'} this session`:'Right answers hatch microbes here.'}
+function stop(){if(timer){clearInterval(timer);timer=null}}
+function legend(){return `<div class="legend">${[1,2,3,4,5].map(t=>`<div>${critter(TK[t],TC[t],'happy',40)}<span><b class="t${t}">${TN[t]}</b>${PTS[t]} pts</span></div>`).join('')}</div>`}
+function chipsFor(cat,mark){
+  return `<div class="chips">${cat.A.map((a,i)=>({a,i})).sort((x,y)=>y.a.t-x.a.t).map(({a,i})=>{const m=mark(i);return `<span class="chip t${a.t} ${m||''}"><b>${esc(a.name)}</b></span>`}).join('')}</div>`}
+const misses=()=>store.get('pp-miss',[]);
+function markMiss(id,missed){const m=new Set(misses());missed?m.add(id):m.delete(id);store.set('pp-miss',[...m]);logAnswer(id,!missed)}
+let ST=store.get('pp-stats',null)||{q:{},days:[]};
+function logAnswer(id,ok){const r=ST.q[id]||[0,0];r[ok?0:1]++;ST.q[id]=r;const t=today();if(ST.days[ST.days.length-1]!==t)ST.days.push(t);ST.days=ST.days.slice(-400);store.set('pp-stats',ST)}
+const fmtD=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+function dayStreak(){const set=new Set(ST.days);const d=new Date();if(!set.has(fmtD(d)))d.setDate(d.getDate()-1);let n=0;while(set.has(fmtD(d))){n++;d.setDate(d.getDate()-1)}return n}
+const BYID=Object.fromEntries(CATS.concat(SINGLES).map(q=>[q.id,q]));
+
+/* ---------- QUESTION RUNNER ---------- */
+function ptsFor(q,m,hinted){if(m<0)return 0;const p=PTS[q.single?q.t:q.A[m].t];return hinted?Math.round(p/2):p}
+// Wrong guesses keep the clock running. done({ans,m,tries,skipped,hinted})
+function ask(q,head,foot,done,o={}){
+  stop();const secs=o.secs===undefined?60:o.secs;const end=Date.now()+secs*1000;const tries=[];let hinted=false;
+  app.innerHTML=`<div class="row" style="justify-content:space-between">${head}<span class="tag" id="clock">${secs?secs+'s':'Untimed'}</span></div>
+  <h2 class="prompt">${esc(q.p)}</h2>
+  <form id="f" class="row"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="${q.single?'Type your answer':'Type one answer'}" aria-label="Your answer"><button class="go">Lock in</button></form>
+  <div id="fb" aria-live="polite"></div>${secs?'<div class="bar"><i id="tb"></i></div>':'<div style="height:16px"></div>'}
+  <div class="row">${o.hint&&q.single?'<button id="hint" type="button">Hint (half points)</button>':''}${o.skip?'<button id="skip" type="button">Skip and reveal</button>':''}${o.quit?'<button id="quit" type="button">End session</button>':''}</div>${foot||''}`;
+  const inp=document.getElementById('ans'),fb=document.getElementById('fb');inp.focus();
+  const finish=(ans,m,skipped)=>{stop();done({ans,m,tries,skipped,hinted})};
+  document.getElementById('f').onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(!v)return;const m=match(v,q);
+    if(m>=0)return finish(v,m);
+    tries.push(v);inp.value='';inp.focus();
+    fb.innerHTML=`<div class="toast wrong shake">${nearMiss(v,q)?'So close! Check your spelling and try again.':'Not quite. Keep guessing'+(secs?' while the clock runs.':'.')}</div><div class="chips">${tries.map(t=>`<span class="chip t0 dim"><b>${esc(t)}</b></span>`).join('')}</div>`};
+  const h=document.getElementById('hint');if(h)h.onclick=()=>{hinted=true;const n=q.A[0].name;h.disabled=true;h.textContent=`Starts with “${n[0]}” · ${n.replace(/[^A-Za-z0-9]/g,'').length} characters`;inp.focus()};
+  const sk=document.getElementById('skip');if(sk)sk.onclick=()=>finish(tries[tries.length-1]||'',-1,true);
+  const qu=document.getElementById('quit');if(qu&&o.quit)qu.onclick=()=>{stop();o.quit()};
+  if(secs)timer=setInterval(()=>{const left=Math.max(0,end-Date.now());document.getElementById('tb').style.width=left/(secs*10)+'%';document.getElementById('clock').textContent=Math.ceil(left/1000)+'s';if(!left)finish(tries[tries.length-1]||'',-1)},100);
+}
+function revealHTML(q,r){
+  const ok=r.m>=0,t=ok?(q.single?q.t:q.A[r.m].t):0;
+  const title=ok?(q.single?'Correct!':TN[t]):(r.skipped?'Skipped':'Time\'s up');
+  let h=`<h2 class="prompt" style="font-size:28px">${esc(q.p)}</h2>
+  <div class="row"><div class="big t${t} ${ok?'pop':''}">${title}${ok?'<span class="burst" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>':''}</div><div class="muted" style="font-size:20px">${ok?'“'+esc(r.ans)+'” · +'+ptsFor(q,r.m,r.hinted)+' pts'+(r.hinted?' (hint used)':''):(r.tries.length?r.tries.length+' wrong '+(r.tries.length>1?'guesses':'guess'):'')}</div></div>`;
+  if(ok&&key(r.ans)!=q.A[r.m].P[0].k)h+=`<p class="muted">Counted as <b>${esc(q.A[r.m].name)}</b>.</p>`;
+  if(q.single){const a=q.A[0];h+=`<h3 style="margin-top:18px">Answer</h3><div class="chips"><span class="chip t${q.t} me"><b>${esc(a.name)}</b></span></div>${a.raw.length>1?`<p class="muted">Also accepted: ${a.raw.slice(1).map(esc).join(' · ')}</p>`:''}`}
+  else h+=`<h3 style="margin-top:18px">Every accepted answer, rarest first</h3>${chipsFor(q,i=>i==r.m?'me':'')}`;
+  if(q.n)h+=`<div class="note">${esc(q.n)}</div>`;
+  if(!ok)h+=`<p class="muted">Saved to Review Misses.</p>`;
+  return h}
+
+/* ---------- HOME ---------- */
+function renderHome(){
+  stop();setGauge([]);
+  const d=store.get(`pp-d-${today()}-${exam}`,null);const dd=d?d.res.reduce((s,r)=>s+r.p,0)*10:null;
+  const mc=misses().filter(id=>BYID[id]&&fits(BYID[id])).length;
+  const ICON={daily:[4,'var(--c5)'],unlimited:[2,'var(--c3)'],review:[6,'var(--c4)'],cards:[1,'var(--c1)'],progress:[5,'var(--c2)'],party:[7,'#ff8a3d'],practice:[0,'var(--c3)'],guide:[3,'var(--c2)']};
+  const card=(v,t,s,b,dis)=>`<div class="mode"><div class="head">${critter(ICON[v][0],ICON[v][1],dis?'worried':'happy',52)}<h3>${t}</h3></div><p>${s}</p><button class="${v=='daily'||v=='unlimited'?'go':''}" data-go="${v}" ${dis?'disabled':''}>${b}</button></div>`;
+  app.innerHTML=`<div class="hero"><div><h2 class="herot">Grow a culture of right answers.</h2><p>Every correct answer hatches a new microbe in your Petri dish. Rarer answers grow rarer, weirder critters.</p><div class="row"><button class="go" data-go="daily">${dd!=null?'See today\'s culture':'Play today\'s culture'}</button><button data-go="unlimited">Endless mode</button></div></div>${heroDish()}</div>
+  <h3 class="sect">Pick your exams</h3>
+  <p class="muted" style="margin:0">Study for one test or bundle any combination. Every mode uses your mix.</p>
+  <div class="exgrid">${EX.map(e=>`<button class="excard" style="--exc:${EXC[e.k]}" data-ex="${e.k}" aria-pressed="${exam.includes(e.k)}"><b>${e.n}</b><span>${e.d}</span><i class="t2">${CATS.concat(SINGLES).filter(q=>q.x.includes(e.k)).length} questions</i></button>`).join('')}</div>
+  <p class="mix">Your mix: <b>${exName()}</b> · ${poolAll().length} questions${dayStreak()?` · <span class="streak">${dayStreak()}-day study streak</span>`:''}</p>
+  <div class="modes">
+  ${card('daily','Daily Culture',dd!=null?`Done today: ${dd.toLocaleString()} m deep. Come back tomorrow.`:'7 open prompts, 1 minute each. Everyone gets the same prompts, so you can compare.',dd!=null?'See results':'Play today')}
+  ${card('unlimited','Unlimited','Endless questions from your mix. Build a streak, pick a subject, set the timer.','Start')}
+  ${card('review','Review Misses',mc?`${mc} missed question${mc>1?'s are':' is'} waiting for a rematch.`:'Questions you miss are saved here automatically.','Review',!mc)}
+  ${card('cards','Flashcards','Flip through questions at your own pace and mark what you knew. Great for quick review.','Study')}
+  ${card('progress','Progress',Object.keys(ST.q).length?`${Object.keys(ST.q).length} questions answered so far. See your strongest and weakest subjects.`:'Track accuracy by subject and drill your weak spots.','View')}
+  ${card('party','Party Mode','Pass-and-play with friends. Three timeouts and your colony is sterilized.','Set up')}
+  ${card('practice','Practice Culture','A random 7-prompt dive, any time, as often as you like.','Dive')}
+  ${card('guide','Lab Manual','Browse and search every question and accepted answer.','Browse')}
+  </div>
+  <h3 style="margin-top:24px">How it works</h3>
+  <ol class="how"><li>Type an answer. Spelling, word order and abbreviations don't have to be perfect.</li><li>Wrong? Keep guessing until the clock runs out.</li><li>Rarer correct answers grow rarer, higher-scoring colonies in your Petri dish.</li></ol>`;
+  app.querySelectorAll('.excard').forEach(b=>b.onclick=()=>toggleExam(b.dataset.ex));
+  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+}
+
+/* ---------- DIVE ---------- */
+let D=null;
+function newDive(daily){
+  const k=daily?`pp-d-${today()}-${exam}`:null;
+  const r=daily?rng(today()+exam):Math.random;
+  D={daily,key:k,cats:shuffle(pool(),r).slice(0,7),i:0,res:[],phase:'intro'};
+  if(daily){const saved=store.get(k,null);if(saved&&saved.res.length==7){D.res=saved.res;D.phase='done'}}
+}
+function renderDive(){
+  stop();const pts=D.res.reduce((s,r)=>s+r.p,0);setGauge(D.res.map(r=>r.t));
+  const lab=D.daily?'Daily Culture · '+today():'Practice Culture';
+  if(D.phase=='intro'){
+    app.innerHTML=`<span class="tag">${lab} · ${exName()}</span>
+    <h2 class="prompt">Seven prompts, one minute each. Culture the answers nobody else thinks of.</h2>
+    <p class="muted">Every prompt has many correct answers. Keep guessing until you land one, and your first correct answer locks in. Obvious answers grow common colonies; rare ones grow exotic strains worth far more.</p>
+    ${legend()}
+    <div class="row"><button class="go" id="start">Start culturing</button>${D.daily?'<span class="muted">Everyone with your exam mix gets the same 7 prompts today.</span>':''}</div>`;
+    document.getElementById('start').onclick=()=>{D.phase='ask';renderDive()};return}
+  const c=D.cats[D.i];
+  if(D.phase=='ask'){
+    ask(c,`<span class="tag">${esc(c.s)} · ${D.i+1} of 7</span>`,`<p class="muted">Culture so far: ${(pts*10).toLocaleString()} CFU</p>`,r=>{markMiss(c.id,r.m<0);D.res.push({cat:c.id,ans:r.ans,m:r.m,t:r.m<0?0:c.A[r.m].t,p:ptsFor(c,r.m),tries:r.tries});D.phase='reveal';renderDive()});return}
+  if(D.phase=='reveal'){
+    const r=D.res[D.res.length-1];
+    app.innerHTML=`<span class="tag">${esc(c.s)} · ${D.i+1} of 7</span>${revealHTML(c,r)}
+    <div class="row" style="margin-top:16px"><button class="go" id="nx">${D.i<6?'Next prompt':'See my culture'}</button><span class="muted">or press Enter</span></div>`;
+    const b=document.getElementById('nx');b.focus();b.onclick=()=>{if(D.i<6){D.i++;D.phase='ask'}else{D.phase='done';if(D.daily)store.set(D.key,{res:D.res})}renderDive()};return}
+  const sq=D.res.map(r=>SQ[r.t]).join('');const depth=pts*10;
+  const zone=depth>=5600?'an extremophile empire':depth>=4200?'a full bacterial lawn':depth>=2800?'a thriving culture':depth>=1400?'a healthy culture':'a sparse little plate';
+  const share=`Petri Party · ${lab} (${exName()})\n${sq}\n${depth.toLocaleString()} CFU grown\n${location.href.split('#')[0]}`;
+  app.innerHTML=`<span class="tag">${lab} · ${exName()}</span>
+  <div class="row" style="gap:20px;align-items:center;margin:12px 0">${dishSVG(D.res.map(r=>r.t),'dish mini')}<div><div class="big">${depth.toLocaleString()} CFU</div><p style="font-size:20px;margin:6px 0 0">You grew ${zone}. ${pts} of 700 points.</p></div></div>
+  <p class="squares" aria-label="Results by prompt">${sq}</p>
+  <table class="stack"><thead><tr><th>Prompt</th><th>Your answer</th><th>Tier</th></tr></thead><tbody>
+  ${D.res.map(r=>{const c=BYID[r.cat];return `<tr><td>${esc(c?c.p:'')}</td><td>${esc(r.m>=0?r.ans:'—')}</td><td class="t${r.t}"><b>${TN[r.t]}</b></td></tr>`}).join('')}</tbody></table>
+  <div class="row" style="margin-top:18px"><button class="go" id="cp">Copy result to share</button><button id="again">${D.daily?'Practice culture':'Grow another'}</button><button id="unl">Go unlimited</button><span id="cpm" class="muted"></span></div>
+  ${D.daily?'<p class="muted">A fresh Daily Culture is plated at midnight.</p>':''}`;
+  const cpm=document.getElementById('cpm');
+  document.getElementById('cp').onclick=()=>{navigator.clipboard.writeText(share).then(()=>cpm.textContent='Copied!',()=>cpm.textContent='Copy blocked, so select the squares above instead')};
+  document.getElementById('again').onclick=()=>go('practice');
+  document.getElementById('unl').onclick=()=>go('unlimited');
+}
+
+/* ---------- UNLIMITED + REVIEW ---------- */
+let U=null;
+function newUnlimited(review){
+  const subj=store.get('pp-usubj','');
+  let all=poolAll().filter(q=>!subj||q.s==subj);
+  if(review){const m=new Set(misses());all=poolAll().filter(q=>m.has(q.id))}
+  U={review,subj,tiers:[],deck:shuffle(all),i:0,n:0,ok:0,pts:0,streak:0,best:store.get('pp-ubest',0),phase:'intro',last:null,secs:store.get('pp-usecs',60)};
+}
+function uStats(){return `<div class="stats"><div><b>${U.pts.toLocaleString()}</b>points</div><div><b>${U.ok}/${U.n}</b>correct</div><div><b>${U.streak}</b>streak</div><div><b>${U.best}</b>best streak</div></div>`}
+function renderUnlimited(){
+  stop();setGauge(U.tiers);
+  const name=U.review?'Review Misses':'Unlimited';
+  if(U.phase=='intro'){
+    const subs=[...new Set(poolAll().map(q=>q.s))];
+    app.innerHTML=`<span class="tag">${name} · ${exName()} · ${U.deck.length} question${U.deck.length==1?'':'s'}</span>
+    <h2 class="prompt">${U.review?'Rematch the questions that got away.':'An endless culture of questions from your mix.'}</h2>
+    <p class="muted">${U.review?'Answer one correctly and it leaves this list. Miss it again and it stays.':'A mix of quick-recall questions and open prompts where rarer answers score more. No repeats until you\'ve seen the whole deck. Stop whenever you like.'}</p>
+    <div class="settings">
+    ${U.review?'':`<label>Subject<select id="subj"><option value="">All subjects</option>${subs.map(s=>`<option ${s==U.subj?'selected':''} value="${esc(s)}">${esc(s)} (${poolAll().filter(q=>q.s==s).length})</option>`).join('')}</select></label>`}
+    <label>Time per question<select id="secs">${[[30,'30 seconds'],[60,'1 minute'],[90,'90 seconds'],[0,'Untimed']].map(([v,l])=>`<option value="${v}" ${v==U.secs?'selected':''}>${l}</option>`).join('')}</select></label>
+    </div>
+    <button class="go" id="start" ${U.deck.length?'':'disabled'}>${U.deck.length?'Start':'Nothing to review yet'}</button>`;
+    const sj=document.getElementById('subj');if(sj)sj.onchange=e=>{store.set('pp-usubj',e.target.value);newUnlimited(false);renderUnlimited()};
+    document.getElementById('secs').onchange=e=>{U.secs=+e.target.value;store.set('pp-usecs',U.secs)};
+    document.getElementById('start').onclick=()=>{U.phase='ask';renderUnlimited()};return}
+  if(U.phase=='ask'){
+    if(U.i>=U.deck.length){if(U.review){U.phase='done';return renderUnlimited()}U.deck=shuffle(U.deck);U.i=0}
+    const q=U.deck[U.i];
+    ask(q,`<span class="tag">${esc(q.s)} · ${q.single?'Recall':'Open prompt'} · #${U.n+1}${U.review?' of '+U.deck.length:''}</span>`,uStats(),r=>{
+      U.n++;U.pts+=ptsFor(q,r.m,r.hinted);markMiss(q.id,r.m<0);
+      if(r.m>=0){U.tiers.push(q.single?q.t:q.A[r.m].t);U.ok++;U.streak++;if(U.streak>U.best){U.best=U.streak;store.set('pp-ubest',U.best)}}else U.streak=0;
+      U.last={q,r};U.i++;U.phase='reveal';renderUnlimited()},{secs:U.secs,hint:true,skip:true,quit:()=>{U.phase='done';renderUnlimited()}});return}
+  if(U.phase=='reveal'){
+    const {q,r}=U.last;const more=!U.review||U.i<U.deck.length;
+    const mile=r.m>=0&&[5,10,15,20,25,30,40,50,75,100].includes(U.streak);
+    app.innerHTML=`<span class="tag">${esc(q.s)} · #${U.n}</span>${mile?`<div class="toast ok milestone">${U.streak} in a row! ${U.streak>=25?'Absolutely unstoppable.':U.streak>=10?'You\'re on fire.':'Keep it going.'}</div>`:''}${revealHTML(q,r)}${uStats()}
+    <div class="row" style="margin-top:8px"><button class="go" id="nx">${more?'Next question':'Finish'}</button><button id="quit">End session</button><span class="muted">or press Enter</span></div>`;
+    const b=document.getElementById('nx');b.focus();b.onclick=()=>{U.phase=more?'ask':'done';renderUnlimited()};
+    document.getElementById('quit').onclick=()=>{U.phase='done';renderUnlimited()};return}
+  const acc=U.n?Math.round(U.ok/U.n*100):0;const left=misses().filter(id=>BYID[id]&&fits(BYID[id])).length;
+  app.innerHTML=`<span class="tag">${name} · session over</span>
+  <div class="big" style="margin:16px 0 6px">${acc}%</div><p style="font-size:20px;margin:0">${U.ok} of ${U.n} correct, with ${U.pts.toLocaleString()} points and a best streak of ${U.best}.</p>
+  ${uStats()}<div class="row"><button class="go" id="again">New session</button>${left?`<button id="rv">Review ${left} miss${left>1?'es':''}</button>`:''}<button id="hm">Home</button></div>`;
+  document.getElementById('again').onclick=()=>{newUnlimited(U.review);U.phase='ask';renderUnlimited()};
+  const rv=document.getElementById('rv');if(rv)rv.onclick=()=>go('review');
+  document.getElementById('hm').onclick=()=>go('home');
+}
+
+/* ---------- PARTY ---------- */
+const COLS=['#ff4f9a','#36b9ff','#7ed321','#ffc21a','#9b5cff','#ff8a3d','#22d3b5','#ff6b6b'];
+let P=store.get('pp-party',null)||{names:['Player 1','Player 2','Player 3'],secs:60};
+let G=null;
+function renderSetup(){
+  stop();setGauge([]);
+  app.innerHTML=`<span class="tag">Party Mode · pass-and-play · ${exName()}</span>
+  <h2 class="prompt">Take turns naming answers. Run out the clock and your colony takes an antibiotic hit. Three hits and it's sterilized.</h2>
+  <p class="muted">Wrong guesses and repeats don't cost anything, so keep guessing until your timer ends. Pass one phone around or share your screen on a call. The last colony standing wins the round, and rarer answers earn more points.</p>
+  <div id="pls">${P.names.map((n,i)=>`<div class="pl">${critter(i,COLS[i],'happy',48)}<input value="${esc(n)}" data-i="${i}" aria-label="Player ${i+1} name" maxlength="16"><button data-rm="${i}" aria-label="Remove player ${i+1}" ${P.names.length<=2?'disabled':''}>Remove</button></div>`).join('')}</div>
+  <div class="row" style="margin:12px 0 18px"><button id="add" ${P.names.length>=8?'disabled':''}>Add player</button>
+  <label class="row" style="gap:8px">Seconds per turn <select id="secs" style="width:auto">${[20,30,45,60,90].map(s=>`<option ${s==P.secs?'selected':''}>${s}</option>`).join('')}</select></label></div>
+  <button class="go" id="play">Start the party</button>`;
+  app.querySelectorAll('#pls input').forEach(el=>el.oninput=()=>{P.names[+el.dataset.i]=el.value;store.set('pp-party',P)});
+  app.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{P.names.splice(+b.dataset.rm,1);store.set('pp-party',P);renderSetup()});
+  document.getElementById('add').onclick=()=>{P.names.push('Player '+(P.names.length+1));store.set('pp-party',P);renderSetup()};
+  document.getElementById('secs').onchange=e=>{P.secs=+e.target.value;store.set('pp-party',P)};
+  document.getElementById('play').onclick=()=>{G={pl:P.names.map((n,i)=>({name:n.trim()||'Player '+(i+1),col:COLS[i],score:0,wins:0})),round:0,seen:[]};startRound()};
+}
+function startRound(){
+  let avail=pool().filter(c=>!G.seen.includes(c.id));if(!avail.length){G.seen=[];avail=pool()}
+  const cat=shuffle(avail)[0];G.seen.push(cat.id);
+  G.pl.forEach(p=>{p.st=0;p.out=false});
+  Object.assign(G,{cat,used:[],turn:G.round%G.pl.length,msg:null,phase:'turn'});G.round++;renderTurn();
+}
+function alive(){return G.pl.filter(p=>!p.out)}
+function nextTurn(){if(alive().length<=1)return endRound();do{G.turn=(G.turn+1)%G.pl.length}while(G.pl[G.turn].out);G.phase='turn';renderTurn()}
+function strike(why){const p=G.pl[G.turn];p.st++;if(p.st>=3){p.out=true;G.msg={ok:false,t:`${p.name}'s colony was sterilized! ${why}`}}else G.msg={ok:false,t:`${why} ${p.name} takes an antibiotic hit (${p.st}/3).`};nextTurn()}
+function fishRow(){return `<div class="fishes">${G.pl.map((p,i)=>`<div class="fish ${i==G.turn&&G.phase!='end'?'now':''} ${p.out?'out':''}">${critter(i,p.col,p.out?'dead':['happy','worried','sick'][p.st],82)}${esc(p.name)}<div class="muted" style="font-weight:600">${p.out?'Sterilized':p.score+' pts'+(p.wins?' · '+p.wins+' won':'')}</div></div>`).join('')}</div>`}
+function usedChips(){return `<div class="chips">${G.used.map(u=>`<span class="chip t${u.t}"><b>${esc(u.name)}</b></span>`).join('')||'<span class="muted">No answers yet.</span>'}</div>`}
+function renderTurn(){
+  stop();const p=G.pl[G.turn],c=G.cat;const end=Date.now()+P.secs*1000;
+  app.innerHTML=`${fishRow()}<div class="row" style="justify-content:space-between"><span class="tag">Round ${G.round} · ${esc(c.s)} · ${G.used.length}/${c.A.length} found</span><span class="tag" id="clock">${P.secs}s</span></div>
+  <h2 class="prompt"><span class="who">${critter(G.turn,p.col,'happy',34)}${esc(p.name)}'s turn:</span> ${esc(c.p)}</h2>
+  ${G.msg?`<div class="toast ${G.msg.ok?'ok':''}">${esc(G.msg.t)}</div>`:''}
+  <form id="f" class="row"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="${esc(p.name)}, your answer" aria-label="${esc(p.name)}'s answer"><button class="go">Submit</button></form>
+  <div id="fb" aria-live="polite"></div><div class="bar"><i id="tb"></i></div>
+  <h3>Already said</h3>${usedChips()}`;
+  const inp=document.getElementById('ans'),fb=document.getElementById('fb');inp.focus();
+  const say=(t,accept)=>{fb.innerHTML=`<div class="toast wrong shake">${esc(t)}</div>${accept?`<button id="acc" type="button" style="margin-bottom:8px">Group accepts “${esc(accept)}” (+${PTS[3]})</button>`:''}`;
+    const a=document.getElementById('acc');if(a)a.onclick=()=>{stop();G.used.push({name:accept,t:3,custom:key(accept)});p.score+=PTS[3];G.msg={ok:true,t:`Accepted by the group: ${accept}.`};nextTurn()}};
+  document.getElementById('f').onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(!v)return;inp.value='';inp.focus();
+    const m=match(v,c);
+    if(m>=0){if(G.used.some(u=>u.i==m))return say(`${c.A[m].name} was already said. Keep guessing.`);
+      stop();G.used.push({i:m,name:c.A[m].name,t:c.A[m].t});p.score+=PTS[c.A[m].t];G.msg={ok:true,t:`${p.name}: ${c.A[m].name} (${TN[c.A[m].t]}, +${PTS[c.A[m].t]}).`};
+      if(G.used.filter(u=>u.i!=null).length>=c.A.length)return endRound(true);return nextTurn()}
+    if(G.used.some(u=>u.custom==key(v)))return say(`${v} was already said. Keep guessing.`);
+    say(`“${v}” isn't on the list. Keep guessing.`,v)};
+  timer=setInterval(()=>{const left=Math.max(0,end-Date.now());document.getElementById('tb').style.width=left/(P.secs*10)+'%';document.getElementById('clock').textContent=Math.ceil(left/1000)+'s';if(!left){stop();strike('Out of time!')}},100);
+}
+function endRound(cleared){
+  stop();G.phase='end';const w=alive();w.forEach(p=>{p.wins++;p.score+=100});
+  const c=G.cat;const lead=G.pl.slice().sort((a,b)=>b.score-a.score);
+  app.innerHTML=`${fishRow()}<span class="tag">Round ${G.round} over · ${esc(c.s)}</span>
+  <h2 class="prompt">${cleared?'Plate cleared! Every answer was found.':esc(w.map(p=>p.name).join(' & '))+' '+(w.length>1?'survive':'survives')+' the antibiotics.'}</h2>
+  <p class="muted">Survivors get +100. Faded chips are the answers nobody said, so study those.</p>
+  ${chipsFor(c,i=>G.used.some(u=>u.i==i)?'':'dim')}
+  ${c.n?`<div class="note">${esc(c.n)}</div>`:''}
+  <table><thead><tr><th>Player</th><th>Points</th><th>Rounds won</th></tr></thead><tbody>${lead.map(p=>`<tr><td>${critter(G.pl.indexOf(p),p.col,p.out?'dead':'happy',30)} <b>${esc(p.name)}</b></td><td>${p.score}</td><td>${p.wins}</td></tr>`).join('')}</tbody></table>
+  <div class="row" style="margin-top:16px"><button class="go" id="nr">Next round</button><button id="ex">Change players</button></div>`;
+  document.getElementById('nr').onclick=startRound;document.getElementById('nr').focus();
+  document.getElementById('ex').onclick=renderSetup;
+}
+
+/* ---------- GUIDE ---------- */
+function renderGuide(q=''){
+  stop();setGauge([]);
+  const all=poolAll();const subs=[...new Set(all.map(c=>c.s))];const nq=key(q);
+  const hit=c=>!nq||key(c.p).includes(nq)||c.A.some(a=>a.P.some(x=>x.k.includes(nq)));
+  app.innerHTML=`<span class="tag">Lab Manual · ${exName()} · ${all.length} questions</span>
+  <h2 class="prompt">Every question and every accepted answer.</h2>
+  <input id="q" type="search" value="${esc(q)}" placeholder="Search a term, like 'glycolysis' or 'cornea'" aria-label="Search the field guide">
+  ${legend()}
+  ${subs.map(s=>{const ms=all.filter(c=>c.s==s&&!c.single&&hit(c)),ss=all.filter(c=>c.s==s&&c.single&&hit(c));if(!ms.length&&!ss.length)return'';
+    return `<h3 style="margin:22px 0 4px">${esc(s)}</h3>`+ms.map(c=>`<details ${nq?'open':''}><summary>${esc(c.p)} <span class="tag">${c.A.length} answers</span></summary>${chipsFor(c,()=>'')}${c.n?`<div class="note">${esc(c.n)}</div>`:''}</details>`).join('')
+    +(ss.length?`<details ${nq?'open':''}><summary>Quick-recall questions <span class="tag">${ss.length}</span></summary><table class="stack"><thead><tr><th>Question</th><th>Answer</th></tr></thead><tbody>${ss.map(c=>`<tr><td>${esc(c.p)}</td><td class="t${c.t}"><b>${esc(c.A[0].name)}</b></td></tr>`).join('')}</tbody></table></details>`:'')}).join('')||'<p class="muted">Nothing matches that search.</p>'}`;
+  const qi=document.getElementById('q');qi.oninput=()=>{const v=qi.value,pos=qi.selectionStart;renderGuide(v);const n=document.getElementById('q');n.focus();n.setSelectionRange(pos,pos)};
+}
+
+/* ---------- FLASHCARDS ---------- */
+let FC=null;
+function newCards(){const subj=store.get('pp-fsubj','');FC={subj,deck:shuffle(poolAll().filter(q=>!subj||q.s==subj)),i:0,got:0,miss:0,flipped:false,phase:'intro'}}
+function answerHTML(q){if(q.single){const a=q.A[0];return `<div class="chips"><span class="chip t${q.t} me"><b>${esc(a.name)}</b></span></div>${a.raw.length>1?`<p class="muted">Also accepted: ${a.raw.slice(1).map(esc).join(' · ')}</p>`:''}`}return `<p class="muted">${q.A.length} accepted answers, rarest first:</p>${chipsFor(q,()=>'')}`}
+function renderCards(){
+  stop();setGauge([]);
+  if(FC.phase=='intro'){
+    const subs=[...new Set(poolAll().map(q=>q.s))];
+    app.innerHTML=`<span class="tag">Flashcards · ${exName()}</span>
+    <h2 class="prompt">Quick review, no clock.</h2>
+    <p class="muted">Read the question, answer it in your head, then flip. Mark honestly: cards you miss go to Review Misses, and every card counts toward your Progress.</p>
+    <div class="settings"><label>Subject<select id="fsubj"><option value="">All subjects (${poolAll().length})</option>${subs.map(s=>`<option ${s==FC.subj?'selected':''} value="${esc(s)}">${esc(s)} (${poolAll().filter(q=>q.s==s).length})</option>`).join('')}</select></label></div>
+    <div class="row"><button class="go" id="start">Start flipping</button><span class="kbd">Keyboard: <b>Space</b> flip · <b>1</b> missed · <b>2</b> got it</span></div>`;
+    document.getElementById('fsubj').onchange=e=>{store.set('pp-fsubj',e.target.value);newCards();renderCards()};
+    document.getElementById('start').onclick=()=>{FC.phase='card';renderCards()};return}
+  if(FC.phase=='card'){
+    if(FC.i>=FC.deck.length){FC.phase='done';return renderCards()}
+    const q=FC.deck[FC.i];
+    app.innerHTML=`<div class="row" style="justify-content:space-between"><span class="tag">${esc(q.s)} · card ${FC.i+1} of ${FC.deck.length}</span><span class="tag">${FC.got} got · ${FC.miss} missed</span></div>
+    <div class="flash"><h2 class="prompt">${esc(q.p)}</h2>${FC.flipped?answerHTML(q)+(q.n?`<div class="note">${esc(q.n)}</div>`:''):''}</div>
+    <div class="row">${FC.flipped?'<button id="miss">Missed it</button><button class="go" id="got">Got it</button>':'<button class="go" id="flip">Show answer</button>'}<button id="end">End session</button></div>`;
+    FC.flip=()=>{FC.flipped=true;renderCards()};
+    FC.mark=ok=>{markMiss(q.id,!ok);ok?FC.got++:FC.miss++;FC.i++;FC.flipped=false;renderCards()};
+    const f=document.getElementById('flip');if(f){f.onclick=FC.flip;f.focus()}
+    const g=document.getElementById('got');if(g){g.onclick=()=>FC.mark(true);g.focus()}
+    const m=document.getElementById('miss');if(m)m.onclick=()=>FC.mark(false);
+    document.getElementById('end').onclick=()=>{FC.phase='done';renderCards()};return}
+  const n=FC.got+FC.miss;
+  app.innerHTML=`<span class="tag">Flashcards · session over</span>
+  <div class="big" style="margin:16px 0 6px">${n?Math.round(FC.got/n*100):0}%</div><p style="font-size:20px;margin:0">You knew ${FC.got} of ${n} card${n==1?'':'s'}.</p>
+  <div class="row" style="margin-top:16px"><button class="go" id="again">New deck</button>${FC.miss?'<button id="rv">Review my misses</button>':''}<button id="hm">Home</button></div>`;
+  document.getElementById('again').onclick=()=>{newCards();FC.phase='card';renderCards()};
+  const rv=document.getElementById('rv');if(rv)rv.onclick=()=>go('review');
+  document.getElementById('hm').onclick=()=>go('home');
+}
+document.addEventListener('keydown',e=>{if(view!='cards'||!FC||FC.phase!='card'||e.metaKey||e.ctrlKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
+  if(e.key==' '&&!FC.flipped){e.preventDefault();FC.flip()}else if(FC.flipped&&e.key=='1'){e.preventDefault();FC.mark(false)}else if(FC.flipped&&e.key=='2'){e.preventDefault();FC.mark(true)}});
+
+/* ---------- PROGRESS ---------- */
+function renderProgress(confirmReset){
+  stop();setGauge([]);
+  const all=poolAll();const subs=[...new Set(all.map(q=>q.s))];
+  const rows=subs.map(s=>{const qs=all.filter(q=>q.s==s);let c=0,w=0,seen=0;qs.forEach(q=>{const r=ST.q[q.id];if(r){c+=r[0];w+=r[1];seen++}});return{s,n:qs.length,seen,c,w,acc:c+w?Math.round(c/(c+w)*100):null}});
+  const C=rows.reduce((a,r)=>a+r.c,0),W=rows.reduce((a,r)=>a+r.w,0),seen=rows.reduce((a,r)=>a+r.seen,0);
+  const weak=rows.filter(r=>r.c+r.w>=3).sort((a,b)=>a.acc-b.acc)[0];
+  const todo=misses().filter(id=>BYID[id]&&fits(BYID[id])).length;
+  app.innerHTML=`<span class="tag">Progress · ${exName()}</span>
+  <h2 class="prompt">${C+W?`${Math.round(C/(C+W)*100)}% correct across ${(C+W).toLocaleString()} answers.`:'Your progress will show up here.'}</h2>
+  <div class="stats"><div><b>${seen}/${all.length}</b>questions seen</div><div><b>${dayStreak()}</b>day streak</div><div><b>${todo}</b>to review</div><div><b>${store.get('pp-ubest',0)}</b>best streak</div></div>
+  ${weak?`<div class="note">Weakest subject right now: <b>${esc(weak.s)}</b> at ${weak.acc}% correct. <button id="drillw" style="margin-left:8px;min-height:36px">Drill it</button></div>`:'<p class="muted">Answer a few questions in any mode except Party Mode, and your subject breakdown fills in here.</p>'}
+  ${todo?`<button id="rv" style="margin:6px 0">Review ${todo} missed question${todo>1?'s':''}</button>`:''}
+  <h3 style="margin-top:20px">By subject</h3><p class="muted" style="margin:4px 0 0;font-size:14px">Teal bar: share of the subject you've seen. Gold line: your accuracy.</p>
+  ${rows.map(r=>`<div class="pr"><b>${esc(r.s)}</b><div class="track" title="${r.seen} of ${r.n} seen"><i style="width:${r.seen/r.n*100}%"></i><i class="acc" style="width:${r.acc||0}%"></i></div><span class="muted">${r.acc==null?'Not started':r.acc+'% correct · '+r.seen+'/'+r.n+' seen'}</span><button data-drill="${esc(r.s)}">Drill</button></div>`).join('')}
+  <p class="muted" style="font-size:14px;margin-top:18px">Progress is saved in this browser only, so it won't follow you to another device.</p>
+  ${confirmReset?'<div class="toast">This erases all progress, streaks and Review Misses in this browser. <button id="yes" style="margin-left:8px">Yes, erase it</button> <button id="no">Cancel</button></div>':'<button id="reset">Reset progress</button>'}`;
+  const drill=s=>{store.set('pp-usubj',s);go('unlimited')};
+  app.querySelectorAll('[data-drill]').forEach(b=>b.onclick=()=>drill(b.dataset.drill));
+  const dw=document.getElementById('drillw');if(dw)dw.onclick=()=>drill(weak.s);
+  const rv=document.getElementById('rv');if(rv)rv.onclick=()=>go('review');
+  const rs=document.getElementById('reset');if(rs)rs.onclick=()=>renderProgress(true);
+  const y=document.getElementById('yes');if(y)y.onclick=()=>{ST={q:{},days:[]};store.set('pp-stats',ST);store.set('pp-miss',[]);store.set('pp-ubest',0);renderProgress()};
+  const no=document.getElementById('no');if(no)no.onclick=()=>renderProgress();
+}
+
+/* ---------- NAV ---------- */
+window.__ppTest={answer:()=>U&&U.deck[U.i]?U.deck[U.i].A[0].raw[0]:null};
+const VIEWS=['home','daily','practice','unlimited','cards','review','party','guide','progress'];
+function go(v){
+  view=v;stop();document.body.dataset.view=v;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v==v?'page':'false'));
+  if(v=='daily'){newDive(true);renderDive()}
+  else if(v=='practice'){newDive(false);renderDive()}
+  else if(v=='unlimited'){newUnlimited(false);renderUnlimited()}
+  else if(v=='review'){newUnlimited(true);renderUnlimited()}
+  else if(v=='party')renderSetup();
+  else if(v=='guide')renderGuide();
+  else if(v=='cards'){newCards();renderCards()}
+  else if(v=='progress')renderProgress();
+  else renderHome();
+  try{history.replaceState(null,'',v=='home'?location.pathname:'#'+v)}catch(e){}
+  window.scrollTo({top:0});
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+document.querySelectorAll('.pills [data-ex]').forEach(b=>b.onclick=()=>b.dataset.ex=='all'?setExam(ALL):toggleExam(b.dataset.ex));
+document.getElementById('home').onclick=e=>{e.preventDefault();go('home')};
+syncPills();
+{const tb=document.getElementById('theme');const sun='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="4.5" fill="#ffc21a"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',moon='<svg viewBox="0 0 24 24" fill="#9b5cff" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
+  const isDark=()=>document.documentElement.dataset.theme?document.documentElement.dataset.theme=='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  const paint=()=>{const d=isDark();tb.innerHTML=d?sun:moon;tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');tb.setAttribute('aria-pressed',d)};
+  tb.onclick=()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('pp-theme',t)}catch(e){}paint()};paint()}
+const h=location.hash.slice(1);go(VIEWS.includes(h)?h:'home');
+window.addEventListener('hashchange',()=>{const v=location.hash.slice(1)||'home';if(VIEWS.includes(v)&&v!==view)go(v)});
+}
+</script>
+</body>
+</html>
