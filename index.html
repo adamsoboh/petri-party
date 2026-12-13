@@ -10,12 +10,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14111f);--ink:light-dark(#211a33,#f4f0ff);--dim:light-dark(#625a78,#bdb4d9);--card:light-dark(#ffffff,#1e1a2e);--surf:light-dark(#f6f3ff,#2a2540);--edge:light-dark(#211a33,#5f5585);--shadow:light-dark(#211a33,#05030b);--plate:light-dark(#ffffff,#2b2642);--agar:light-dark(#fff3c4,#352d58);
+:root{color-scheme:light dark;--bg:light-dark(#fbfaff,#14111f);--ink:light-dark(#211a33,#f4f0ff);--dim:light-dark(#625a78,#bdb4d9);--card:light-dark(#ffffff,#1e1a2e);--surf:light-dark(#f6f3ff,#2a2540);--edge:light-dark(#211a33,#5f5585);--shadow:light-dark(#211a33,#05030b);--plate:light-dark(#ffffff,#2b2642);--agar:light-dark(#fff3c4,#352d58);
 --c1:#ffc21a;--c2:#7ed321;--c3:#36b9ff;--c4:#9b5cff;--c5:#ff4f9a;--go:#ff4f9a;
 --t0:light-dark(#8a8499,#958ead);--t1:light-dark(#9a6400,#ffd34d);--t2:light-dark(#3d8400,#9be84a);--t3:light-dark(#0a6fbf,#6fcbff);--t4:light-dark(#6b2fe0,#bd94ff);--t5:light-dark(#cc1464,#ff7ab4)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=dark] body{background-image:none}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) body{background-image:none}}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+body{margin:0;background-color:var(--bg);background-image:var(--bgpat,none);background-size:640px 640px;color:var(--ink);font:500 16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 h1,h2,h3{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.08;margin:0;letter-spacing:.2px}
 button,input,select{font:inherit;font-size:16px}
 button{cursor:pointer;border:3px solid var(--edge);border-radius:999px;min-height:46px;padding:0 20px;font-weight:900;background:var(--card);color:var(--ink);box-shadow:0 4px 0 var(--shadow);transition:transform .08s,box-shadow .08s}
@@ -291,6 +292,12 @@ const FACE_SC=[.95,.95,.8,.95,.9,.75,.9,.95];
 function creature(k,col,mood='happy'){k=((k%KINDS.length)+KINDS.length)%KINDS.length;const c=mood=='dead'?'#c9c4d6':col;
   let g=KINDS[k](c);if(mood=='sick')g+=`<circle cx="-18" cy="15" r="4" fill="${OL}" opacity=".18"/><circle cx="17" cy="17" r="3" fill="${OL}" opacity=".18"/>`;
   return g+face(mood,FACE_SC[k])}
+// Light-mode wallpaper: a repeating tile of small, faded critters in assorted colors.
+{const P=['#ffc21a','#7ed321','#36b9ff','#9b5cff','#ff4f9a','#ff8a3d','#22d3b5'];const r=rng('wallpaper');const N=4,S=640;let g='';
+ for(let i=0;i<N;i++)for(let j=0;j<N;j++){if(r()<.15)continue;const x=(i+.5)*S/N+(r()-.5)*100,y=(j+.5)*S/N+((i%2)?40:-40)+(r()-.5)*40,k=Math.floor(r()*8),c=P[Math.floor(r()*P.length)],sc=.3+r()*.2,rot=Math.round(r()*90-45);
+  g+=`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${rot}) scale(${sc.toFixed(2)})">${creature(k,c,'happy')}</g>`}
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${S}" height="${S}" viewBox="0 0 ${S} ${S}"><g opacity=".38">${g}</g></svg>`;
+ document.documentElement.style.setProperty('--bgpat',`url("data:image/svg+xml,${encodeURIComponent(svg)}")`)}
 const critter=(k,col,mood,size=64,cls='')=>`<svg class="critter ${cls}" width="${size}" height="${size}" viewBox="-60 -60 120 120" aria-hidden="true">${creature(k,col,mood)}</svg>`;
 // Tiers: kind + bright fill color
 const TK=[0,0,1,2,3,4];
@@ -637,7 +644,7 @@ function renderProgress(confirmReset){
   <div class="stats"><div><b>${seen}/${all.length}</b>questions seen</div><div><b>${dayStreak()}</b>day streak</div><div><b>${todo}</b>to review</div><div><b>${store.get('pp-ubest',0)}</b>best streak</div></div>
   ${weak?`<div class="note">Weakest subject right now: <b>${esc(weak.s)}</b> at ${weak.acc}% correct. <button id="drillw" style="margin-left:8px;min-height:36px">Drill it</button></div>`:'<p class="muted">Answer a few questions in any mode except Party Mode, and your subject breakdown fills in here.</p>'}
   ${todo?`<button id="rv" style="margin:6px 0">Review ${todo} missed question${todo>1?'s':''}</button>`:''}
-  <h3 style="margin-top:20px">By subject</h3><p class="muted" style="margin:4px 0 0;font-size:14px">Teal bar: share of the subject you've seen. Gold line: your accuracy.</p>
+  <h3 style="margin-top:20px">By subject</h3><p class="muted" style="margin:4px 0 0;font-size:14px">Blue bar: share of the subject you've seen. Pink line: your accuracy.</p>
   ${rows.map(r=>`<div class="pr"><b>${esc(r.s)}</b><div class="track" title="${r.seen} of ${r.n} seen"><i style="width:${r.seen/r.n*100}%"></i><i class="acc" style="width:${r.acc||0}%"></i></div><span class="muted">${r.acc==null?'Not started':r.acc+'% correct · '+r.seen+'/'+r.n+' seen'}</span><button data-drill="${esc(r.s)}">Drill</button></div>`).join('')}
   <p class="muted" style="font-size:14px;margin-top:18px">Progress is saved in this browser only, so it won't follow you to another device.</p>
   ${confirmReset?'<div class="toast">This erases all progress, streaks and Review Misses in this browser. <button id="yes" style="margin-left:8px">Yes, erase it</button> <button id="no">Cancel</button></div>':'<button id="reset">Reset progress</button>'}`;
