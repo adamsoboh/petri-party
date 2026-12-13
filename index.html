@@ -7,6 +7,7 @@
 <meta name="claude:search" content="Petri Party is a cartoon lab-themed study game for the MCAT, DAT, OAT, GRE and PA-CAT, one exam at a time. Every correct answer hatches a smiling cartoon microbe in your Petri dish, and rarer answers grow rarer critters. Each exam has its own Daily Culture and Endless mode, plus Flashcards, Review Misses, Progress, a searchable Lab Manual and Party Mode for friends, with a light and dark mode toggle. It resembles rare-answer trivia crossed with flashcards.">
 <script>try{const t=localStorage.getItem('pp-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <script src="bank.js"></script>
+<script src="broad.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -113,6 +114,20 @@ a.excard:hover{transform:translateY(-3px) rotate(-.6deg)}a.excard .critter{margi
 .chip{font-size:14px;font-weight:800;padding:5px 13px;border-radius:99px;border:3px solid currentColor;background:var(--card)}
 .chip.me{background:currentColor}.chip.me b{color:var(--card)}
 .chip.dim{opacity:.55;border-style:dashed}
+.chip.more{color:var(--dim);border-style:dotted;background:transparent}
+.tiers{display:grid;gap:6px;margin:12px 0 16px;max-width:520px}
+.tb{display:grid;grid-template-columns:96px 1fr 40px;align-items:center;gap:10px;font-weight:800;font-size:14px}
+.tb em{font-style:normal;text-align:right}
+.trk{height:14px;border-radius:99px;background:var(--surf);border:2px solid var(--edge);overflow:hidden}
+.trk i{display:block;height:100%;border-radius:99px}
+.tf1{background:var(--c1)}.tf2{background:var(--c2)}.tf3{background:var(--c3)}.tf4{background:var(--c4)}.tf5{background:var(--c5)}
+.tierrow{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:start;border-top:2px dashed var(--edge);padding-top:6px}
+.tierlab{font-weight:900;font-size:14px;padding-top:16px}
+.tierhd{font-weight:900;font-size:14px;margin-top:12px}.tierhd span{opacity:.6;margin-left:6px}
+details.allans{margin-top:12px}details.allans summary{cursor:pointer;font-weight:900}
+.accrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 10px}
+.accrow button{border-style:dashed}
+@media(max-width:620px){.tierrow{grid-template-columns:1fr;gap:0}.tierlab{padding-top:4px}.tb{grid-template-columns:86px 1fr 34px}}
 .t0{color:var(--t0)}.t1{color:var(--t1)}.t2{color:var(--t2)}.t3{color:var(--t3)}.t4{color:var(--t4)}.t5{color:var(--t5)}
 .big{font-family:"Lilita One",sans-serif;font-size:clamp(44px,8vw,72px);line-height:1}
 .muted{color:var(--dim)}
@@ -235,15 +250,21 @@ function toks(s){s=String(s).replace(/[παβγλρΔθμ°]/g,c=>GR[c]).normali
 const key=s=>toks(s).join('');
 const norm=key;
 const dep=n=>n.length>3?n.replace(/s$/,''):n;
+// Generic words ("energy", "artery", "disease") can be left off when the rest names one answer.
+const GENERIC=new Set('energy force law laws principle rule effect theory equation cell cells muscle muscles bone bones nerve nerves artery arteries vein veins gland glands lobe organ enzyme enzymes hormone hormones protein proteins disease disorder syndrome infection virus bacteria bacterium test scan exam procedure surgeon specialist doctor medicine unit units gas acid reaction type form process system structure tissue membrane class technique method deficiency area region'.split(' '));
+const coreOf=T=>{const c=T.filter(w=>!GENERIC.has(w)&&!GENERIC.has(dep(w)));return c.length?dep(c.join('')):''};
 const NUMRE=/^[-+−]?\d+(\.\d+)?$/;
 const sgnOf=x=>/(^|[^\w.])[-−]\s*\d|\b(negative|minus)\b/i.test(String(x));
-function prep(al){return al.map(r=>{const T=toks(r);const k=T.join('');const sg=sgnOf(r);return{r,T,k,d:dep(k),so:[...T].sort().join(''),sg,dig:sg||/\d/.test(r),num:NUMRE.test(r.trim())?Math.abs(parseFloat(r.replace('−','-'))):null}}).filter(x=>x.k)}
+function prep(al){return al.map(r=>{const T=toks(r);const k=T.join('');const sg=sgnOf(r);return{r,T,k,d:dep(k),c:coreOf(T),so:[...T].sort().join(''),sg,dig:sg||/\d/.test(r),num:NUMRE.test(r.trim())?Math.abs(parseFloat(r.replace('−','-'))):null}}).filter(x=>x.k)}
 function parseA(str){return str.split('|').map(x=>{const i=x.lastIndexOf(':');const al=x.slice(0,i).split('/');return{name:al[0],raw:al,P:prep(al),t:+x.slice(i+1)}})}
-const CATS=RAW.concat(window.EXTRA_MULTI||[]).map((c,i)=>({...c,id:'m'+i,A:parseA(c.a)}));
+// Broad prompts (broad.js): tier comes from the group; repeated answers keep their first (most common) tier.
+const BROAD=(window.BROAD||[]).map(b=>{const seen=new Set(),parts=[];b.t.forEach((g,ti)=>g.split('|').forEach(it=>{const al=it.split('/').map(s=>s.trim()).filter(Boolean);if(!al.length||seen.has(key(al[0])))return;const keep=al.filter(a=>{const k=key(a);if(!k||seen.has(k))return false;seen.add(k);return true});parts.push(keep.join('/')+':'+(ti+1))}));return{s:b.s,e:b.e,p:b.p,n:b.n||'',b:true,a:parts.join('|')}});
+const CATS=RAW.concat(window.EXTRA_MULTI||[]).concat(BROAD).map((c,i)=>({...c,id:'m'+i,A:parseA(c.a)}));
 const SINGLES=[];{let s='Biology',e='mo';(window.SINGLE_TEXT||'').split('\n').forEach(l=>{l=l.trim();if(!l)return;if(l[0]=='#'){[s,e]=l.slice(1).split('|');return}const f=l.split('|');if(f.length<3)return;const al=f[2].split('/');SINGLES.push({s,e,p:f[1],n:f[3]||'',single:true,t:+f[0],id:'s'+SINGLES.length,A:[{name:al[0],raw:al,P:prep(al),t:+f[0]}]})})}
 function lev(a,b){if(Math.abs(a.length-b.length)>3)return 99;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]==b[j-1]?0:1));p=c}return p[b.length]}
 // Forgiving matcher: exact, plural, word order, numbers, typos (~1 edit per 5 letters), extra words.
-function match(inp,cat){
+let AMB=false;
+function match1(inp,cat){
   const T=toks(inp);if(!T.length)return -1;const k=T.join(''),d=dep(k),so=[...T].sort().join('');
   const neg=sgnOf(inp);const ok=p=>!p.dig||p.sg===neg;const A=cat.A;const find=f=>{for(let i=0;i<A.length;i++)if(A[i].P.some(p=>ok(p)&&f(p)))return i;return -1};
   let m=find(p=>p.k==k);if(m>=0)return m;
@@ -251,11 +272,19 @@ function match(inp,cat){
   m=find(p=>p.so==so);if(m>=0)return m;
   const raw=String(inp).replace(/,/g,'');const nums=(raw.match(/\d+(\.\d+)?/g)||[]).map(Number);(raw.match(/\d+(\.\d+)?\s*\/\s*\d+(\.\d+)?/g)||[]).forEach(f=>{const [a,b]=f.split('/').map(Number);if(b)nums.push(a/b)});const pm=raw.match(/(\d+(\.\d+)?)\s*%/);if(pm)nums.push(+pm[1]/100);
   if(nums.length){m=find(p=>p.num!=null&&nums.some(n=>Math.abs(n-p.num)<=Math.abs(p.num)*0.01+1e-9));if(m>=0)return m}
+  const ic=coreOf(T);if(ic.length>=4&&!/\d/.test(ic)){const hits=new Set();A.forEach((a,i)=>a.P.forEach(p=>{if(ok(p)&&p.c==ic)hits.add(i)}));if(hits.size==1)return [...hits][0];if(hits.size>1){AMB=true;return -1}}
   if(d.length>=4){let best=-1,bs=0;A.forEach((a,i)=>a.P.forEach(p=>{if(!ok(p)||p.d.length<4||p.d[0]!=d[0]||/\d/.test(d)||/\d/.test(p.d))return;const L=Math.max(p.d.length,d.length);const r=1-lev(d,p.d)/L;const need=L>=12?0.78:L>=5?0.8:0.75;if(r>=need&&r>bs){bs=r;best=i}}));if(best>=0)return best}
   const ts=new Set(T);let best=-1,bl=0;
-  A.forEach((a,i)=>a.P.forEach(p=>{if(!ok(p)||p.k.length<3||!p.T.every(w=>ts.has(w)||T.some(x=>x.length>=5&&w.length>=5&&x[0]==w[0]&&lev(x,w)<=1)))return;if(T.some(w=>NEG.has(w)&&!p.T.includes(w)))return;if(p.k.length>bl){bl=p.k.length;best=i}}));
+  A.forEach((a,i)=>a.P.forEach(p=>{if(!ok(p)||p.k.length<3||!p.T.every(w=>ts.has(w)||T.some(x=>x.length>=5&&w.length>=5&&x[0]==w[0]&&lev(x,w)<=1)))return;if(T.some(w=>NEG.has(w)&&!p.T.includes(w)))return;
+    // Extra words are fine if they're generic, or if the answer is most of what was typed.
+    const extra=T.filter(w=>!p.T.includes(w)&&!p.T.some(x=>x.length>=5&&w.length>=5&&x[0]==w[0]&&lev(x,w)<=1));if(extra.some(w=>!GENERIC.has(w)&&!GENERIC.has(dep(w)))&&p.k.length<k.length*0.6)return;
+    if(p.k.length>bl){bl=p.k.length;best=i}}));
   return best}
-function nearMiss(inp,q){const d=dep(key(inp));if(d.length<4)return false;let b=0;q.A.forEach(a=>a.P.forEach(p=>{if(/\d/.test(p.d))return;const L=Math.max(p.d.length,d.length);b=Math.max(b,1-lev(d,p.d)/L)}));return b>=0.6}
+// Accepts several guesses in one entry ("light (radiant), photon"): tries the whole thing first, then each piece.
+function match(inp,cat){AMB=false;let m=match1(inp,cat);if(m>=0)return m;const s=String(inp);if(/\d/.test(s))return -1;
+  const parts=s.split(/[,;\/()\[\]&+]|\s(?:or|and|aka|i\.?e\.?)\s/i).map(x=>x.trim()).filter(x=>x&&x!=s.trim());const amb=AMB;
+  if(parts.length>1)for(const x of parts){m=match1(x,cat);if(m>=0){AMB=false;return m}}AMB=amb||AMB;return -1}
+function nearMiss(inp,q){const d=dep(key(inp));if(d.length<4)return false;let b=0;q.A.forEach(a=>a.P.forEach(p=>{if(/\d/.test(p.d))return;const L=Math.max(p.d.length,d.length);b=Math.max(b,1-lev(d,p.d)/L)}));return b>=(q.A.length>40?0.72:0.6)}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const ET='America/New_York';
@@ -337,7 +366,7 @@ let exam=PATHMODE?examFromPath():null;
 let view='home',timer=null;
 const app=document.getElementById('app');
 const fits=c=>[...exam].some(k=>c.x.includes(k));
-const pool=()=>CATS.filter(fits);
+const pool=()=>{const b=CATS.filter(c=>c.b&&fits(c));return b.length>=7?b:CATS.filter(fits)};
 const poolAll=()=>CATS.concat(SINGLES).filter(fits);
 const exName=()=>exam?EX.find(e=>e.k==exam).n:'';
 function setExam(k){if(!/^[mdoga]$/.test(k)||k==exam)return;if(PATHMODE){location.href='/'+SLUG[k]+(view&&view!='home'&&view!='landing'?'#'+view:'');return}exam=k;syncPills();G=null;go(view=='landing'?'home':view)}
@@ -348,8 +377,20 @@ function syncPills(){document.querySelectorAll('[data-ex]').forEach(b=>b.setAttr
 function setGauge(tiers){tiers=tiers||[];document.getElementById('dishbox').innerHTML=dishSVG(tiers);const n=tiers.filter(t=>t>0).length;document.getElementById('cfu').textContent=(tiers.reduce((s,t)=>s+PTS[t],0)*10).toLocaleString()+' CFU';document.getElementById('dishsub').textContent=n?`${n} ${n==1?'colony':'colonies'} this session`:'Right answers hatch microbes here.'}
 function stop(){if(timer){clearInterval(timer);timer=null}}
 function legend(){return `<div class="legend">${[1,2,3,4,5].map(t=>`<div>${critter(TK[t],TC[t],'happy',40)}<span><b class="t${t}">${TN[t]}</b>${PTS[t]} pts</span></div>`).join('')}</div>`}
+const chip=(a,m)=>`<span class="chip t${a.t} ${m||''}"><b>${esc(a.name)}</b></span>`;
+const BIG=40;
 function chipsFor(cat,mark){
-  return `<div class="chips">${cat.A.map((a,i)=>({a,i})).sort((x,y)=>y.a.t-x.a.t).map(({a,i})=>{const m=mark(i);return `<span class="chip t${a.t} ${m||''}"><b>${esc(a.name)}</b></span>`}).join('')}</div>`}
+  if(cat.A.length<=BIG)return `<div class="chips">${cat.A.map((a,i)=>({a,i})).sort((x,y)=>y.a.t-x.a.t).map(({a,i})=>chip(a,mark(i))).join('')}</div>`;
+  return [1,2,3,4,5].map(t=>{const L=cat.A.map((a,i)=>({a,i})).filter(x=>x.a.t==t);return L.length?`<div class="tierhd t${t}">${TN[t]} <span>${L.length}</span></div><div class="chips">${L.map(({a,i})=>chip(a,mark(i))).join('')}</div>`:''}).join('')}
+const tierCounts=q=>[0,1,2,3,4,5].map(t=>q.A.filter(a=>a.t==t).length);
+// Compact answer view: tier bars, a sample per tier (always including highlighted ones), then "show all".
+function answersHTML(q,mark,pri=()=>false){
+  if(q.A.length<=BIG)return chipsFor(q,mark);
+  const n=tierCounts(q),mx=Math.max(...n.slice(1));const r=rng(q.id);
+  let h=`<div class="tiers" aria-label="Answers by rarity">${[1,2,3,4,5].map(t=>`<div class="tb"><b class="t${t}">${TN[t]}</b><span class="trk"><i class="tf${t}" style="width:${Math.max(4,n[t]/mx*100)}%"></i></span><em>${n[t]}</em></div>`).join('')}</div>`;
+  h+=[1,2,3,4,5].map(t=>{const L=q.A.map((a,i)=>({a,i})).filter(x=>x.a.t==t);if(!L.length)return'';const top=L.filter(x=>pri(x.i));const rest=shuffle(L.filter(x=>!pri(x.i)),r);const cap=t==1?8:6;const show=top.concat(rest.slice(0,Math.max(0,cap-top.length)));const more=L.length-show.length;
+    return `<div class="tierrow"><span class="tierlab t${t}">${TN[t]}</span><div class="chips">${show.map(({a,i})=>chip(a,mark(i))).join('')}${more>0?`<span class="chip more">+${more} more</span>`:''}</div></div>`}).join('');
+  return h+`<details class="allans"><summary>Show all ${q.A.length} answers</summary>${chipsFor(q,mark)}</details>`}
 const misses=()=>store.get('pp-miss',[]);
 function markMiss(id,missed){const m=new Set(misses());missed?m.add(id):m.delete(id);store.set('pp-miss',[...m]);logAnswer(id,!missed)}
 let ST=store.get('pp-stats',null)||{q:{},days:[]};
@@ -373,7 +414,7 @@ function ask(q,head,foot,done,o={}){
   document.getElementById('f').onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(!v)return;const m=match(v,q);
     if(m>=0)return finish(v,m);
     tries.push(v);inp.value='';inp.focus();
-    fb.innerHTML=`<div class="toast wrong shake">${nearMiss(v,q)?'So close! Check your spelling and try again.':'Not quite. Keep guessing'+(secs?' while the clock runs.':'.')}</div><div class="chips">${tries.map(t=>`<span class="chip t0 dim"><b>${esc(t)}</b></span>`).join('')}</div>`};
+    fb.innerHTML=`<div class="toast wrong shake">${AMB?'That matches more than one answer. Be a bit more specific.':nearMiss(v,q)?'So close! Check your spelling and try again.':(q.single?'Not quite.':'Not on our list.')+' Keep guessing'+(secs?' while the clock runs.':'.')}</div><div class="chips">${tries.map(t=>`<span class="chip t0 dim"><b>${esc(t)}</b></span>`).join('')}</div>`};
   const h=document.getElementById('hint');if(h)h.onclick=()=>{hinted=true;const n=q.A[0].name;h.disabled=true;h.textContent=`Starts with “${n[0]}” · ${n.replace(/[^A-Za-z0-9]/g,'').length} characters`;inp.focus()};
   const sk=document.getElementById('skip');if(sk)sk.onclick=()=>finish(tries[tries.length-1]||'',-1,true);
   const qu=document.getElementById('quit');if(qu&&o.quit)qu.onclick=()=>{stop();o.quit()};
@@ -385,8 +426,9 @@ function revealHTML(q,r){
   let h=`<h2 class="prompt" style="font-size:28px">${esc(q.p)}</h2>
   <div class="row"><div class="big t${t} ${ok?'pop':''}">${title}${ok?'<span class="burst" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>':''}</div><div class="muted" style="font-size:20px">${ok?'“'+esc(r.ans)+'” · +'+ptsFor(q,r.m,r.hinted)+' pts'+(r.hinted?' (hint used)':''):(r.tries.length?r.tries.length+' wrong '+(r.tries.length>1?'guesses':'guess'):'')}</div></div>`;
   if(ok&&key(r.ans)!=q.A[r.m].P[0].k)h+=`<p class="muted">Counted as <b>${esc(q.A[r.m].name)}</b>.</p>`;
+  if(ok&&!q.single&&q.A.length>BIG)h+=`<p class="muted rarity">One of ${tierCounts(q)[t]} <b class="t${t}">${TN[t]}</b> answers out of ${q.A.length}. ${t<=1?'Most players think of this one first.':t==2?'A solid answer, but plenty of people get there.':t==3?'Most players won\'t come up with this one.':'A deep cut. Very few players will name this.'}</p>`;
   if(q.single){const a=q.A[0];h+=`<h3 style="margin-top:18px">Answer</h3><div class="chips"><span class="chip t${q.t} me"><b>${esc(a.name)}</b></span></div>${a.raw.length>1?`<p class="muted">Also accepted: ${a.raw.slice(1).map(esc).join(' · ')}</p>`:''}`}
-  else h+=`<h3 style="margin-top:18px">Every accepted answer, rarest first</h3>${chipsFor(q,i=>i==r.m?'me':'')}`;
+  else h+=`<h3 style="margin-top:18px">${q.A.length>BIG?q.A.length+' accepted answers':'Every accepted answer, rarest first'}</h3>${answersHTML(q,i=>i==r.m?'me':'',i=>i==r.m)}`;
   if(q.n)h+=`<div class="note">${esc(q.n)}</div>`;
   if(!ok)h+=`<p class="muted">Saved to Review Misses.</p>`;
   return h}
@@ -447,13 +489,14 @@ function renderDive(){
   if(D.phase=='intro'){
     app.innerHTML=`<span class="tag">${lab} · ${exName()}</span>
     <h2 class="prompt">Seven prompts, one minute each. Culture the answers nobody else thinks of.</h2>
-    <p class="muted">Every prompt has many correct answers. Keep guessing until you land one, and your first correct answer locks in. Obvious answers grow common colonies; rare ones grow exotic strains worth far more.</p>
+    <p class="muted">Every prompt has dozens to hundreds of correct answers. Keep guessing until you land one, and your first correct answer locks in.</p>
+    <div class="note"><b>How rarity works:</b> it's about how familiar an answer is, not luck. For “name a bone,” the few answers nearly everyone says first (femur, skull, ribs) are Common. Textbook answers most people still reach (tibia, clavicle) are Uncommon. Answers you'd only reach by really knowing the material are Rare (hyoid, calcaneus), and the deep cuts are Exotic (pisiform, sella turcica) or Extremophile (fabella). Name the obscure answer you know, not the first one that comes to mind.</div>
     ${legend()}
     <div class="row"><button class="go" id="start">Start culturing</button>${D.daily?`<span class="muted">Everyone studying the ${exName()} gets the same 7 prompts today. New prompts every day at midnight Eastern.</span>`:''}</div>`;
     document.getElementById('start').onclick=()=>{D.phase='ask';renderDive()};return}
   const c=D.cats[D.i];
   if(D.phase=='ask'){
-    ask(c,`<span class="tag">${esc(c.s)} · ${D.i+1} of 7</span>`,`<p class="muted">Culture so far: ${(pts*10).toLocaleString()} CFU</p>`,r=>{markMiss(c.id,r.m<0);D.res.push({cat:c.id,ans:r.ans,m:r.m,t:r.m<0?0:c.A[r.m].t,p:ptsFor(c,r.m),tries:r.tries});D.phase='reveal';renderDive()});return}
+    ask(c,`<span class="tag">${esc(c.s)} · ${D.i+1} of 7${c.A.length>BIG?' · '+c.A.length+' answers':''}</span>`,`<p class="muted">Culture so far: ${(pts*10).toLocaleString()} CFU</p>`,r=>{markMiss(c.id,r.m<0);D.res.push({cat:c.id,ans:r.ans,m:r.m,t:r.m<0?0:c.A[r.m].t,p:ptsFor(c,r.m),tries:r.tries});D.phase='reveal';renderDive()});return}
   if(D.phase=='reveal'){
     const r=D.res[D.res.length-1];
     app.innerHTML=`<span class="tag">${esc(c.s)} · ${D.i+1} of 7</span>${revealHTML(c,r)}
@@ -562,7 +605,7 @@ function renderTurn(){
   <div id="fb" aria-live="polite"></div><div class="bar"><i id="tb"></i></div>
   <h3>Already said</h3>${usedChips()}`;
   const inp=document.getElementById('ans'),fb=document.getElementById('fb');inp.focus();
-  const say=(t,accept)=>{fb.innerHTML=`<div class="toast wrong shake">${esc(t)}</div>${accept?`<button id="acc" type="button" style="margin-bottom:8px">Group accepts “${esc(accept)}” (+${PTS[3]})</button>`:''}`;
+  const say=(t,accept)=>{fb.innerHTML=`<div class="toast wrong shake">${esc(t)}</div>${accept?`<div class="accrow"><button id="acc" type="button">Our group accepts “${esc(accept)}” (+${PTS[3]})</button><span class="muted">Only if it's truly correct. Our list doesn't have every answer yet.</span></div>`:''}`;
     const a=document.getElementById('acc');if(a)a.onclick=()=>{stop();G.used.push({name:accept,t:3,custom:key(accept)});p.score+=PTS[3];G.msg={ok:true,t:`Accepted by the group: ${accept}.`};nextTurn()}};
   document.getElementById('f').onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(!v)return;inp.value='';inp.focus();
     const m=match(v,c);
@@ -570,7 +613,8 @@ function renderTurn(){
       stop();G.used.push({i:m,name:c.A[m].name,t:c.A[m].t});p.score+=PTS[c.A[m].t];G.msg={ok:true,t:`${p.name}: ${c.A[m].name} (${TN[c.A[m].t]}, +${PTS[c.A[m].t]}).`};
       if(G.used.filter(u=>u.i!=null).length>=c.A.length)return endRound(true);return nextTurn()}
     if(G.used.some(u=>u.custom==key(v)))return say(`${v} was already said. Keep guessing.`);
-    say(`“${v}” isn't on the list. Keep guessing.`,v)};
+    if(AMB)return say(`“${v}” matches more than one answer. Be more specific.`);
+    say(`“${v}” isn't on our list. Keep guessing.`,v)};
   timer=setInterval(()=>{const left=Math.max(0,end-Date.now());document.getElementById('tb').style.width=left/(P.secs*10)+'%';document.getElementById('clock').textContent=Math.ceil(left/1000)+'s';if(!left){stop();strike('Out of time!')}},100);
 }
 function endRound(cleared){
@@ -578,8 +622,8 @@ function endRound(cleared){
   const c=G.cat;const lead=G.pl.slice().sort((a,b)=>b.score-a.score);
   app.innerHTML=`${fishRow()}<span class="tag">Round ${G.round} over · ${esc(c.s)}</span>
   <h2 class="prompt">${cleared?'Plate cleared! Every answer was found.':esc(w.map(p=>p.name).join(' & '))+' '+(w.length>1?'survive':'survives')+' the antibiotics.'}</h2>
-  <p class="muted">Survivors get +100. Faded chips are the answers nobody said, so study those.</p>
-  ${chipsFor(c,i=>G.used.some(u=>u.i==i)?'':'dim')}
+  <p class="muted">Survivors get +100. Solid chips were said this round; faded chips are answers nobody said, so study those.</p>
+  ${answersHTML(c,i=>G.used.some(u=>u.i==i)?'':'dim',i=>G.used.some(u=>u.i==i))}
   ${c.n?`<div class="note">${esc(c.n)}</div>`:''}
   <table><thead><tr><th>Player</th><th>Points</th><th>Rounds won</th></tr></thead><tbody>${lead.map(p=>`<tr><td>${critter(G.pl.indexOf(p),p.col,p.out?'dead':'happy',30)} <b>${esc(p.name)}</b></td><td>${p.score}</td><td>${p.wins}</td></tr>`).join('')}</tbody></table>
   <div class="row" style="margin-top:16px"><button class="go" id="nr">Next round</button><button id="ex">Change players</button></div>`;
@@ -605,7 +649,7 @@ function renderGuide(q=''){
 /* ---------- FLASHCARDS ---------- */
 let FC=null;
 function newCards(){const subj=store.get('pp-fsubj','');FC={subj,deck:shuffle(poolAll().filter(q=>!subj||q.s==subj)),i:0,got:0,miss:0,flipped:false,phase:'intro'}}
-function answerHTML(q){if(q.single){const a=q.A[0];return `<div class="chips"><span class="chip t${q.t} me"><b>${esc(a.name)}</b></span></div>${a.raw.length>1?`<p class="muted">Also accepted: ${a.raw.slice(1).map(esc).join(' · ')}</p>`:''}`}return `<p class="muted">${q.A.length} accepted answers, rarest first:</p>${chipsFor(q,()=>'')}`}
+function answerHTML(q){if(q.single){const a=q.A[0];return `<div class="chips"><span class="chip t${q.t} me"><b>${esc(a.name)}</b></span></div>${a.raw.length>1?`<p class="muted">Also accepted: ${a.raw.slice(1).map(esc).join(' · ')}</p>`:''}`}return `<p class="muted">${q.A.length} accepted answers${q.A.length>BIG?'':', rarest first'}:</p>${answersHTML(q,()=>'')}`}
 function renderCards(){
   stop();setGauge([]);
   if(FC.phase=='intro'){
@@ -667,7 +711,7 @@ function renderProgress(confirmReset){
 }
 
 /* ---------- NAV ---------- */
-window.__ppTest={answer:()=>U&&U.deck[U.i]?U.deck[U.i].A[0].raw[0]:null};
+window.__ppTest={answer:()=>U&&U.deck[U.i]?U.deck[U.i].A[0].raw[0]:null,go:v=>go(v),endRound:()=>endRound(false)};
 const VIEWS=['home','daily','practice','unlimited','cards','review','party','guide','progress'];
 function go(v){
   if(!exam){view='landing';stop();document.body.dataset.view='landing';renderLanding();try{history.replaceState(null,'',location.pathname)}catch(e){}window.scrollTo({top:0});return}

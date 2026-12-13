@@ -4,7 +4,7 @@ pages:
   stage: deploy
   script:
     - mkdir -p public
-    - cp index.html bank.js public/
+    - cp index.html bank.js broad.js public/
   artifacts:
     paths:
       - public
