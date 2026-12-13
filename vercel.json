@@ -1,0 +1,9 @@
+{
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/:p(pacat|PACAT|PaCat)", "destination": "/pa-cat", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/:exam(mcat|dat|oat|gre|pa-cat|MCAT|DAT|OAT|GRE|PA-CAT|Mcat|Dat|Oat|Gre|Pa-cat|Pa-Cat)", "destination": "/index.html" }
+  ]
+}

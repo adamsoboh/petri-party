@@ -10,6 +10,8 @@ A cartoon, Petri-dish-themed study game for the MCAT, DAT, OAT, GRE and PA-CAT. 
 - **Lab Manual**: every question and accepted answer, searchable.
 - Light and dark mode toggle.
 
+Live at **petriparty.xyz**: the root is a landing page where you pick your exam, and each exam has its own page at `/mcat`, `/dat`, `/oat`, `/gre` and `/pa-cat` (routed by `vercel.json`).
+
 Static site, no build step: `index.html` (app) and `bank.js` (question bank).
 
 Independent study tool, not affiliated with the AAMC, ADA, ASCO, ETS or Exam Master.

@@ -49,7 +49,7 @@ nav button[aria-current=page]{background:var(--c1);color:#211a33}
 </style>
 <div class="top">
 <header>
-  <a class="brand" id="home" href="#">
+  <a class="brand" id="home" href="/">
     <svg width="64" height="64" viewBox="-60 -60 120 120" aria-hidden="true"><g id="logo"></g></svg>
     <div><h1><span>Petri</span> Party</h1><p>Grow a culture of right answers · MCAT, DAT, OAT, GRE &amp; PA-CAT</p></div>
   </a>
@@ -74,7 +74,15 @@ nav button[aria-current=page]{background:var(--c1);color:#211a33}
 
 <style>
 main{max-width:1160px;margin:0 auto;padding:24px 16px 40px;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:24px;align-items:start}
-body[data-view=home] main{grid-template-columns:minmax(0,1fr)}body[data-view=home] .side{display:none}
+body[data-view=home] main,body[data-view=landing] main{grid-template-columns:minmax(0,1fr)}body[data-view=home] .side,body[data-view=landing] .side,body[data-view=landing] nav,body[data-view=landing] .pills{display:none}
+a.excard{border:3px solid var(--edge);color:var(--ink);text-decoration:none;background:color-mix(in srgb,var(--exc) 16%,var(--card));transition:transform .1s}
+a.excard:hover{transform:translateY(-3px) rotate(-.6deg)}a.excard .critter{margin:-4px 0 4px -4px}
+.land .excard{min-height:250px}
+.gopill{margin-top:10px;align-self:stretch;text-align:center;font-weight:900;color:#211a33!important;background:var(--exc);border:3px solid var(--edge);border-radius:99px;padding:8px 10px;box-shadow:0 3px 0 var(--shadow)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px}
+.steps div{background:var(--surf);border:3px solid var(--edge);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:6px}.steps b{font-size:18px}.steps span{color:var(--dim);font-weight:700;font-size:15px}
+@media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr)}}
+#switch{color:var(--t3);font-weight:900}
 @media(max-width:880px){main{grid-template-columns:minmax(0,1fr)}.side{display:none}}
 .card{background:var(--card);border:3px solid var(--edge);border-radius:30px;padding:clamp(18px,4vw,34px);box-shadow:0 7px 0 var(--shadow)}
 .side{position:sticky;top:16px;text-align:center;padding:20px}
@@ -306,14 +314,19 @@ const ALL='mdoga';
 const EXC={m:'var(--c5)',d:'var(--c3)',o:'var(--c2)',g:'var(--c1)',a:'var(--c4)'};
 function X(s,e){if(/[dga]/.test(e))return e;if(s=='Psych/Soc')return 'ma';if(s=='Physics')return 'mo';if(e=='o')return 'do';if(e=='m')return 'ma';return 'mdoa'}
 CATS.forEach(c=>c.x=X(c.s,c.e));SINGLES.forEach(c=>c.x=X(c.s,c.e));
-let exam=String(store.get('pp-exam1','m'));if(!/^[mdoga]$/.test(exam))exam='m';
+const SLUG={m:'mcat',d:'dat',o:'oat',g:'gre',a:'pa-cat'};
+const PATHMODE=/(^|\.)petriparty\.xyz$|\.vercel\.app$/.test(location.hostname);
+function examFromPath(){const seg=(location.pathname.split('/').filter(Boolean).pop()||'').toLowerCase().replace(/^pacat$/,'pa-cat');return Object.keys(SLUG).find(k=>SLUG[k]==seg)||null}
+let exam=PATHMODE?examFromPath():null;
 let view='home',timer=null;
 const app=document.getElementById('app');
 const fits=c=>[...exam].some(k=>c.x.includes(k));
 const pool=()=>CATS.filter(fits);
 const poolAll=()=>CATS.concat(SINGLES).filter(fits);
-const exName=()=>EX.find(e=>e.k==exam).n;
-function setExam(k){if(!/^[mdoga]$/.test(k)||k==exam)return;exam=k;store.set('pp-exam1',exam);syncPills();G=null;go(view)}
+const exName=()=>exam?EX.find(e=>e.k==exam).n:'';
+function setExam(k){if(!/^[mdoga]$/.test(k)||k==exam)return;if(PATHMODE){location.href='/'+SLUG[k]+(view&&view!='home'&&view!='landing'?'#'+view:'');return}exam=k;syncPills();G=null;go(view=='landing'?'home':view)}
+function toLanding(){if(PATHMODE){location.href='/';return}exam=null;G=null;go('home')}
+function dailyStatus(k){const r=store.get(`pp-d-${today()}-${k}`,null);return r&&r.res.length==7?`Today's culture: ${(r.res.reduce((a,x)=>a+x.p,0)*10).toLocaleString()} CFU`:`Daily ready · ${CATS.concat(SINGLES).filter(q=>q.x.includes(k)).length} questions`}
 
 function syncPills(){document.querySelectorAll('[data-ex]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ex==exam))}
 function setGauge(tiers){tiers=tiers||[];document.getElementById('dishbox').innerHTML=dishSVG(tiers);const n=tiers.filter(t=>t>0).length;document.getElementById('cfu').textContent=(tiers.reduce((s,t)=>s+PTS[t],0)*10).toLocaleString()+' CFU';document.getElementById('dishsub').textContent=n?`${n} ${n==1?'colony':'colonies'} this session`:'Right answers hatch microbes here.'}
@@ -369,11 +382,8 @@ function renderHome(){
   const mc=misses().filter(id=>BYID[id]&&fits(BYID[id])).length;
   const ICON={daily:[4,'var(--c5)'],unlimited:[2,'var(--c3)'],review:[6,'var(--c4)'],cards:[1,'var(--c1)'],progress:[5,'var(--c2)'],party:[7,'#ff8a3d'],practice:[0,'var(--c3)'],guide:[3,'var(--c2)']};
   const card=(v,t,s,b,dis)=>`<div class="mode"><div class="head">${critter(ICON[v][0],ICON[v][1],dis?'worried':'happy',52)}<h3>${t}</h3></div><p>${s}</p><button class="${v=='daily'||v=='unlimited'?'go':''}" data-go="${v}" ${dis?'disabled':''}>${b}</button></div>`;
-  app.innerHTML=`<div class="hero"><div><h2 class="herot">Grow a culture of right answers.</h2><p>Every correct answer hatches a new microbe in your Petri dish. Rarer answers grow rarer, weirder critters.</p><div class="row"><button class="go" data-go="daily">${dd!=null?'See today\'s '+exName()+' culture':'Play today\'s '+exName()+' culture'}</button><button data-go="unlimited">Endless ${exName()}</button></div></div>${heroDish()}</div>
-  <h3 class="sect">Pick your exam</h3>
-  <p class="muted" style="margin:0">Each exam has its own Daily Culture, Endless mode, flashcards and progress. Switch any time.</p>
-  <div class="exgrid">${EX.map(e=>`<button class="excard" style="--exc:${EXC[e.k]}" data-ex="${e.k}" aria-pressed="${exam==e.k}"><b>${e.n}</b><span>${e.d}</span><i class="t2">${(()=>{const r=store.get(`pp-d-${today()}-${e.k}`,null);return r&&r.res.length==7?`Daily done · ${(r.res.reduce((a,x)=>a+x.p,0)*10).toLocaleString()} CFU`:`Daily ready · ${CATS.concat(SINGLES).filter(q=>q.x.includes(e.k)).length} questions`})()}</i></button>`).join('')}</div>
-  <p class="mix">Studying: <b>${exName()}</b> · ${poolAll().length} questions${dayStreak()?` · <span class="streak">${dayStreak()}-day study streak</span>`:''}</p>
+  app.innerHTML=`<div class="hero"><div><span class="tag" style="background:${EXC[exam]};color:#211a33">${exName()}</span><h2 class="herot" style="margin-top:10px">Your ${exName()} culture lab.</h2><p>${EX.find(e=>e.k==exam).d}. Every correct answer hatches a microbe in your dish, and rarer answers grow rarer critters.</p><div class="row"><button class="go" data-go="daily">${dd!=null?'See today\'s '+exName()+' culture':'Play today\'s '+exName()+' culture'}</button><button data-go="unlimited">Endless ${exName()}</button></div></div>${heroDish()}</div>
+  <p class="mix">Studying <b>${exName()}</b> · ${poolAll().length} questions${dayStreak()?` · <span class="streak">${dayStreak()}-day study streak</span>`:''} · <a href="/" id="switch">Switch exam</a></p>
   <div class="modes">
   ${card('daily','Daily Culture',dd!=null?`Done today: ${dd.toLocaleString()} CFU grown. A fresh ${exName()} culture is plated at midnight.`:'7 open '+exName()+' prompts, 1 minute each. Everyone studying the '+exName()+' gets the same set, so you can compare.',dd!=null?'See results':'Play today')}
   ${card('unlimited','Endless','Nonstop '+exName()+' questions. Build a streak, pick a subject, set the timer.','Start')}
@@ -386,8 +396,25 @@ function renderHome(){
   </div>
   <h3 style="margin-top:24px">How it works</h3>
   <ol class="how"><li>Type an answer. Spelling, word order and abbreviations don't have to be perfect.</li><li>Wrong? Keep guessing until the clock runs out.</li><li>Rarer correct answers grow rarer, higher-scoring colonies in your Petri dish.</li></ol>`;
-  app.querySelectorAll('.excard').forEach(b=>b.onclick=()=>setExam(b.dataset.ex));
+  {const sw=document.getElementById('switch');if(sw)sw.onclick=e=>{e.preventDefault();toLanding()}}
   app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+}
+
+/* ---------- LANDING ---------- */
+function renderLanding(){
+  stop();setGauge([]);document.title='Petri Party · Study games for the MCAT, DAT, OAT, GRE & PA-CAT';
+  const K=[4,1,7,2,6];
+  app.innerHTML=`<div class="hero"><div><h2 class="herot">Grow a culture of right answers.</h2><p>Pick your exam to start. Every correct answer hatches a new microbe in your Petri dish, and rarer answers grow rarer, weirder critters.</p></div>${heroDish()}</div>
+  <h3 class="sect">Choose your exam</h3>
+  <p class="muted" style="margin:0;font-weight:700">Each exam has its own Daily Culture, Endless mode, flashcards and progress.</p>
+  <div class="exgrid land">${EX.map((e,i)=>`<a class="excard" href="${PATHMODE?'/'+SLUG[e.k]:'#'}" data-ex="${e.k}" style="--exc:${EXC[e.k]}">${critter(K[i],EXC[e.k],'happy',60)}<b>${e.n}</b><span>${e.d}</span><i class="t2">${dailyStatus(e.k)}</i><span class="gopill">Start ${e.n}</span></a>`).join('')}</div>
+  <h3 class="sect" style="margin-top:30px">How it works</h3>
+  <div class="steps">
+    <div>${critter(0,'var(--c1)','happy',64)}<b>1. Pick your exam</b><span>MCAT, DAT, OAT, GRE or PA-CAT. Each has its own daily prompts and endless question deck.</span></div>
+    <div>${critter(2,'var(--c3)','worried',64)}<b>2. Type your answer</b><span>Spelling doesn't have to be perfect. Wrong? Keep guessing until the clock runs out.</span></div>
+    <div>${critter(4,'var(--c5)','happy',64)}<b>3. Grow your culture</b><span>Rare correct answers hatch rare critters. Track progress and drill your weak spots.</span></div>
+  </div>`;
+  app.querySelectorAll('.excard').forEach(a=>a.onclick=e=>{if(!PATHMODE){e.preventDefault();setExam(a.dataset.ex)}});
 }
 
 /* ---------- DIVE ---------- */
@@ -627,6 +654,8 @@ function renderProgress(confirmReset){
 window.__ppTest={answer:()=>U&&U.deck[U.i]?U.deck[U.i].A[0].raw[0]:null};
 const VIEWS=['home','daily','practice','unlimited','cards','review','party','guide','progress'];
 function go(v){
+  if(!exam){view='landing';stop();document.body.dataset.view='landing';renderLanding();try{history.replaceState(null,'',location.pathname)}catch(e){}window.scrollTo({top:0});return}
+  document.title=exName()+' · Petri Party';
   view=v;stop();document.body.dataset.view=v;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v==v?'page':'false'));
   if(v=='daily'){newDive(true);renderDive()}
   else if(v=='practice'){newDive(false);renderDive()}
@@ -642,7 +671,7 @@ function go(v){
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 document.querySelectorAll('.pills [data-ex]').forEach(b=>b.onclick=()=>setExam(b.dataset.ex));
-document.getElementById('home').onclick=e=>{e.preventDefault();go('home')};
+document.getElementById('home').onclick=e=>{e.preventDefault();toLanding()};
 syncPills();
 {const tb=document.getElementById('theme');const sun='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="4.5" fill="#ffc21a"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',moon='<svg viewBox="0 0 24 24" fill="#9b5cff" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
   const isDark=()=>document.documentElement.dataset.theme?document.documentElement.dataset.theme=='dark':matchMedia('(prefers-color-scheme: dark)').matches;
