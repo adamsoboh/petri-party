@@ -449,7 +449,7 @@ function renderDive(){
     <h2 class="prompt">Seven prompts, one minute each. Culture the answers nobody else thinks of.</h2>
     <p class="muted">Every prompt has many correct answers. Keep guessing until you land one, and your first correct answer locks in. Obvious answers grow common colonies; rare ones grow exotic strains worth far more.</p>
     ${legend()}
-    <div class="row"><button class="go" id="start">Start culturing</button>${D.daily?'<span class="muted">Everyone studying the ${exName()} gets the same 7 prompts today. New prompts every day at midnight Eastern.</span>':''}</div>`;
+    <div class="row"><button class="go" id="start">Start culturing</button>${D.daily?`<span class="muted">Everyone studying the ${exName()} gets the same 7 prompts today. New prompts every day at midnight Eastern.</span>`:''}</div>`;
     document.getElementById('start').onclick=()=>{D.phase='ask';renderDive()};return}
   const c=D.cats[D.i];
   if(D.phase=='ask'){
