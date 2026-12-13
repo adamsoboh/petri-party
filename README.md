@@ -1,9 +1,9 @@
 # Petri Party
 
-A cartoon, Petri-dish-themed study game for the MCAT, DAT, OAT, GRE and PA-CAT. Every correct answer hatches a microbe in your dish, and rarer answers grow rarer critters.
+A cartoon, Petri-dish-themed study game for the MCAT, DAT, OAT, GRE and PA-CAT. Pick one exam at a time; each has its own Daily Culture and Endless mode. Every correct answer hatches a microbe in your dish, and rarer answers grow rarer critters.
 
 - **Daily Culture**: 7 open prompts a day, 1 minute each; rarer correct answers score more.
-- **Unlimited**: endless questions (~920) with subject focus, timer options and hints.
+- **Endless**: nonstop questions for your chosen exam with subject focus, timer options and hints.
 - **Flashcards**: untimed flip-and-mark review (keyboard: Space, 1, 2).
 - **Review Misses** and **Progress**: missed questions return; accuracy by subject with one-tap drills.
 - **Party Mode**: pass-and-play multiplayer; three timeouts and your microbe is sterilized.
