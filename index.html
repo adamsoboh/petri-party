@@ -246,45 +246,60 @@ const RAW=[
 const STOP=new Set(['the','a','an','of','and','in','to','is','its','are','called','with','for','on','by','vs','versus','it','that','which']);
 const NEG=new Set(['non','not','anti','un','no']);
 const GR={'π':' pi ','α':' alpha ','β':' beta ','γ':' gamma ','λ':' lambda ','ρ':' rho ','Δ':' delta ','θ':' theta ','μ':' mu ','°':' '};
-function toks(s){s=String(s).replace(/[παβγλρΔθμ°]/g,c=>GR[c]).normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/['’]/g,'');const t=s.split(/[^a-z0-9]+/).filter(Boolean);const f=t.filter(w=>!STOP.has(w));return f.length?f:t}
+function toks(s){s=String(s).replace(/[παβγλρΔθμ°]/g,c=>GR[c]).normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/['’]/g,'');const t=s.split(/[^a-z0-9]+/).filter(Boolean);const f=t.filter((w,i)=>!STOP.has(w)||(i>0&&w.length==1));return f.length?f:t}
 const key=s=>toks(s).join('');
 const norm=key;
 const dep=n=>n.length>3?n.replace(/s$/,''):n;
 // Generic words ("energy", "artery", "disease") can be left off when the rest names one answer.
-const GENERIC=new Set('energy force law laws principle rule effect theory equation cell cells muscle muscles bone bones nerve nerves artery arteries vein veins gland glands lobe organ enzyme enzymes hormone hormones protein proteins disease disorder syndrome infection virus bacteria bacterium test scan exam procedure surgeon specialist doctor medicine unit units gas acid reaction type form process system structure tissue membrane class technique method deficiency area region'.split(' '));
+const GENERIC=new Set('energy force law laws principle rule effect theory equation cell cells muscle muscles bone bones nerve nerves artery arteries vein veins gland glands lobe organ enzyme enzymes hormone hormones protein proteins disease disorder syndrome infection virus bacteria bacterium test scan exam procedure surgeon specialist doctor medicine unit units gas acid reaction type form process system structure tissue membrane class technique method deficiency area region machine device apparatus tool instrument kit equipment thing'.split(' '));
 const coreOf=T=>{const c=T.filter(w=>!GENERIC.has(w)&&!GENERIC.has(dep(w)));return c.length?dep(c.join('')):''};
 const NUMRE=/^[-+−]?\d+(\.\d+)?$/;
 const sgnOf=x=>/(^|[^\w.])[-−]\s*\d|\b(negative|minus)\b/i.test(String(x));
-function prep(al){return al.map(r=>{const T=toks(r);const k=T.join('');const sg=sgnOf(r);return{r,T,k,d:dep(k),c:coreOf(T),so:[...T].sort().join(''),sg,dig:sg||/\d/.test(r),num:NUMRE.test(r.trim())?Math.abs(parseFloat(r.replace('−','-'))):null}}).filter(x=>x.k)}
+// Spelling-insensitive key: singular forms, British/American spellings (ae/oe, ph/f, y/i, s/z), doubled letters.
+const sing=w=>w.length>4?w.replace(/ies$/,'y').replace(/(ch|sh|ss|x|z)es$/,'$1').replace(/ae$/,'a').replace(/([^aeiou])i$/,'$1us').replace(/([^su])s$/,'$1'):w;
+const canon=T=>T.map(sing).join('').replace(/ae/g,'e').replace(/oe/g,'e').replace(/ph/g,'f').replace(/y/g,'i').replace(/z/g,'s').replace(/(.)\1+/g,'$1');
+function prep(al){return al.map(r=>{const T=toks(r);const k=T.join('');const sg=sgnOf(r);return{r,T,k,d:dep(k),cn:canon(T),ac:T.length>=2?T.map(w=>w[0]).join(''):'',c:coreOf(T),so:[...T].sort().join(''),sg,dig:sg||/\d/.test(r),num:NUMRE.test(r.trim())?Math.abs(parseFloat(r.replace('−','-'))):null}}).filter(x=>x.k)}
 function parseA(str){return str.split('|').map(x=>{const i=x.lastIndexOf(':');const al=x.slice(0,i).split('/');return{name:al[0],raw:al,P:prep(al),t:+x.slice(i+1)}})}
 // Broad prompts (broad.js): tier comes from the group; repeated answers keep their first (most common) tier.
-const BROAD=(window.BROAD||[]).map(b=>{const seen=new Set(),parts=[];b.t.forEach((g,ti)=>g.split('|').forEach(it=>{const al=it.split('/').map(s=>s.trim()).filter(Boolean);if(!al.length||seen.has(key(al[0])))return;const keep=al.filter(a=>{const k=key(a);if(!k||seen.has(k))return false;seen.add(k);return true});parts.push(keep.join('/')+':'+(ti+1))}));return{s:b.s,e:b.e,p:b.p,n:b.n||'',b:true,a:parts.join('|')}});
+// Broad prompts (broad.js): tier comes from the group. Any repeat of an alias merges into the answer that already has it.
+const BROAD=(window.BROAD||[]).map(b=>{const items=[],own=new Map();b.t.forEach((g,ti)=>(g||'').split('|').forEach(it=>{const al=it.split('/').map(s=>s.trim()).filter(Boolean);if(!al.length)return;let tgt=null;for(const a of al){const k=key(a);if(k.length>=3&&own.has(k)){tgt=own.get(k);break}}if(!tgt){if(own.has(key(al[0])))return;tgt={al:[],t:ti+1};items.push(tgt)}al.forEach(a=>{const k=key(a);if(k&&!own.has(k)){own.set(k,tgt);tgt.al.push(a)}})}));return{s:b.s,e:b.e,p:b.p,n:b.n||'',b:true,a:items.filter(x=>x.al.length).map(x=>x.al.join('/')+':'+x.t).join('|')}});
 const CATS=RAW.concat(window.EXTRA_MULTI||[]).concat(BROAD).map((c,i)=>({...c,id:'m'+i,A:parseA(c.a)}));
 const SINGLES=[];{let s='Biology',e='mo';(window.SINGLE_TEXT||'').split('\n').forEach(l=>{l=l.trim();if(!l)return;if(l[0]=='#'){[s,e]=l.slice(1).split('|');return}const f=l.split('|');if(f.length<3)return;const al=f[2].split('/');SINGLES.push({s,e,p:f[1],n:f[3]||'',single:true,t:+f[0],id:'s'+SINGLES.length,A:[{name:al[0],raw:al,P:prep(al),t:+f[0]}]})})}
 function lev(a,b){if(Math.abs(a.length-b.length)>3)return 99;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]==b[j-1]?0:1));p=c}return p[b.length]}
 // Forgiving matcher: exact, plural, word order, numbers, typos (~1 edit per 5 letters), extra words.
-let AMB=false;
+// Forgiving matcher. Passes, in order: exact, plural, spelling variants, word order, numbers, abbreviations (TLC),
+// leaving off generic words, typos, extra words, and partial names ("broca" for Broca's area).
+let AMB=false,LASTC=[];
+const tokEq=(w,x)=>x==w||dep(x)==dep(w)||sing(x)==sing(w)||(w.length>=4&&w.length>=x.length-2&&x.startsWith(w))||(w.length>=5&&x.length>=5&&x[0]==w[0]&&lev(x,w)<=(w.length>=10?2:1));
 function match1(inp,cat){
-  const T=toks(inp);if(!T.length)return -1;const k=T.join(''),d=dep(k),so=[...T].sort().join('');
+  LASTC=[];const T=toks(inp);if(!T.length)return -1;const k=T.join(''),d=dep(k),so=[...T].sort().join(''),cn=canon(T);
   const neg=sgnOf(inp);const ok=p=>!p.dig||p.sg===neg;const A=cat.A;const find=f=>{for(let i=0;i<A.length;i++)if(A[i].P.some(p=>ok(p)&&f(p)))return i;return -1};
   let m=find(p=>p.k==k);if(m>=0)return m;
   m=find(p=>p.d==d);if(m>=0)return m;
+  m=find(p=>p.cn==cn);if(m>=0)return m;
   m=find(p=>p.so==so);if(m>=0)return m;
   const raw=String(inp).replace(/,/g,'');const nums=(raw.match(/\d+(\.\d+)?/g)||[]).map(Number);(raw.match(/\d+(\.\d+)?\s*\/\s*\d+(\.\d+)?/g)||[]).forEach(f=>{const [a,b]=f.split('/').map(Number);if(b)nums.push(a/b)});const pm=raw.match(/(\d+(\.\d+)?)\s*%/);if(pm)nums.push(+pm[1]/100);
   if(nums.length){m=find(p=>p.num!=null&&nums.some(n=>Math.abs(n-p.num)<=Math.abs(p.num)*0.01+1e-9));if(m>=0)return m}
-  const ic=coreOf(T);if(ic.length>=4&&!/\d/.test(ic)){const hits=new Set();A.forEach((a,i)=>a.P.forEach(p=>{if(ok(p)&&p.c==ic)hits.add(i)}));if(hits.size==1)return [...hits][0];if(hits.size>1){AMB=true;return -1}}
-  if(d.length>=4){let best=-1,bs=0;A.forEach((a,i)=>a.P.forEach(p=>{if(!ok(p)||p.d.length<4||p.d[0]!=d[0]||/\d/.test(d)||/\d/.test(p.d))return;const L=Math.max(p.d.length,d.length);const r=1-lev(d,p.d)/L;const need=L>=12?0.78:L>=5?0.8:0.75;if(r>=need&&r>bs){bs=r;best=i}}));if(best>=0)return best}
+  if(T.length==1&&k.length>=3&&k.length<=6&&!/\d/.test(k)){m=find(p=>p.ac==k);if(m>=0)return m}
+  const ic=coreOf(T);if(ic.length>=4&&!/\d/.test(ic)){const hits=new Set();A.forEach((a,i)=>a.P.forEach(p=>{if(ok(p)&&p.c==ic)hits.add(i)}));if(hits.size>=1){LASTC=[...hits];if(hits.size<=4)return LASTC[0];AMB=true;return -1}}
+  if(cn.length>=4&&!/\d/.test(cn)){let best=-1,bs=0;A.forEach((a,i)=>a.P.forEach(p=>{if(!ok(p)||p.cn.length<4||/\d/.test(p.cn))return;const L=Math.max(p.cn.length,cn.length);const r=1-lev(cn,p.cn)/L;const need=L>=12?0.78:L>=5?0.8:0.75;if(r<need||(p.cn[0]!=cn[0]&&r<0.88))return;if(r>bs){bs=r;best=i}}));if(best>=0)return best}
   const ts=new Set(T);let best=-1,bl=0;
   A.forEach((a,i)=>a.P.forEach(p=>{if(!ok(p)||p.k.length<3||!p.T.every(w=>ts.has(w)||T.some(x=>x.length>=5&&w.length>=5&&x[0]==w[0]&&lev(x,w)<=1)))return;if(T.some(w=>NEG.has(w)&&!p.T.includes(w)))return;
     // Extra words are fine if they're generic, or if the answer is most of what was typed.
     const extra=T.filter(w=>!p.T.includes(w)&&!p.T.some(x=>x.length>=5&&w.length>=5&&x[0]==w[0]&&lev(x,w)<=1));if(extra.some(w=>!GENERIC.has(w)&&!GENERIC.has(dep(w)))&&p.k.length<k.length*0.6)return;
     if(p.k.length>bl){bl=p.k.length;best=i}}));
-  return best}
+  if(best>=0)return best;
+  // Partial name: every typed word appears in one answer ("tlc plate" for "TLC plate", "broca" for "Broca area").
+  if((k.length>=3||T.length==1)&&T.some(w=>w.length>=2&&!GENERIC.has(w)&&!GENERIC.has(dep(w)))&&!T.some(w=>NEG.has(w))){
+    const c=[];A.forEach((a,i)=>{if(a.P.some(p=>ok(p)&&p.T.length>=T.length&&(!cat.single||k.length>=p.k.length*0.5)&&T.every(w=>p.T.some(x=>w.length<3?x==w:tokEq(w,x)))))c.push(i)});
+    if(c.length==1)return c[0];
+    if(c.length>1){LASTC=c;if(c.length<=4)return c[0];AMB=true}}
+  return -1}
 // Accepts several guesses in one entry ("light (radiant), photon"): tries the whole thing first, then each piece.
-function match(inp,cat){AMB=false;let m=match1(inp,cat);if(m>=0)return m;const s=String(inp);if(/\d/.test(s))return -1;
-  const parts=s.split(/[,;\/()\[\]&+]|\s(?:or|and|aka|i\.?e\.?)\s/i).map(x=>x.trim()).filter(x=>x&&x!=s.trim());const amb=AMB;
-  if(parts.length>1)for(const x of parts){m=match1(x,cat);if(m>=0){AMB=false;return m}}AMB=amb||AMB;return -1}
-function nearMiss(inp,q){const d=dep(key(inp));if(d.length<4)return false;let b=0;q.A.forEach(a=>a.P.forEach(p=>{if(/\d/.test(p.d))return;const L=Math.max(p.d.length,d.length);b=Math.max(b,1-lev(d,p.d)/L)}));return b>=(q.A.length>40?0.72:0.6)}
+function match(inp,cat){AMB=false;let m=match1(inp,cat);if(m>=0){if(!LASTC.length)LASTC=[m];return m}const s=String(inp);if(/\d/.test(s))return -1;
+  const parts=s.split(/[,;\/()\[\]&+]|\s(?:or|and|aka|i\.?e\.?)\s/i).map(x=>x.trim()).filter(x=>x&&x!=s.trim());const amb=AMB,lc=LASTC;
+  if(parts.length>1)for(const x of parts){m=match1(x,cat);if(m>=0){AMB=false;if(!LASTC.length)LASTC=[m];return m}}AMB=amb||AMB;LASTC=lc;return -1}
+function nearMiss(inp,q){const T=toks(inp),d=canon(T);if(d.length<4)return false;let b=0;q.A.forEach(a=>a.P.forEach(p=>{if(/\d/.test(p.cn))return;const L=Math.max(p.cn.length,d.length);b=Math.max(b,1-lev(d,p.cn)/L)}));return b>=(q.A.length>40?0.72:0.6)}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const ET='America/New_York';
@@ -608,7 +623,8 @@ function renderTurn(){
   const say=(t,accept)=>{fb.innerHTML=`<div class="toast wrong shake">${esc(t)}</div>${accept?`<div class="accrow"><button id="acc" type="button">Our group accepts “${esc(accept)}” (+${PTS[3]})</button><span class="muted">Only if it's truly correct. Our list doesn't have every answer yet.</span></div>`:''}`;
     const a=document.getElementById('acc');if(a)a.onclick=()=>{stop();G.used.push({name:accept,t:3,custom:key(accept)});p.score+=PTS[3];G.msg={ok:true,t:`Accepted by the group: ${accept}.`};nextTurn()}};
   document.getElementById('f').onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(!v)return;inp.value='';inp.focus();
-    const m=match(v,c);
+    let m=match(v,c);
+    if(m>=0&&G.used.some(u=>u.i==m)){const alt=LASTC.find(i=>!G.used.some(u=>u.i==i));if(alt!=null)m=alt}
     if(m>=0){if(G.used.some(u=>u.i==m))return say(`${c.A[m].name} was already said. Keep guessing.`);
       stop();G.used.push({i:m,name:c.A[m].name,t:c.A[m].t});p.score+=PTS[c.A[m].t];G.msg={ok:true,t:`${p.name}: ${c.A[m].name} (${TN[c.A[m].t]}, +${PTS[c.A[m].t]}).`};
       if(G.used.filter(u=>u.i!=null).length>=c.A.length)return endRound(true);return nextTurn()}
