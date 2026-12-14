@@ -91,6 +91,8 @@ def taxonomy(min_sl):
         OPTIONAL {{ ?t rdfs:label ?lab FILTER(lang(?lab)="en") }} }}'''):
         if t not in sp:
             sp[t] = {'name': name, 'sl': num(sl), 'lab': lab}
+        elif lab and not sp[t]['lab']:
+            sp[t]['lab'] = lab
     rep(f'  species: {len(sp)}')
     cn = collections.defaultdict(set)
     for t, c in sparql_tsv(f'SELECT ?t ?c WHERE {{ {base} ?t wdt:P1843 ?c FILTER(lang(?c)="en") }}'):

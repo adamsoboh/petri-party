@@ -780,7 +780,7 @@ function renderProgress(confirmReset){
 }
 
 /* ---------- NAV ---------- */
-window.__ppTest={answer:()=>U&&U.deck[U.i]?U.deck[U.i].A[0].raw[0]:null,go:v=>go(v),endRound:()=>endRound(false)};
+window.__ppTest={cats:()=>CATS,match:(v,c)=>match(v,c),answer:()=>U&&U.deck[U.i]?U.deck[U.i].A[0].raw[0]:null,go:v=>go(v),endRound:()=>endRound(false)};
 const VIEWS=['home','daily','practice','unlimited','cards','review','party','guide','progress'];
 function go(v){
   if(!exam){view='landing';stop();document.body.dataset.view='landing';renderLanding();try{history.replaceState(null,'',location.pathname)}catch(e){}window.scrollTo({top:0});return}
