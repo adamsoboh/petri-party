@@ -45,10 +45,9 @@ jobs:
           tail -c 200000 out-log.txt > /tmp/pub/tools/build-log.txt || true
           git config user.name "bank-builder"
           git config user.email "bank-builder@users.noreply.github.com"
-          git fetch origin bank-data || true
-          git checkout -B bank-data
-          git rm -rq . || true
-          cp -r /tmp/pub/. .
-          git add -f data/bank.js data/meta.js tools/report.txt tools/build-log.txt 2>/dev/null || git add -f tools/build-log.txt
-          git commit -m "Question bank build ${{ github.run_number }} from ${{ github.sha }}" || echo "nothing to commit"
-          git push -f origin bank-data
+          git checkout --orphan publish
+          git rm -rfq --cached . > /dev/null
+          rm -rf data && cp -r /tmp/pub/data data && cp /tmp/pub/tools/* tools/ 2>/dev/null || true
+          git add -f data tools/report.txt tools/build-log.txt
+          git commit -qm "Question bank build ${{ github.run_number }} from ${{ github.sha }}"
+          git push -f origin publish:bank-data
