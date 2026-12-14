@@ -118,7 +118,8 @@ def taxonomy(min_sl):
             continue
         word, fam = ('virus', 'tax-other') if is_virus else KINGDOM_WORD[kingdom]
         lab = s['lab'] if s['lab'] and s['lab'].lower() != s['name'].lower() else ''
-        name = cap1(lab) if lab else s['name']
+        common = sorted(cn.get(t, ()), key=len)
+        name = cap1(lab) if lab else cap1(common[0]) if common else s['name']
         if BAD_WORDS.search(name):
             continue
         key = 'tx:' + t
