@@ -76,7 +76,6 @@ RANK_OK = {  # rank item -> label used in prompts
     'Q35409': 'family', 'Q164280': 'subfamily',
     'Q5867959': 'suborder', 'Q5867051': 'subclass', 'Q2136103': 'superfamily',
     'Q2752679': 'infraorder', 'Q2361851': 'infraclass', 'Q3150876': 'subphylum',
-    'Q3965313': 'realm',
 }
 SPECIES = 'Q7432'
 VIRUS_REALMS = {'Riboviria', 'Duplodnaviria', 'Monodnaviria', 'Varidnaviria', 'Adnaviria', 'Ribozyviria', 'Singelaviria'}
