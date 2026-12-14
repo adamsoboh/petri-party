@@ -73,12 +73,13 @@ KINGDOM_WORD = {
 }
 RANK_OK = {  # rank item -> label used in prompts
     'Q36732': 'kingdom', 'Q38348': 'phylum', 'Q37517': 'class', 'Q36602': 'order',
-    'Q35409': 'family', 'Q164280': 'subfamily', 'Q227936': 'tribe', 'Q34740': 'genus',
+    'Q35409': 'family', 'Q164280': 'subfamily',
     'Q5867959': 'suborder', 'Q5867051': 'subclass', 'Q2136103': 'superfamily',
     'Q2752679': 'infraorder', 'Q2361851': 'infraclass', 'Q3150876': 'subphylum',
-    'Q3965313': 'realm', 'Q2889003': 'clade',
+    'Q3965313': 'realm',
 }
 SPECIES = 'Q7432'
+VIRUS_REALMS = {'Riboviria', 'Duplodnaviria', 'Monodnaviria', 'Varidnaviria', 'Adnaviria', 'Ribozyviria', 'Singelaviria'}
 
 def taxonomy(min_sl):
     rep(f'== Taxonomy (species in {min_sl}+ Wikipedia languages)')
@@ -110,7 +111,7 @@ def taxonomy(min_sl):
     for t, s in sp.items():
         a = anc.get(t, set())
         kingdom = next((k for k in KINGDOM_WORD if k in a), None)
-        is_virus = any(nodes.get(x, {}).get('rank') == 'Q3965313' for x in a)
+        is_virus = not kingdom and any(nodes.get(x, {}).get('name') in VIRUS_REALMS for x in a)
         if not kingdom and not is_virus:
             continue
         word, fam = ('virus', 'tax-other') if is_virus else KINGDOM_WORD[kingdom]
@@ -227,7 +228,7 @@ def chemistry(min_sl):
     elem_inorg = collections.defaultdict(list)
     for c, r in comp.items():
         m = Chem.MolFromSmiles(r['sm'])
-        if m is None or m.GetNumHeavyAtoms() < 1:
+        if m is None or m.GetNumHeavyAtoms() < 1 or (m.GetNumAtoms() == 1 and m.GetAtomWithIdx(0).GetTotalNumHs() == 0):
             continue
         lab = r['lab']
         if BAD_WORDS.search(lab):
