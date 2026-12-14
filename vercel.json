@@ -1,9 +1,4 @@
-{
-  "trailingSlash": false,
-  "redirects": [
-    { "source": "/:p(pacat|PACAT|PaCat)", "destination": "/pa-cat", "permanent": true }
-  ],
-  "rewrites": [
-    { "source": "/:exam(mcat|dat|oat|gre|pa-cat|MCAT|DAT|OAT|GRE|PA-CAT|Mcat|Dat|Oat|Gre|Pa-cat|Pa-Cat)", "destination": "/index.html" }
-  ]
-}
+{"trailingSlash": false,
+ "redirects":[{"source":"/:p(pacat|PACAT|PaCat)","destination":"/pa-cat","permanent":true},
+              {"source":"/:p(gre|GRE|Gre)","destination":"/","permanent":false}],
+ "rewrites":[{"source":"/:exam(mcat|dat|oat|pa-cat|MCAT|DAT|OAT|PA-CAT|Mcat|Dat|Oat|Pa-cat|Pa-Cat)","destination":"/index.html"}]}

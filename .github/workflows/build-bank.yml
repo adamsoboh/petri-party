@@ -1,0 +1,54 @@
+# Builds the question bank (data/bank.js) from public databases with tools/build.py.
+# Runs when tools/ changes on the bank-build branch, or by hand from the Actions tab.
+# The result is pushed to the bank-data branch for review; nothing goes to main automatically.
+name: Build question bank
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [bank-build]
+    paths: ['tools/**', '.github/workflows/build-bank.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bank
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Cache raw downloads
+        uses: actions/cache@v4
+        with:
+          path: tools/raw
+          key: rawdata-${{ github.run_id }}
+          restore-keys: rawdata-
+      - run: pip install --quiet rdkit
+      - name: Build
+        run: python tools/build.py 2>&1 | tee out-log.txt
+        env:
+          ONLY: ${{ vars.BANK_ONLY }}
+      - name: Publish to the bank-data branch
+        if: always()
+        run: |
+          mkdir -p /tmp/pub/data /tmp/pub/tools
+          cp out/bank.js out/meta.js /tmp/pub/data/ 2>/dev/null || true
+          cp out/report.txt /tmp/pub/tools/report.txt 2>/dev/null || true
+          tail -c 200000 out-log.txt > /tmp/pub/tools/build-log.txt || true
+          git config user.name "bank-builder"
+          git config user.email "bank-builder@users.noreply.github.com"
+          git fetch origin bank-data || true
+          git checkout -B bank-data
+          git rm -rq . || true
+          cp -r /tmp/pub/. .
+          git add -f data/bank.js data/meta.js tools/report.txt tools/build-log.txt 2>/dev/null || git add -f tools/build-log.txt
+          git commit -m "Question bank build ${{ github.run_number }} from ${{ github.sha }}" || echo "nothing to commit"
+          git push -f origin bank-data
