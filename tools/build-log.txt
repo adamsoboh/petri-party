@@ -1,0 +1,147 @@
+== Taxonomy (species in 12+ Wikipedia languages)
+  species: 55288
+  tsv 595061 rows in 5s
+  tsv 6264 rows in 2s
+  ancestor nodes: 6248
+  taxonomy prompts: 989
+   (taxonomy: 70s)
+== Gram stain
+  gram-negative bacteria: 3997
+  gram-positive bacteria: 2027
+   (gram: 0s)
+== Chemistry (compounds in 6+ languages)
+  compounds: 13418
+  chemistry prompts: 195
+   (chemistry: 6s)
+== Elements
+  elements: 118
+   (elements: 0s)
+== Enzymes by EC class
+  EC 1: 1441
+  EC 1.1: 402
+  EC 1.1.1: 324
+  EC 3: 1255
+  EC 3.2: 214
+  EC 3.2.1: 180
+  EC 3.6: 76
+  EC 6: 170
+  EC 6.3: 88
+  EC 2: 1578
+  EC 2.7: 414
+  EC 2.7.1: 144
+  EC 2.4: 345
+  EC 1.2: 110
+  EC 3.1: 343
+  EC 3.1.3: 97
+  EC 3.1.1: 104
+  EC 4: 561
+  EC 4.1: 171
+  EC 2.3: 263
+  EC 1.4: 51
+  EC 2.1: 279
+  EC 4.2: 299
+  EC 3.4: 368
+  EC 3.4.21: 99
+  EC 1.14: 323
+  EC 2.8: 66
+  EC 3.5: 201
+  EC 3.4.22: 47
+  EC 1.3: 147
+  EC 4.3: 37
+  EC 5: 257
+  EC 5.1: 53
+  EC 7: 72
+  EC 5.3: 62
+  EC 1.13: 90
+  EC 5.4: 85
+  EC 3.6.1: 55
+  EC 3.4.24: 91
+  EC 2.7.11: 56
+  EC 2.6: 96
+  EC 2.5: 98
+   (enzymes: 0s)
+== Human proteins by biological process (GO)
+  protein prompts: 35
+   (proteins: 0s)
+== Anatomy
+  anatomy prompts: 21
+   (anatomy: 0s)
+== Units, particles, psychology
+  Name a physical constant: 59
+  Name a cognitive bias: 146
+  Name a phobia: 151
+  Name a biological process: 373
+   (physics: 0s)
+== Letter facets
+  letter prompts: 91
+   (letters: 0s)
+== Finalize
+  prompts kept 1227, dropped 183 (duplicates/too small)
+  bank.js: 5.32 MB, 85139 answers, 1223 prompts
+  MCAT: 1211 prompts  tax-animal 584, tax-plant 202, chem-combo 92, letters 91, chem-element 49, chem-class 48, enzyme 42, protein 36, physics 24, tax-other 23, anatomy 8, elements 8, microbe 2, psych 2
+  DAT: 1185 prompts  tax-animal 584, tax-plant 202, chem-combo 92, letters 91, chem-element 49, chem-class 48, enzyme 42, protein 36, tax-other 23, anatomy 8, elements 8, microbe 2
+  OAT: 1209 prompts  tax-animal 584, tax-plant 202, chem-combo 92, letters 91, chem-element 49, chem-class 48, enzyme 42, protein 36, physics 24, tax-other 23, anatomy 8, elements 8, microbe 2
+  PA-CAT: 1199 prompts  tax-animal 584, tax-plant 202, chem-combo 92, letters 91, chem-element 49, chem-class 48, enzyme 42, protein 36, tax-other 23, anatomy 20, elements 8, microbe 2, psych 2
+== Samples
+  [letters|mdoa] Name a plant whose English name starts with R  (162 answers) e.g. Rosemary; Raspberry; Rice; Rambutan ... rarest: Rattlebox
+  [tax-plant|mdoa] Name a plant in the subfamily Arecoideae  (51 answers) e.g. Coconut; Euterpe gonorrea; Chile cocopalm; Peach palm ... rarest: Bactris setulosa
+  [chem-combo|mdoa] Name an alkyne that also contains nitrogen  (40 answers) e.g. Terbinafine; (−)-selegiline; Efavirenz; Mifepristone ... rarest: Kedarcidin
+  [tax-animal|mdoa] Name an animal in the family Lacertidae  (173 answers) e.g. Viviparous lizard; Sand lizard; Green lizard; Common wall lizard ... rarest: Eremias buechneri
+  [enzyme|mdoa] Name a transaminase or other N-group transferase  (96 answers) e.g. Glutamic-pyruvic transaminase; Aspartate transaminase; Transaminase; Glyceraldehyde-3-phosphate dehydrogenase ... rarest: Aminoadipate aminotransferase
+  [tax-other|mdoa] Name a fungus in the order Polyporales  (68 answers) e.g. Lacquered bracket; Fomes fomentarius; Chicken of the woods; Turkey tail ... rarest: Polyporus arcularius
+  [tax-animal|mdoa] Name an animal in the suborder Mygalomorphae  (98 answers) e.g. Goliath birdeater; Atrax robustus; Mexican redknee tarantula; Chilean Rose Tarantula ... rarest: Psalmopoeus reduncus
+  [tax-animal|mdoa] Name an animal in the superfamily Hominoidea  (69 answers) e.g. Neanderthal; Caveman; Bonobo; Chimpanzee ... rarest: Pierolapithecus catalaunicus
+  [tax-animal|mdoa] Name an animal in the subfamily Cichlasomatinae  (42 answers) e.g. Freshwater angelfish; Convict Cichlid; Pterophyllum altum; Green terror ... rarest: Barton's cichlid
+  [tax-animal|mdoa] Name an animal in the family Agamidae  (156 answers) e.g. Thorny devil; Frill-necked Lizard; Central bearded dragon; Chinese water dragon ... rarest: Laudakia melanura
+  [chem-element|mdoa] Name an inorganic compound that contains vanadium  (34 answers) e.g. Vanadium(V) oxide; Vanadium(III) oxide; Vanadium(II) oxide; Vanadium(IV) chloride ... rarest: Vanadyl nitrate
+  [tax-other|mdoa] Name a fungus in the class Lecanoromycetes  (36 answers) e.g. Island cetraria lichen; Reindeer lichen; Orange wall lichen; Ring lichen ... rarest: Cap lichen
+  [chem-class|mdoa] Name an epoxide  (96 answers) e.g. Ethylene oxide; L-scopolamine; Mupirocin; Epichlorohydrin ... rarest: Hedamycin
+  [tax-animal|mdoa] Name an animal in the subfamily Draconinae  (55 answers) e.g. Changeable lizard; Draco volans; Armored pricklenape; Mountain horned dragon ... rarest: Dusky Earless Agama
+  [tax-animal|mdoa] Name an animal in the suborder Acanthuroidei  (92 answers) e.g. Dory; Moorish idol; Powder-blue Tang; Yellow tang ... rarest: Sixplate Sawtail
+  [anatomy|mdoa] Name a cellular component  (77 answers) e.g. Chromosome; Mitochondrion; Nucleus; Ribosome ... rarest: Signal recognition particle receptor complex
+  [tax-animal|mdoa] Name an animal in the suborder Heteroptera  (66 answers) e.g. Common Bed Bug; Firebug; Brown Marmorated Stink Bug; Southern green stink bug ... rarest: Heterogaster urticae
+  [tax-animal|mdoa] Name an animal in the family Meliphagidae  (185 answers) e.g. Tūī; New Zealand Bellbird; Blue-faced Honeyeater; Kauaʻi ʻŌʻō ... rarest: Swan River Honeyeater
+  [tax-animal|mdoa] Name an animal in the family Charadriidae  (70 answers) e.g. Northern Lapwing; Little Ringed Plover; Grey Plover; Common Ringed Plover ... rarest: White-faced Plover
+  [tax-plant|mdoa] Name a plant in the subfamily Polygonoideae  (71 answers) e.g. Buckwheat; Common Sorrel; Knotgrass; Water pepper ... rarest: Polygonum oxyspermum
+  [elements|mdoa] Name a heavy element (atomic number 70 or higher)  (49 answers) e.g. Gold; Lead; Mercury; Uranium ... rarest: Tennessine
+  [tax-animal|mdoa] Name an animal in the family Varanidae  (68 answers) e.g. Komodo dragon; Asian water monitor; Nile monitor; Clouded Monitor ... rarest: Talaud mangrove monitor
+  [chem-class|mdoa] Name an imine  (400 answers) e.g. L-arginine; Diazepam; Streptomycin; Metformin ... rarest: Gadopiclenol
+  [chem-class|mdoa] Name an acyl chloride  (34 answers) e.g. Phosgene; Acetyl chloride; Benzoyl chloride; Oxalyl chloride ... rarest: Isobutanoyl chloride
+  [chem-class|mdoa] Name an alpha-amino acid  (450 answers) e.g. Glycine; Amoxicillin; L-alanine; Monosodium L-glutamate ... rarest: Gadopiclenol
+  [tax-plant|mdoa] Name a plant in the family Violaceae  (62 answers) e.g. Wood violet; Pansy; Field pansy; Common dog-violet ... rarest: Viola alpina
+  [anatomy|a] Name an artery  (309 answers) e.g. Aorta; Pulmonary artery; Common carotid artery; Arteriole ... rarest: Plantar arch
+  [tax-animal|mdoa] Name an animal in the subfamily Coliadinae  (41 answers) e.g. Common brimstone; Clouded yellow; Gonepteryx cleopatra; Pale cloudedyyellow ... rarest: Colias electo
+  [tax-animal|mdoa] Name an animal in the family Bagridae  (38 answers) e.g. Bayad; Yellow Catfish; Mystus gulio; Sun Catfish ... rarest: Mystus bleekeri
+  [tax-animal|mdoa] Name an animal in the subfamily Scarabaeinae  (30 answers) e.g. Scarabaeus sacer; Copris lunaris; Bull Headed Dung Beetle; Cuprisus hispaniensis ... rarest: Scarabaeus satyrus
+  [chem-class|mdoa] Name an ester  (1232 answers) e.g. Cocaine; Aspirin; Vitamin C; Heroin ... rarest: Dibutyl maleate
+  [tax-plant|mdoa] Name a plant in the family Nepenthaceae  (84 answers) e.g. Pitcher plant; Attenborough's pitcher plant; Flask-Shaped Pitcher-Plant; Nepenthes mirabilis ... rarest: Nepenthes nigra
+  [tax-animal|mdoa] Name an animal in the family Campephagidae  (83 answers) e.g. Orange Minivet; Small Minivet; Ashy Minivet; Rosy Minivet ... rarest: North Melanesian Cuckooshrike
+  [tax-animal|mdoa] Name an animal in the suborder Caelifera  (47 answers) e.g. Desert locust; Migratory locust; Calliptamus italicus; Egyptian grasshopper, tree locust ... rarest: Miramella alpina
+  [tax-other|mdoa] Name a fungus in the order Russulales  (146 answers) e.g. Lactarius deliciosus; Lactarius torminosus; Russula emetica; Russula virescens ... rarest: Russula raoultii
+  [tax-plant|mdoa] Name a plant in the order Gentianales  (363 answers) e.g. Oleander; Cheese fruit; Madagascar Periwinkle; Arabian coffee ... rarest: Clasping milkweed
+  [tax-animal|mdoa] Name an animal in the family Corvidae  (180 answers) e.g. Northern Raven; Eurasian Magpie; Eurasian Jay; Western Jackdaw ... rarest: Fiji Whistler
+  [tax-animal|mdoa] Name an animal in the order Passeriformes (passerines)  (6354 answers) e.g. House Sparrow; Northern Raven; Eurasian Magpie; Common Blackbird ... rarest: Western Subalpine Warbler
+  [tax-animal|mdoa] Name an animal in the family Cisticolidae  (150 answers) e.g. Zitting Cisticola; Common Tailorbird; Plain Prinia; Dark-necked Tailorbird ... rarest: Kabobo Apalis
+  [tax-animal|mdoa] Name an animal in the family Bucerotidae (hornbill)  (59 answers) e.g. Great Hornbill; Rhinoceros Hornbill; Indian Grey Hornbill; Rufous-necked Hornbill ... rarest: Damara Hornbill
+  [tax-animal|mdoa] Name an animal in the subphylum Deuterostomia (deuterostome)  (31417 answers) e.g. Lion; Tiger; Grey wolf; Leopard ... rarest: Western Subalpine Warbler
+  [tax-animal|mdoa] Name an animal in the family Ploceidae  (114 answers) e.g. Red-billed Quelea; Village Weaver; Baya Weaver; Sociable Weaver ... rarest: Aldabra Fody
+  [chem-class|mdoa] Name a thiophene ring compound  (108 answers) e.g. Clopidogrel; Olanzapine; Thiophene; (S)-duloxetine ... rarest: Morantel
+  [tax-animal|mdoa] Name an animal in the subfamily Pierinae  (72 answers) e.g. Large white; Orange tip; Small white; Black-veined White ... rarest: Margined White
+  [tax-plant|mdoa] Name a plant in the order Malvales  (293 answers) e.g. Okra; Cacao; African Baobab; Hibiscus ×rosa-sinensis ... rarest: Cotylelobium melanoxylon
+  [chem-element|mdoa] Name an organic compound that contains phosphorus  (500 answers) e.g. Adenosine triphosphate; Sarin; Glyphosate; Adenosine diphosphate ... rarest: Diphenyl phosphite
+  [protein|mdoa] Name a human protein involved in cell adhesion  (104 answers) e.g. Acetylcholinesterase; Interleukin 2; Fibronectin 1; CD4 molecule ... rarest: Collagen type VI alpha 5 chain
+  [tax-animal|mdoa] Name an animal in the family Rhacophoridae  (241 answers) e.g. Common tree frog; Wallace's Flying Frog; Mossy frog; Reinwardti's Frog ... rarest: Jacobson's bubble-nest frog
+  [enzyme|mdoa] Name an enzyme that hydrolyzes acid anhydrides (e.g., ATPases)  (76 answers) e.g. Helicase; ATPase; GTPase; Antiviral innate immune response receptor RIG-I ... rarest: DNA helicase
+  [tax-animal|mdoa] Name an animal in the order Cypriniformes  (893 answers) e.g. Goldfish; Common carp; Tench; Common bream ... rarest: Labiobarbus ocellatus
+  [tax-plant|mdoa] Name a plant in the class Polypodiopsida  (173 answers) e.g. Field Horsetail; Male fern; Venushair; Bracken ... rarest: Graceful fern
+  [tax-plant|mdoa] Name a plant in the family Aristolochiaceae  (39 answers) e.g. European wild ginger; Birthwort; Hydnora africana; Smearwort ... rarest: Aristolochia arborea
+  [protein|mdoa] Name a human protein involved in chemical synaptic transmission  (30 answers) e.g. Somatostatin; Corticotropin releasing hormone; Neuropeptide Y; Synuclein alpha ... rarest: Glutamate ionotropic receptor AMPA type subunit 1
+  [tax-animal|mdoa] Name an animal in the family Serranidae  (151 answers) e.g. Giant grouper; Dusky Grouper; Atlantic goliath grouper; Sea goldie ... rarest: Dusky Rock Cod
+  [tax-animal|mdoa] Name an animal in the family Phalacrocoracidae  (41 answers) e.g. Great Cormorant; Pygmy Cormorant; European shag; Little Cormorant ... rarest: South Georgia Shag
+  [tax-plant|mdoa] Name a plant in the subfamily Nolanoideae  (39 answers) e.g. Ruscus aculeatus; Dragontree; Socotra dragontree; Viper's bowstring hemp ... rarest: Beaucarnea gracilis
+  [tax-plant|mdoa] Name a plant in the class Equisetopsida  (411 answers) e.g. Common Juniper; Yew; Coast Redwood; Giant Sequoia ... rarest: Ituri Forest Cycad
+  [tax-plant|mdoa] Name a plant in the family Apiaceae  (177 answers) e.g. Coriander; Fennel; Parsley; Dill ... rarest: Bupleurum salicifolium
+  [tax-animal|mdoa] Name an animal in the subfamily Falconinae  (48 answers) e.g. Peregrine Falcon; Common Kestrel; Eurasian Hobby; Merlin ... rarest: Réunion Kestrel
+  [tax-plant|mdoa] Name a plant in the subfamily Panicoideae  (87 answers) e.g. Maize; Sorghum; Foxtail millet; Sugarcane ... rarest: Desert panicgrass
+   (finalize: 6s)
+== Done in 82s
