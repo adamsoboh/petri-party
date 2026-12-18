@@ -7,8 +7,7 @@
 <meta name="claude:search" content="Petri Party is a cartoon lab-themed study game for the MCAT, DAT, OAT and PA-CAT, one exam at a time. Every correct answer hatches a smiling cartoon microbe in your Petri dish, and rarer answers grow rarer critters. Each exam has its own Daily Culture and Endless mode, plus Flashcards, Review Misses, Progress, a searchable Lab Manual and Party Mode for friends, with a light and dark mode toggle. It resembles rare-answer trivia crossed with flashcards.">
 <script>try{const t=localStorage.getItem('pp-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <script src="bank.js"></script>
-<script src="broad.js"></script>
-<script src="data/meta.js" onerror="0"></script>
+<script src="data/prompts.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -29,6 +28,69 @@ button:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 2px 0
 button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:4px solid var(--c3);outline-offset:3px}
 input,select{min-height:50px;border-radius:18px;border:3px solid var(--edge);background:var(--card);color:var(--ink);padding:0 16px;width:100%;font-weight:700}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* answer lists (Anime Party style) */
+.abox{margin-top:8px;text-align:left}
+.tchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tchip{font:inherit;font-size:14px;font-weight:800;padding:5px 11px;border-radius:99px;border:2px solid var(--edge);background:var(--surf);color:var(--ink);cursor:pointer;box-shadow:none}
+.tchip.on{background:var(--ink);color:var(--bg)}
+.tchip b{opacity:.7;margin-left:3px}
+.asearch{width:100%;font:inherit;font-size:16px;padding:9px 12px;border-radius:12px;border:2px solid var(--edge);background:var(--surf);color:var(--ink);margin-bottom:8px}
+.alist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:0}
+.alist li{display:flex;align-items:center;gap:10px;padding:6px 4px;border-bottom:1px solid color-mix(in srgb,var(--edge) 25%,transparent);font-size:15px}
+.alist li i{font-style:normal;width:22px;flex:0 0 22px}
+.alist li span{flex:1;overflow-wrap:anywhere}
+.alist li b{margin-left:auto;font-size:14px;white-space:nowrap}
+.alist li.mine{background:color-mix(in srgb,var(--c1) 22%,transparent);border-radius:8px}
+.alist li em{font-style:normal;font-size:12px;font-weight:800;opacity:.7;margin-left:6px}
+.alist li.none{opacity:.6}
+.amore{margin-top:8px;font-size:14px;padding:6px 14px}
+.acount{font-size:13px;opacity:.65;margin-top:6px}
+/* end-of-game summary */
+.summary{max-width:760px;margin:0 auto}
+.bigscore{font-family:'Lilita One',sans-serif;font-size:56px;line-height:1}
+.bigscore small{font-size:22px}
+.emrow{font-size:30px;letter-spacing:6px;margin:6px 0;text-align:center}
+.x2line{text-align:center;font-weight:800;margin:4px 0}
+.x2{display:inline-block;font-weight:900;padding:1px 8px;border-radius:99px;background:color-mix(in srgb,var(--c1) 35%,transparent)}
+.verdict{text-align:center;font-size:20px;font-weight:800;margin:6px 0 14px}
+.srows{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.srow-d{background:var(--surf);border:2px solid var(--edge);border-radius:14px}
+.srow-d>summary{list-style:none;cursor:pointer}.srow-d>summary::-webkit-details-marker{display:none}
+.srow{display:grid;grid-template-columns:16px 1fr auto 52px;gap:10px;align-items:center;padding:10px 12px;font-size:15px}
+.srow .sq::after{content:" ▾";opacity:.5}.srow-d[open] .srow .sq::after{content:" ▴"}
+.srow .sa{font-weight:800}.srow b{text-align:right;white-space:nowrap}
+.tdot{width:14px;height:14px;border-radius:50%;background:#9a94ad}
+.tdot.t1{background:var(--c1)}.tdot.t2{background:var(--c2)}.tdot.t3{background:var(--c3)}.tdot.t4{background:var(--c4)}.tdot.t5{background:var(--c5)}
+.srow-d[open]{padding-bottom:12px}.srow-d .note,.srow-d .mine,.srow-d .abox{margin:6px 12px 0}.srow-d .mine{font-weight:800}
+@media(max-width:640px){.srow{grid-template-columns:14px 1fr 46px}.srow .sa{display:none}.bigscore{font-size:44px}}
+/* page footer (Anime Party style) */
+.pagefoot{max-width:1100px;margin:30px auto 0;padding:0 16px}
+.others{text-align:center}.others h4{margin:0 0 10px;font-size:15px;opacity:.75}
+.minis{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.mini{font-weight:900;text-decoration:none;color:var(--ink);padding:8px 16px;border:2px solid var(--edge);border-radius:99px;background:var(--surf);box-shadow:0 3px 0 var(--edge)}
+.mini[hidden]{display:none}
+footer{text-align:center;font-size:13px;line-height:1.6;opacity:.75;padding:18px 16px 40px}
+/* petri dish effects */
+#dishbox{position:relative}
+.col.glow{filter:drop-shadow(0 0 10px var(--c3))}
+.col.spark{filter:drop-shadow(0 0 14px var(--c4))}
+.col.xtrm{filter:drop-shadow(0 0 16px var(--c5));animation:rainbow 4s linear infinite}
+@keyframes rainbow{0%{filter:drop-shadow(0 0 16px var(--c5)) hue-rotate(0deg)}100%{filter:drop-shadow(0 0 16px var(--c5)) hue-rotate(360deg)}}
+.sparkles .sp{fill:#fff;opacity:0;animation:spk 2.4s ease-in-out infinite}
+@keyframes spk{0%,100%{opacity:0;transform:scale(.3)}40%{opacity:.95;transform:scale(1)}70%{opacity:0;transform:translateY(-30px) scale(.5)}}
+#dishbox.lvl1 .dish circle:nth-of-type(2){filter:drop-shadow(0 0 14px var(--c2))}
+#dishbox.lvl2 .dish circle:nth-of-type(2),#dishbox.lvl3 .dish circle:nth-of-type(2),#dishbox.lvl4 .dish circle:nth-of-type(2){filter:drop-shadow(0 0 18px var(--c3))}
+#dishbox.lvl3 .dish>circle:first-of-type,#dishbox.lvl4 .dish>circle:first-of-type{stroke:#f5b700;stroke-width:7;filter:drop-shadow(0 0 8px #ffd24a)}
+.bubbles{position:absolute;inset:12% 18% 14%;pointer-events:none;overflow:hidden;border-radius:50%}
+.bubbles i{position:absolute;bottom:-12px;width:8px;height:8px;border-radius:50%;border:2px solid color-mix(in srgb,var(--c3) 70%,#fff);opacity:.8;animation:bub 3.6s ease-in infinite}
+.bubbles i:nth-child(1){left:12%;animation-delay:0s}.bubbles i:nth-child(2){left:28%;animation-delay:.8s;width:6px;height:6px}.bubbles i:nth-child(3){left:44%;animation-delay:1.7s}.bubbles i:nth-child(4){left:60%;animation-delay:.4s;width:10px;height:10px}.bubbles i:nth-child(5){left:74%;animation-delay:2.3s}.bubbles i:nth-child(6){left:86%;animation-delay:1.2s;width:6px;height:6px}.bubbles i:nth-child(7){left:36%;animation-delay:2.9s}.bubbles i:nth-child(8){left:66%;animation-delay:3.2s;width:7px;height:7px}
+@keyframes bub{0%{transform:translateY(0);opacity:0}15%{opacity:.85}100%{transform:translateY(-170px);opacity:0}}
+.bloom{position:absolute;inset:6%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,transparent 30%,color-mix(in srgb,var(--c5) 45%,transparent) 55%,transparent 70%);animation:bloom 2.2s ease-out infinite}
+@keyframes bloom{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+#dishbox.levelup{animation:lvup .9s ease-out}
+@keyframes lvup{0%{transform:scale(1)}30%{transform:scale(1.08) rotate(-3deg)}60%{transform:scale(.97) rotate(2deg)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.col.xtrm,.sparkles .sp,.bubbles i,.bloom,#dishbox.levelup{animation:none!important}.sparkles .sp{opacity:.8}.bloom{opacity:.5}}
 </style>
 </head>
 <body>
@@ -194,7 +256,8 @@ footer{max-width:1160px;margin:0 auto;padding:0 16px 40px;color:var(--dim);font-
     <p class="sub" id="dishsub">Right answers hatch microbes here.</p>
   </aside>
 </main>
-<footer>Petri Party is an independent study tool, not affiliated with the AAMC, ADA, ASCO or Exam Master. Progress is saved in this browser. Answer lists are built from public science databases (mainly Wikidata) plus hand-written lists, so they're study aids, not exhaustive. Spelling, word order, plurals and common abbreviations are forgiven. Rarity tiers reflect how often students tend to recall each answer, not real player data. In Party Mode the group can vote to accept a correct answer that isn't on the list.</footer>
+<div class="pagefoot"><div class="others"><h4>More on Petri Party</h4><div class="minis"><a class="mini" href="/mcat" data-foot="m">MCAT</a><a class="mini" href="/dat" data-foot="d">DAT</a><a class="mini" href="/oat" data-foot="o">OAT</a><a class="mini" href="/pa-cat" data-foot="a">PA-CAT</a></div></div>
+<footer>Petri Party is a free, independent study game, not affiliated with the AAMC, ADA, ASCO or Exam Master.<br>Prompts follow each exam's official content outline. Every answer appears in a free OpenStax textbook, and rarity comes from how often the textbooks mention it, not live player data. Your scores are saved in this browser.</footer></div>
 
 <script>
 {
@@ -202,48 +265,6 @@ const TN=['Missed','Common','Uncommon','Rare','Exotic','Extremophile'];
 const PTS=[0,10,30,55,80,100];
 const SQ=['⚪','🟡','🟢','🔵','🟣','🔴'];
 // s=subject e=exam(m/o/mo) p=prompt n=note a=answers "name/alias:tier|..."
-const RAW=[
-{s:'Biochem',e:'mo',p:'Name an essential amino acid',n:'Mnemonic: PVT TIM HaLL — Phe, Val, Thr, Trp, Ile, Met, His, Arg (conditionally), Leu, Lys.',a:'Leucine/leu:1|Lysine/lys:1|Methionine/met:2|Tryptophan/trp:2|Phenylalanine/phe:2|Valine/val:3|Isoleucine/ile:3|Threonine/thr:4|Histidine/his:4'},
-{s:'Biochem',e:'m',p:'Name an amino acid with a polar, uncharged side chain',n:'Cysteine and tyrosine are sometimes grouped elsewhere (Cys as nonpolar, Tyr as aromatic) — know both conventions.',a:'Serine/ser:1|Glutamine/gln:2|Threonine/thr:2|Asparagine/asn:3|Tyrosine/tyr:4|Cysteine/cys:4'},
-{s:'Biochem',e:'m',p:'Name an amino acid with a charged (acidic or basic) side chain',n:'At pH 7.4: Asp and Glu are negative; Lys and Arg are positive; His (pKa ≈ 6) is mostly neutral but counted as basic.',a:'Lysine/lys:1|Arginine/arg:2|Aspartate/aspartic acid/asp:2|Glutamate/glutamic acid/glu:2|Histidine/his:3'},
-{s:'Biochem',e:'mo',p:'Name an enzyme of glycolysis',n:'Irreversible, regulated steps: hexokinase/glucokinase, PFK-1 (rate-limiting), pyruvate kinase.',a:'Hexokinase:1|Phosphofructokinase-1/phosphofructokinase/pfk/pfk1:1|Pyruvate kinase:1|Aldolase:2|Glucokinase:3|Enolase:3|Glyceraldehyde-3-phosphate dehydrogenase/gapdh/g3p dehydrogenase:3|Phosphoglycerate kinase/pgk:3|Phosphoglucose isomerase/glucose-6-phosphate isomerase/phosphohexose isomerase/pgi:4|Triose phosphate isomerase/triosephosphate isomerase/tpi:4|Phosphoglycerate mutase:5'},
-{s:'Biochem',e:'mo',p:'Name an intermediate of the citric acid (Krebs) cycle',n:'Order: Citrate → Isocitrate → α-KG → Succinyl-CoA → Succinate → Fumarate → Malate → OAA ("Can I Keep Selling Sex For Money, Officer?").',a:'Citrate/citric acid:1|Oxaloacetate/oaa/oxaloacetic acid:1|Succinate/succinic acid:2|Fumarate/fumaric acid:2|Malate/malic acid:2|Isocitrate:3|Alpha-ketoglutarate/α-ketoglutarate/a-ketoglutarate/akg/2-oxoglutarate:3|Succinyl-CoA/succinyl coa:3|Cis-aconitate/aconitate:5'},
-{s:'Biology',e:'mo',p:'Name a hormone released by the anterior pituitary',n:'FLAT PeG: FSH, LH, ACTH, TSH, Prolactin, (Endorphins), GH. Posterior pituitary releases ADH and oxytocin.',a:'Growth hormone/gh/somatotropin:1|TSH/thyroid-stimulating hormone/thyroid stimulating hormone/thyrotropin:1|FSH/follicle-stimulating hormone/follicle stimulating hormone:1|LH/luteinizing hormone:2|ACTH/adrenocorticotropic hormone/corticotropin:2|Prolactin/prl:2|Beta-endorphin/endorphin/endorphins:5'},
-{s:'Biology',e:'mo',p:'Name a hormone secreted by the adrenal gland',n:'Cortex makes steroids (glucocorticoids, mineralocorticoids, androgens); medulla makes catecholamines.',a:'Cortisol:1|Epinephrine/adrenaline:1|Aldosterone:2|Norepinephrine/noradrenaline:2|Adrenal androgens/androgens:3|DHEA/dehydroepiandrosterone:4|Androstenedione:5|Corticosterone:5'},
-{s:'Biology',e:'mo',p:'Name a structure of the eye',n:'Light path: cornea → aqueous humor → pupil → lens → vitreous → retina (photoreceptors at the back, ganglion cells in front).',a:'Retina:1|Cornea:1|Lens:1|Pupil:1|Iris:1|Sclera:2|Optic nerve:2|Rods/rod cells:2|Cones/cone cells:2|Fovea/fovea centralis:3|Choroid:3|Ciliary body:3|Vitreous humor/vitreous/vitreous body:3|Aqueous humor/aqueous:3|Macula/macula lutea:3|Optic disc/optic disk/blind spot:3|Conjunctiva:3|Ciliary muscle:4|Suspensory ligaments/zonules/zonular fibers/zonules of zinn:4|Ganglion cells/retinal ganglion cells:4|Bipolar cells:4|Anterior chamber:4|Posterior chamber:4|Retinal pigment epithelium/rpe:5|Trabecular meshwork:5|Canal of Schlemm/schlemm canal:5|Horizontal cells:5|Amacrine cells:5|Bruch membrane:5'},
-{s:'Biology',e:'mo',p:'Name a cranial nerve',n:'Eye-related: II (optic), III (oculomotor), IV (trochlear, superior oblique), VI (abducens, lateral rectus).',a:'Optic/cn ii/cn2/optic nerve:1|Vagus/cn x/cn10/vagus nerve:1|Olfactory/cn i/cn1:2|Oculomotor/cn iii/cn3:2|Facial/cn vii/cn7/facial nerve:2|Trigeminal/cn v/cn5:2|Vestibulocochlear/cn viii/cn8/auditory/acoustic:3|Abducens/cn vi/cn6/abducent:3|Trochlear/cn iv/cn4:4|Glossopharyngeal/cn ix/cn9:4|Accessory/spinal accessory/cn xi/cn11:4|Hypoglossal/cn xii/cn12:4'},
-{s:'Biology',e:'mo',p:'Name an organelle or structure inside a eukaryotic cell',a:'Nucleus:1|Mitochondrion/mitochondria:1|Ribosome:1|Golgi apparatus/golgi/golgi body/golgi complex:1|Endoplasmic reticulum/er:1|Rough ER/rough endoplasmic reticulum/rer:2|Smooth ER/smooth endoplasmic reticulum/ser:2|Lysosome:2|Vacuole:2|Chloroplast:2|Cell membrane/plasma membrane:2|Peroxisome:3|Nucleolus:3|Centrosome:3|Centriole:3|Cytoskeleton:3|Vesicle:3|Flagellum/flagella:3|Nuclear envelope/nuclear membrane:3|Cell wall:3|Microtubules:3|Endosome:4|Proteasome:4|Cilium/cilia:4|Microfilaments/actin filaments:4|Intermediate filaments:4'},
-{s:'Biology',e:'mo',p:'Name an enzyme or protein used in DNA replication',n:'Primase lays an RNA primer; Pol III extends (prokaryotes); Pol I removes primers; ligase seals Okazaki fragments.',a:'DNA polymerase III/dna polymerase/dna pol iii/pol iii/dna polymerase 3:1|Helicase:1|Primase:2|DNA ligase/ligase:2|Topoisomerase/dna gyrase/gyrase/topoisomerase ii:3|Single-strand binding protein/single stranded binding protein/ssb/ssbp:3|DNA polymerase I/dna pol i/pol i/dna polymerase 1:3|Telomerase:4|Sliding clamp/pcna/beta clamp:5|RNase H/rnaseh:5|Clamp loader:5|DNA polymerase delta/pol delta:5|DNA polymerase alpha/pol alpha:5|DNA polymerase epsilon/pol epsilon:5'},
-{s:'Biology',e:'mo',p:'Name a type of RNA',a:'mRNA/messenger rna:1|tRNA/transfer rna:1|rRNA/ribosomal rna:1|hnRNA/pre-mrna/heterogeneous nuclear rna:3|snRNA/small nuclear rna:3|miRNA/microrna/micro rna:3|siRNA/small interfering rna:3|lncRNA/long noncoding rna/long non-coding rna:4|snoRNA/small nucleolar rna:4|Ribozyme:4|Guide RNA/grna:4|piRNA:5|tmRNA:5|circRNA/circular rna:5'},
-{s:'Biochem',e:'mo',p:'Name a class or example of lipid',a:'Triglyceride/triacylglycerol/tag/triglycerides:1|Phospholipid:1|Cholesterol:1|Steroid:2|Fatty acid:2|Sphingolipid:3|Wax:3|Glycolipid:3|Eicosanoid/prostaglandin/thromboxane/leukotriene:4|Terpene/terpenoid/isoprenoid:4|Sphingomyelin:4|Ceramide:4|Fat-soluble vitamin/vitamin a/vitamin d/vitamin e/vitamin k:4|Cerebroside:5|Ganglioside:5|Carotenoid:5'},
-{s:'Biology',e:'mo',p:'Name a digestive enzyme',n:'Zymogens: pepsinogen → pepsin (HCl); trypsinogen → trypsin (enteropeptidase), which activates chymotrypsinogen and procarboxypeptidase.',a:'Amylase/salivary amylase/pancreatic amylase/ptyalin:1|Pepsin:1|Lipase/pancreatic lipase:1|Trypsin:1|Chymotrypsin:2|Lactase:2|Carboxypeptidase:3|Sucrase:3|Maltase:3|Elastase:4|Enteropeptidase/enterokinase:4|Aminopeptidase:4|Dipeptidase:4|Lingual lipase:5|Gastric lipase:5|Nuclease/ribonuclease/deoxyribonuclease:5|Isomaltase/alpha-dextrinase:5'},
-{s:'Biology',e:'mo',p:'Name a type of immune cell',a:'T cell/t lymphocyte:1|B cell/b lymphocyte:1|Macrophage:1|Neutrophil:2|Lymphocyte:2|Natural killer cell/nk cell:2|Dendritic cell:2|Helper T cell/cd4 t cell/cd4/th cell:2|Cytotoxic T cell/cd8 t cell/cd8/killer t cell:2|Mast cell:3|Eosinophil:3|Basophil:3|Monocyte:3|Plasma cell:3|Memory cell/memory b cell/memory t cell:3|Regulatory T cell/treg:4|Microglia:4|Kupffer cell:5|Langerhans cell:5'},
-{s:'Biology',e:'mo',p:'Name a part of the kidney or nephron',n:'Filtrate path: glomerulus → Bowman\'s capsule → PCT → descending limb → ascending limb → DCT → collecting duct.',a:'Glomerulus:1|Loop of Henle/henle loop:1|Proximal convoluted tubule/pct/proximal tubule:1|Collecting duct:1|Distal convoluted tubule/dct/distal tubule:2|Bowman capsule/bowmans capsule/glomerular capsule:2|Ureter:2|Afferent arteriole:3|Efferent arteriole:3|Descending limb:3|Ascending limb/thick ascending limb:3|Renal pelvis:3|Renal cortex:3|Renal medulla:3|Vasa recta:4|Juxtaglomerular apparatus/jga/juxtaglomerular cells:4|Macula densa:4|Peritubular capillaries:4|Podocytes:5'},
-{s:'Biology',e:'o',p:'Name a plant hormone',a:'Auxin/iaa:1|Ethylene:2|Gibberellin/gibberellic acid:2|Cytokinin:2|Abscisic acid/aba:2|Brassinosteroid:4|Jasmonic acid/jasmonate:4|Salicylic acid:4|Strigolactone:5|Florigen:5'},
-{s:'Biology',e:'o',p:'Name an animal phylum',a:'Chordata/chordates:1|Arthropoda/arthropods:1|Mollusca/molluscs/mollusks:2|Annelida/annelids:2|Cnidaria/cnidarians:2|Porifera/sponges:2|Echinodermata/echinoderms:3|Platyhelminthes/flatworms:3|Nematoda/nematodes/roundworms:3|Rotifera/rotifers:4|Ctenophora/comb jellies:4|Tardigrada/tardigrades:5|Bryozoa:5|Brachiopoda:5'},
-{s:'Biology',e:'mo',p:'Name a region of the brain',a:'Frontal lobe:1|Cerebellum:1|Hippocampus:1|Amygdala:1|Hypothalamus:1|Thalamus:2|Medulla oblongata/medulla:2|Occipital lobe:2|Temporal lobe:2|Parietal lobe:2|Pons:2|Prefrontal cortex:2|Corpus callosum:3|Broca area/brocas area:3|Wernicke area/wernickes area:3|Basal ganglia:3|Midbrain/mesencephalon:3|Limbic system:3|Motor cortex/primary motor cortex:3|Somatosensory cortex:3|Pineal gland:3|Reticular formation:4|Cingulate gyrus/cingulate cortex:4|Substantia nigra:4|Nucleus accumbens:4|Superior colliculus:5|Inferior colliculus:5|Ventral tegmental area/vta:5|Suprachiasmatic nucleus/scn:5'},
-{s:'Biology',e:'mo',p:'Name a neurotransmitter',a:'Dopamine:1|Serotonin/5-ht:1|Acetylcholine/ach:1|GABA/gamma-aminobutyric acid:2|Glutamate:2|Norepinephrine/noradrenaline:2|Epinephrine/adrenaline:3|Endorphins/endorphin/beta-endorphin:3|Glycine:4|Histamine:4|Substance P:4|Enkephalin:5|Nitric oxide/no:5|Aspartate:5|Anandamide/endocannabinoid:5'},
-{s:'Gen chem',e:'mo',p:'Name an alkali metal or alkaline earth metal',a:'Sodium/na:1|Potassium/k:1|Lithium/li:1|Calcium/ca:1|Magnesium/mg:1|Cesium/caesium/cs:3|Rubidium/rb:3|Beryllium/be:3|Barium/ba:3|Strontium/sr:4|Francium/fr:4|Radium/ra:5'},
-{s:'Gen chem',e:'mo',p:'Name a noble gas or halogen',a:'Helium/he:1|Neon/ne:1|Chlorine/cl:1|Fluorine/f:1|Argon/ar:2|Bromine/br:2|Iodine/i:2|Krypton/kr:3|Xenon/xe:3|Radon/rn:3|Astatine/at:4|Oganesson/og:5|Tennessine/ts:5'},
-{s:'Gen chem',e:'mo',p:'Name a strong acid or a strong base',n:'Strong bases are Group 1 hydroxides plus Ca, Sr and Ba hydroxides. HF is a WEAK acid.',a:'HCl/hydrochloric acid:1|H2SO4/sulfuric acid/sulphuric acid:1|HNO3/nitric acid:1|NaOH/sodium hydroxide:1|HBr/hydrobromic acid:2|KOH/potassium hydroxide:2|HI/hydroiodic acid:3|HClO4/perchloric acid:3|LiOH/lithium hydroxide:3|Ca(OH)2/calcium hydroxide:3|Ba(OH)2/barium hydroxide:4|HClO3/chloric acid:5|Sr(OH)2/strontium hydroxide:5|CsOH/cesium hydroxide:5|RbOH/rubidium hydroxide:5'},
-{s:'Gen chem',e:'mo',p:'Name a thermodynamic state function',n:'Heat (q) and work (w) are PATH functions, not state functions.',a:'Enthalpy/h:1|Entropy/s:1|Gibbs free energy/gibbs energy/free energy/g:1|Internal energy/u:2|Temperature/t:2|Pressure/p:2|Volume/v:3|Density:4|Helmholtz free energy/helmholtz energy:5|Amount of substance/moles:5'},
-{s:'Gen chem',e:'mo',p:'Name a type of chemical bond or intermolecular force',a:'Hydrogen bond/hydrogen bonding:1|Covalent bond/covalent:1|London dispersion forces/london dispersion/dispersion forces/van der waals:1|Ionic bond/ionic:2|Dipole-dipole/dipole dipole:2|Ion-dipole:3|Metallic bond/metallic:3|Polar covalent:3|Nonpolar covalent:3|Peptide bond:3|Coordinate covalent bond/dative bond/coordinate bond:4|Disulfide bond/disulfide bridge:4|Glycosidic bond:4|Phosphodiester bond:4|Dipole-induced dipole/debye force:5|Pi bond:3|Sigma bond:3'},
-{s:'Orgo',e:'mo',p:'Name an organic functional group',a:'Alcohol/hydroxyl:1|Carboxylic acid/carboxyl:1|Ketone:1|Aldehyde:1|Amine:1|Ester:2|Ether:2|Amide:2|Alkene:2|Alkyne:3|Alkyl halide/haloalkane:3|Phenol:3|Thiol/sulfhydryl:3|Nitrile/cyano:3|Anhydride/acid anhydride:4|Acyl halide/acid chloride/acyl chloride:4|Imine:4|Enamine:4|Epoxide:4|Acetal:4|Hemiacetal:4|Nitro:4|Ketal:5|Hemiketal:5|Enol:4|Sulfide/thioether:5|Peroxide:5|Carbamate:5|Isocyanate:5'},
-{s:'Orgo',e:'mo',p:'Name a named organic reaction or mechanism',a:'SN2:1|SN1:1|E2:1|E1:1|Aldol condensation/aldol/aldol reaction:2|Diels-Alder/diels alder:2|Grignard reaction/grignard:2|Fischer esterification/esterification:2|Saponification:3|Wittig reaction/wittig:3|Friedel-Crafts/friedel crafts alkylation/friedel crafts acylation:3|Claisen condensation/claisen:3|Hydroboration-oxidation/hydroboration:3|Ozonolysis:3|Williamson ether synthesis/williamson:3|Michael addition/michael reaction:4|Gabriel synthesis:4|Strecker synthesis:4|Transesterification:4|Wolff-Kishner reduction/wolff kishner:4|Clemmensen reduction/clemmensen:5|Hofmann elimination:5|Cannizzaro reaction:5|Baeyer-Villiger oxidation/baeyer villiger:5|Robinson annulation:5|Birch reduction:5|Sandmeyer reaction:5|Swern oxidation:5|Hell-Volhard-Zelinsky/hvz:5'},
-{s:'Orgo',e:'mo',p:'Name an oxidizing agent',a:'KMnO4/potassium permanganate:1|CrO3/chromium trioxide/jones reagent:2|PCC/pyridinium chlorochromate:1|K2Cr2O7/potassium dichromate/dichromate/na2cr2o7/sodium dichromate:2|O3/ozone:3|OsO4/osmium tetroxide:3|H2O2/hydrogen peroxide:3|mCPBA/peroxyacid:4|Tollens reagent/ag2o/silver oxide:4|NaOCl/bleach/sodium hypochlorite:4|HNO3/nitric acid:4|Dess-Martin periodinane/dmp:5|Swern reagent/dmso and oxalyl chloride:5|PDC/pyridinium dichromate:5|NaIO4/sodium periodate:5'},
-{s:'Orgo',e:'mo',p:'Name a reducing agent',n:'NaBH4 reduces aldehydes and ketones; LiAlH4 is strong enough for esters, acids and amides.',a:'LiAlH4/lah/lithium aluminum hydride:1|NaBH4/sodium borohydride:1|H2 with Pd/h2pd/h2 pd/hydrogen/h2/catalytic hydrogenation/pd on carbon:2|DIBAL-H/dibal:3|Na in NH3/birch/sodium in ammonia/na nh3:4|Zn(Hg) and HCl/znhg/zinc amalgam/clemmensen:5|Hydrazine/n2h4/wolff kishner:4|NaBH3CN/sodium cyanoborohydride:5|Lindlar catalyst/lindlar:4|BH3/borane:4|Fe and HCl/fe hcl/iron and hcl:5|Sn and HCl/sn hcl/tin and hcl:5'},
-{s:'Orgo',e:'mo',p:'Name a lab technique for separation, purification or identification',a:'Distillation/simple distillation:1|Chromatography:1|NMR/nuclear magnetic resonance/h nmr/1h nmr/c13 nmr:1|IR spectroscopy/infrared spectroscopy/ir:1|Extraction/liquid-liquid extraction:2|Mass spectrometry/mass spec/ms:2|Recrystallization:2|Thin-layer chromatography/tlc:2|Fractional distillation:3|Gel electrophoresis/electrophoresis:2|Centrifugation:3|UV-Vis spectroscopy/uv vis/uv-vis:3|Column chromatography:3|Gas chromatography/gc:3|HPLC/high performance liquid chromatography:4|SDS-PAGE/sds page:3|Titration:3|Filtration/vacuum filtration:3|PCR/polymerase chain reaction:3|Western blot:4|Southern blot:4|Northern blot:5|ELISA:4|X-ray crystallography:5|Size-exclusion chromatography/gel filtration:5|Ion-exchange chromatography/ion exchange:5|Affinity chromatography:5|Vacuum distillation:5|Isoelectric focusing:5'},
-{s:'Physics',e:'mo',p:'Name a named law or principle in physics or chemistry',a:'Newton\'s second law/newtons second law/f=ma/newtons laws/newton\'s laws:1|Ohm\'s law/ohms law:1|Ideal gas law/pv=nrt:1|Boyle\'s law/boyles law:1|Charles\'s law/charles law/charless law:2|Coulomb\'s law/coulombs law:2|Snell\'s law/snells law:2|Bernoulli\'s principle/bernoullis principle/bernoulli equation:2|Archimedes\' principle/archimedes principle:2|Pascal\'s principle/pascals principle/pascals law:2|Hooke\'s law/hookes law:2|Le Chatelier\'s principle/le chateliers principle:2|Dalton\'s law/daltons law:3|Avogadro\'s law/avogadros law:3|Gay-Lussac\'s law/gay lussacs law:3|Kirchhoff\'s laws/kirchhoffs laws/kirchhoffs law:3|Faraday\'s law/faradays law:3|Graham\'s law/grahams law:3|Hess\'s law/hesss law:3|Henry\'s law/henrys law:4|Raoult\'s law/raoults law:4|Lenz\'s law/lenzs law:4|Poiseuille\'s law/poiseuilles law:4|Continuity equation:4|Beer-Lambert law/beers law:4|Gauss\'s law/gausss law/gauss law:5|Ampère\'s law/amperes law/ampere law:5|Stefan-Boltzmann law:5|Wien\'s law/wiens law:5|Heisenberg uncertainty principle/uncertainty principle:3|Pauli exclusion principle:3|Hund\'s rule/hunds rule:3|Aufbau principle:3'},
-{s:'Physics',e:'mo',p:'Name a behavior or phenomenon of light',a:'Reflection:1|Refraction:1|Diffraction:2|Interference:2|Polarization:2|Dispersion:3|Total internal reflection:3|Scattering/rayleigh scattering:3|Absorption:3|Photoelectric effect:3|Doppler effect/doppler shift/redshift:4|Chromatic aberration:4|Spherical aberration:5|Fluorescence:4|Birefringence:5|Thin-film interference:5|Compton scattering:5'},
-{s:'Physics',e:'mo',p:'Name a vector quantity',n:'Scalars to avoid: speed, distance, mass, energy, work, power, time, temperature, charge, current, pressure.',a:'Velocity:1|Force:1|Acceleration:1|Displacement:1|Momentum:2|Weight:2|Electric field:2|Torque:3|Impulse:3|Magnetic field:3|Angular momentum:3|Angular velocity:4|Angular acceleration:4|Gravitational field:4|Current density:5|Electric dipole moment/dipole moment:5'},
-{s:'Physics',e:'mo',p:'Name an SI unit (base or derived)',a:'Meter/metre/m:1|Kilogram/kg:1|Second/s:1|Newton/n:1|Joule/j:1|Watt/w:2|Kelvin/k:2|Mole/mol:2|Ampere/amp/a:2|Pascal/pa:2|Volt/v:2|Coulomb/c:3|Ohm:3|Hertz/hz:3|Farad/f:4|Tesla/t:4|Candela/cd:4|Weber/wb:5|Henry/h:5|Siemens:5|Becquerel/bq:5|Gray/gy:5|Sievert/sv:5|Lumen/lm:5|Lux/lx:5|Radian/rad:5|Katal:5'},
-{s:'Psych/Soc',e:'m',p:'Name an ego defense mechanism',a:'Denial:1|Repression:1|Projection:1|Displacement:2|Rationalization:2|Sublimation:2|Reaction formation:3|Regression:3|Intellectualization:4|Suppression:4|Undoing:5|Altruism:5|Humor:5'},
-{s:'Psych/Soc',e:'m',p:'Name a cognitive bias or heuristic',a:'Confirmation bias:1|Availability heuristic:1|Representativeness heuristic:2|Anchoring/anchoring bias:2|Hindsight bias:2|Fundamental attribution error:2|Self-serving bias:3|Actor-observer bias:3|Overconfidence/overconfidence bias:3|Framing effect:3|Belief perseverance:4|Halo effect:3|Just-world hypothesis/just world:4|Optimism bias:4|False consensus effect:4|In-group bias/ingroup bias:4|Base rate fallacy:5|Sunk cost fallacy:4|Bystander effect:5|Self-fulfilling prophecy:5'},
-{s:'Psych/Soc',e:'m',p:'Name a learning or conditioning term',a:'Classical conditioning:1|Operant conditioning:1|Positive reinforcement:1|Negative reinforcement:2|Positive punishment:2|Negative punishment:2|Extinction:2|Habituation:2|Observational learning/modeling:3|Shaping:3|Spontaneous recovery:3|Generalization/stimulus generalization:3|Discrimination/stimulus discrimination:4|Sensitization:4|Latent learning:4|Variable ratio:4|Fixed ratio:4|Fixed interval:4|Variable interval:4|Escape learning:5|Avoidance learning:5|Instinctive drift:5|Dishabituation:5|Acquisition:5'},
-{s:'Psych/Soc',e:'m',p:'Name a theoretical approach in sociology',a:'Functionalism/structural functionalism:1|Conflict theory:1|Symbolic interactionism:1|Social constructionism/social construction:2|Rational choice theory/rational choice:3|Social exchange theory/exchange theory:3|Feminist theory:4|Critical theory:5|Dramaturgy/dramaturgical approach:5'},
-{s:'Psych/Soc',e:'m',p:'Name one of Erikson\'s psychosocial stages',a:'Trust vs. mistrust/trust:1|Identity vs. role confusion/identity:1|Autonomy vs. shame and doubt/autonomy:2|Initiative vs. guilt/initiative:3|Industry vs. inferiority/industry:3|Intimacy vs. isolation/intimacy:3|Generativity vs. stagnation/generativity:4|Integrity vs. despair/integrity/ego integrity:4'},
-{s:'Psych/Soc',e:'m',p:'Name a type of memory or memory process',a:'Short-term memory/short term memory/stm:1|Long-term memory/long term memory/ltm:1|Working memory:1|Sensory memory:2|Episodic memory:2|Semantic memory:2|Procedural memory:2|Explicit memory/declarative memory:2|Implicit memory/nondeclarative memory:3|Iconic memory:3|Echoic memory:3|Encoding:3|Retrieval:3|Consolidation:4|Flashbulb memory:4|Priming:4|Prospective memory:5|Retrospective memory:5|Recognition:4|Recall:4|Relearning:5|Long-term potentiation/ltp:5'}
-];
 const STOP=new Set(['the','a','an','of','and','in','to','is','its','are','called','with','for','on','by','vs','versus','it','that','which']);
 const NEG=new Set(['non','not','anti','un','no']);
 const GR={'π':' pi ','α':' alpha ','β':' beta ','γ':' gamma ','λ':' lambda ','ρ':' rho ','Δ':' delta ','θ':' theta ','μ':' mu ','°':' '};
@@ -261,11 +282,10 @@ const sing=w=>w.length>4?w.replace(/ies$/,'y').replace(/(ch|sh|ss|x|z)es$/,'$1')
 const canon=T=>T.map(sing).join('').replace(/ae/g,'e').replace(/oe/g,'e').replace(/ph/g,'f').replace(/y/g,'i').replace(/z/g,'s').replace(/(.)\1+/g,'$1');
 function prep(al){return al.map(r=>{const T=toks(r);const k=T.join('');const sg=sgnOf(r);return{r,T,k,d:dep(k),cn:canon(T),ac:T.length>=2?T.map(w=>w[0]).join(''):'',c:coreOf(T),so:[...T].sort().join(''),sg,dig:sg||/\d/.test(r),num:NUMRE.test(r.trim())?Math.abs(parseFloat(r.replace('−','-'))):null}}).filter(x=>x.k)}
 function parseA(str){return str.split('|').map(x=>{const i=x.lastIndexOf(':');const al=x.slice(0,i).split('/');return{name:al[0],raw:al,P:prep(al),t:+x.slice(i+1)}})}
-// Broad prompts (broad.js): tier comes from the group; repeated answers keep their first (most common) tier.
-// Broad prompts (broad.js): tier comes from the group. Any repeat of an alias merges into the answer that already has it.
-const BROAD=(window.BROAD||[]).map(b=>{const items=[],own=new Map();b.t.forEach((g,ti)=>(g||'').split('|').forEach(it=>{const al=it.split('/').map(s=>s.trim()).filter(Boolean);if(!al.length)return;let tgt=null;for(const a of al){const k=key(a);if(k.length>=3&&own.has(k)){tgt=own.get(k);break}}if(!tgt){if(own.has(key(al[0])))return;tgt={al:[],t:ti+1};items.push(tgt)}al.forEach(a=>{const k=key(a);if(k&&!own.has(k)){own.set(k,tgt);tgt.al.push(a)}})}));return{s:b.s,e:b.e,p:b.p,n:b.n||'',b:true,a:items.filter(x=>x.al.length).map(x=>x.al.join('/')+':'+x.t).join('|')}});
-const CATS=RAW.concat(window.EXTRA_MULTI||[]).concat(BROAD).map((c,i)=>({...c,id:'m'+i,A:parseA(c.a)}));
-const SINGLES=[];{let s='Biology',e='mo';(window.SINGLE_TEXT||'').split('\n').forEach(l=>{l=l.trim();if(!l)return;if(l[0]=='#'){[s,e]=l.slice(1).split('|');return}const f=l.split('|');if(f.length<3)return;const al=f[2].split('/');SINGLES.push({s,e,p:f[1],n:f[3]||'',single:true,t:+f[0],id:'s'+SINGLES.length,A:[{name:al[0],raw:al,P:prep(al),t:+f[0]}]})})}
+// Prompts come from data/prompts.js (tools/textbook): answers are listed most-mentioned-in-textbooks first.
+const tierAt=(i,N)=>i>=N-3?5:i<Math.ceil(N*.05)?1:i<Math.ceil(N*.2)?2:i<Math.ceil(N*.6)?3:4;
+const CATS=((window.PP_PROMPTS||{}).P||[]).map(([id,e,s,p,n,ans])=>{const N=ans.length;return{id:'t'+id,e,x:e,s,f:s,p,n:n||'',b:true,A:ans.map((al,i)=>({name:al[0],raw:al,P:prep(al),t:tierAt(i,N)}))}});
+const SINGLES=[];{let s='Biology',e='mo';(window.SINGLE_TEXT||'').split('\n').forEach(l=>{l=l.trim();if(!l)return;if(l[0]=='#'){[s,e]=l.slice(1).split('|');return}const f=l.split('|');if(f.length<3)return;if(!/[mdoa]/.test(e)||/plant|photosynth|xylem|phloem|stomat|chloroplast|chlorophyll|auxin|gibberell|pollen|seed|flower|cytokinin|abscisic|angiosperm|gymnosperm|bryophyte|fern|moss|cotyledon/i.test(l))return;const al=f[2].split('/');SINGLES.push({s,e,p:f[1],n:f[3]||'',single:true,t:+f[0],id:'s'+SINGLES.length,A:[{name:al[0],raw:al,P:prep(al),t:+f[0]}]})})}
 function lev(a,b){if(Math.abs(a.length-b.length)>3)return 99;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]==b[j-1]?0:1));p=c}return p[b.length]}
 // Forgiving matcher: exact, plural, word order, numbers, typos (~1 edit per 5 letters), extra words.
 // Forgiving matcher. Passes, in order: exact, plural, spelling variants, word order, numbers, abbreviations (TLC),
@@ -360,7 +380,8 @@ function plate(inner){return `<circle r="97" fill="var(--plate)" stroke="var(--e
 function dishSVG(tiers,cls='dish'){
   const L=tiers.filter(t=>t>0).slice(-60);let g='';
   L.forEach((t,i)=>{const rr=rng('colony'+i),a=rr()*Math.PI*2,d=62*Math.sqrt(.02+.98*rr()),x=Math.cos(a)*d,y=Math.sin(a)*d,s=.17+t*.025,rot=(rr()*40-20).toFixed(0);
-    g+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot}) scale(${s.toFixed(3)})"><g class="${i==L.length-1?'new':''}">${creature(TK[t],TC[t],'happy')}</g></g>`});
+    const fx=t>=5?' xtrm':t>=4?' spark':t>=3?' glow':'';
+    g+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot}) scale(${s.toFixed(3)})"><g class="col${fx}${i==L.length-1?' new':''}" style="--d:${(-i*0.41).toFixed(2)}s">${t>=4?`<g class="sparkles" aria-hidden="true">${[0,1,2,3].map(k=>`<circle class="sp" r="9" cx="${[-70,70,-40,50][k]}" cy="${[-60,-40,70,65][k]}" style="animation-delay:${(k*0.35-i*0.2).toFixed(2)}s"/>`).join('')}</g>`:''}${creature(TK[t],TC[t],'happy')}</g></g>`});
   return `<svg class="${cls}" viewBox="-100 -100 200 200" role="img" aria-label="Petri dish with ${L.length} microbe ${L.length==1?'colony':'colonies'}">${plate(g)}</svg>`}
 function heroDish(){
   const P=[[0,-42,4,'var(--c5)',.42],[-48,-6,1,'var(--c3)',.36],[46,-8,3,'var(--c4)',.38],[-22,42,0,'var(--c1)',.36],[30,44,6,'var(--c2)',.34],[-58,-54,5,'var(--c2)',.24],[60,-56,0,'var(--c3)',.22],[0,10,7,'#ff8a3d',.3],[-70,30,2,'var(--c5)',.26],[70,28,5,'var(--c1)',.26]];
@@ -382,15 +403,21 @@ let exam=PATHMODE?examFromPath():null;
 let view='home',timer=null;
 const app=document.getElementById('app');
 const fits=c=>[...exam].some(k=>c.x.includes(k));
-const pool=()=>{const b=CATS.filter(c=>c.b&&!c.clin&&fits(c));return b.length>=7?b:CATS.filter(c=>!c.clin&&fits(c))};
+const pool=()=>CATS.filter(fits);
 const poolAll=()=>CATS.concat(SINGLES).filter(fits);
 const exName=()=>exam?EX.find(e=>e.k==exam).n:'';
 function setExam(k){if(!/^[mdoa]$/.test(k)||k==exam)return;if(PATHMODE){location.href='/'+SLUG[k]+(view&&view!='home'&&view!='landing'?'#'+view:'');return}exam=k;syncPills();G=null;go(view=='landing'?'home':view)}
 function toLanding(){if(PATHMODE){location.href='/';return}exam=null;G=null;go('home')}
 function dailyStatus(k){const r=store.get(`pp-d-${today()}-${k}`,null);return r&&r.res.length==7?`Today's culture: ${(r.res.reduce((a,x)=>a+x.p,0)*10).toLocaleString()} CFU`:`Daily ready · ${(((window.PP_META&&PP_META.counts[k])||0)+CATS.concat(SINGLES).filter(q=>!q.gen&&q.x.includes(k)).length).toLocaleString()} questions`}
 
-function syncPills(){document.querySelectorAll('[data-ex]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ex==exam))}
-function setGauge(tiers){tiers=tiers||[];document.getElementById('dishbox').innerHTML=dishSVG(tiers);const n=tiers.filter(t=>t>0).length;document.getElementById('cfu').textContent=(tiers.reduce((s,t)=>s+PTS[t],0)*10).toLocaleString()+' CFU';document.getElementById('dishsub').textContent=n?`${n} ${n==1?'colony':'colonies'} this session`:'Right answers hatch microbes here.'}
+function syncFoot(){document.querySelectorAll('[data-foot]').forEach(x=>{x.hidden=x.dataset.foot==exam;x.onclick=e=>{if(!PATHMODE){e.preventDefault();setExam(x.dataset.foot)}}})}
+function syncPills(){syncFoot();document.querySelectorAll('[data-ex]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ex==exam))}
+function setGauge(tiers){tiers=tiers||[];const box=document.getElementById('dishbox');const prev=box.dataset.lvl||'0';box.innerHTML=dishSVG(tiers);
+  // Score milestones: glowing agar, rising bubbles, a gold rim, and a full bloom for a perfect run.
+  const ptsNow=tiers.reduce((s,t)=>s+PTS[t],0),perfect=tiers.length>=7&&tiers.slice(-7).every(t=>t==5);
+  const lvl=perfect?4:ptsNow>=600?3:ptsNow>=400?2:ptsNow>=200?1:0;box.dataset.lvl=lvl;
+  box.className='lvl'+lvl+(lvl>+prev?' levelup':'');if(lvl>=2&&!box.querySelector('.bubbles'))box.insertAdjacentHTML('beforeend','<div class="bubbles" aria-hidden="true">'+'<i></i>'.repeat(8)+'</div>');
+  if(lvl>=4)box.insertAdjacentHTML('beforeend','<div class="bloom" aria-hidden="true"></div>');const n=tiers.filter(t=>t>0).length;document.getElementById('cfu').textContent=(tiers.reduce((s,t)=>s+PTS[t],0)*10).toLocaleString()+' CFU';document.getElementById('dishsub').textContent=n?`${n} ${n==1?'colony':'colonies'} this session`:'Right answers hatch microbes here.'}
 function stop(){if(timer){clearInterval(timer);timer=null}}
 function legend(){return `<div class="legend">${[1,2,3,4,5].map(t=>`<div>${critter(TK[t],TC[t],'happy',40)}<span><b class="t${t}">${TN[t]}</b>${PTS[t]} pts</span></div>`).join('')}</div>`}
 const chip=(a,m)=>`<span class="chip t${a.t} ${m||''}"><b>${esc(a.name)}</b></span>`;
@@ -418,33 +445,11 @@ function logAnswer(id,ok){const r=ST.q[id]||[0,0];r[ok?0:1]++;ST.q[id]=r;const t
 const fmtD=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
 function dayStreak(){const set=new Set(ST.days);let d=today();if(!set.has(d))d=prevDay(d);let n=0;while(set.has(d)){n++;d=prevDay(d)}return n}
 const BYID=Object.fromEntries(CATS.concat(SINGLES).map(q=>[q.id,q]));
-/* ---------- QUESTION BANK (data/bank.js, built from public databases by tools/build.py) ---------- */
-// Clinical prompts aren't on these exams' syllabi, so they stay in Endless but not the Daily or Party Mode.
-const CLIN=/^Name (a medication|a symptom|a medical specialty|a medical test|a genetic disorder|an infectious disease|a psychological or psychiatric disorder)/;
-CATS.forEach(c=>{c.clin=CLIN.test(c.p);c.f=c.clin?'clinical':'classic'});
-const SUBJ={'Organic chemistry':'Orgo','General chemistry':'Gen chem','Biochemistry':'Biochem'};
-const tierAt=(i,N)=>i>=N-3?5:i<Math.ceil(N*.05)?1:i<Math.ceil(N*.2)?2:i<Math.ceil(N*.6)?3:4;
-const hashId=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)};
-let BANK=window.PP_BANK?'ready':'none';
-function ingestBank(){const B=window.PP_BANK;if(!B||BANK=='done')return;const AN=B.A;
-  B.P.forEach(r=>{const [f,e,s,p,n,ids]=r;const id='g'+hashId(p);if(BYID[id])return;
-    const c={id,f,e,x:e,s:SUBJ[s]||s,p,n,b:true,gen:true,N:ids.split(',').length,_ids:ids};
-    // Answers are unpacked (and prepared for matching) only when a prompt is actually used.
-    Object.defineProperty(c,'A',{get(){if(!this._A){const L=this._ids.split(',').map(x=>parseInt(x,36)),N=L.length;
-      this._A=L.map((k,i)=>{const raw=AN[k].split('|');const a={name:raw[0],raw,t:tierAt(i,N)};let P;Object.defineProperty(a,'P',{get(){return P||(P=prep(raw))}});return a})}return this._A}});
-    CATS.push(c);BYID[id]=c});BANK='done'}
-if(BANK=='ready')ingestBank();
-function loadBank(then){if(BANK=='done'||BANK=='error'){then&&then();return}
-  if(BANK!='loading'){BANK='loading';const s=document.createElement('script');s.src='data/bank.js';s.async=true;
-    s.onload=()=>{BANK='ready';ingestBank();loadBank.q.forEach(f=>f());loadBank.q=[]};
-    s.onerror=()=>{BANK='error';loadBank.q.forEach(f=>f());loadBank.q=[]};document.head.appendChild(s)}
-  if(then)loadBank.q.push(then)}
-loadBank.q=[];
+let BANK='done';const loadBank=f=>f&&f();
 // Daily rotation: from launch day, 7 prompts a day from 7 different families, no prompt repeats until every prompt has run.
-const LAUNCH='2026-12-15';
-const dayIndex=ds=>{const [y,m,d]=ds.split('-').map(Number);return Math.round((Date.UTC(y,m-1,d)-Date.UTC(2026,11,15))/864e5)};
+const dayIndex=ds=>{const [y,m,d]=ds.split('-').map(Number);return Math.round((Date.UTC(y,m-1,d)-Date.UTC(2026,11,18))/864e5)};
 function dailyFor(ex,ds){
-  const pl=CATS.filter(c=>c.b&&!c.clin&&c.x.includes(ex)).sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
+  const pl=CATS.filter(c=>c.x.includes(ex)).sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
   const fams={};pl.forEach(c=>(fams[c.f]=fams[c.f]||[]).push(c));const names=Object.keys(fams).sort();
   let cycle=0,q={};const refill=()=>names.forEach(f=>q[f]=shuffle(fams[f].slice(),rng(ex+'|'+f+'|'+cycle)));refill();
   let out=[];const last=dayIndex(ds);
@@ -478,18 +483,40 @@ function ask(q,head,foot,done,o={}){
   const qu=document.getElementById('quit');if(qu&&o.quit)qu.onclick=()=>{stop();o.quit()};
   if(secs)timer=setInterval(()=>{const left=Math.max(0,end-Date.now());document.getElementById('tb').style.width=left/(secs*10)+'%';document.getElementById('clock').textContent=Math.ceil(left/1000)+'s';if(!left)finish(tries[tries.length-1]||'',-1)},100);
 }
-function revealHTML(q,r){
+/* ---------- ANSWER LISTS (Anime Party style: tier filters, search, one row per answer, rarest first) ---------- */
+const AFIRST=40,ASTEP=150;
+function aRow(a,mine){return `<li class="t${a.t}${mine?' mine':''}"><i aria-hidden="true">${SQ[a.t]}</i><span>${esc(a.name)}${mine?' <em>your answer</em>':''}</span><b>+${PTS[a.t]}</b></li>`}
+function aList(q){return q.A.map((a,i)=>({a,i})).sort((x,y)=>y.a.t-x.a.t||x.i-y.i)}
+function answerBox(q,mine=-1){
+  if(q.single){const a=q.A[0];return `<div class="chips"><span class="chip t${q.t} me"><b>${esc(a.name)}</b></span></div>${a.raw.length>1?`<p class="muted">Also accepted: ${a.raw.slice(1).map(esc).join(' · ')}</p>`:''}`}
+  const L=aList(q),n=[0,0,0,0,0,0];q.A.forEach(a=>n[a.t]++);
+  return `<div class="abox" data-q="${q.id}" data-k="0" data-n="${AFIRST}" data-mine="${mine}">
+    <div class="tchips"><button type="button" class="tchip on" data-k="0">All <b>${q.A.length}</b></button>${[5,4,3,2,1].filter(t=>n[t]).map(t=>`<button type="button" class="tchip t${t}" data-k="${t}">${SQ[t]} ${TN[t]} <b>${n[t]}</b></button>`).join('')}</div>
+    <input class="asearch" type="search" placeholder="Search ${q.A.length} answers…" autocomplete="off" aria-label="Search answers">
+    <ul class="alist">${L.slice(0,AFIRST).map(x=>aRow(x.a,x.i==mine)).join('')}</ul>
+    <button type="button" class="amore"${L.length>AFIRST?'':' hidden'}>Show more (${L.length-AFIRST} left)</button>
+    <div class="acount">${Math.min(AFIRST,L.length)} of ${L.length} answers</div></div>`}
+function paintBox(box,more){
+  const q=BYID[box.dataset.q],k=+box.dataset.k,mine=+box.dataset.mine,s=key(box.querySelector('.asearch').value);
+  let L=aList(q).filter(x=>!k||x.a.t==k);if(s)L=L.filter(x=>x.a.P.some(p=>p.k.includes(s)));
+  const n=more?+box.dataset.n+ASTEP:AFIRST;box.dataset.n=n;
+  box.querySelector('.alist').innerHTML=L.slice(0,n).map(x=>aRow(x.a,x.i==mine)).join('')||'<li class="none">No answers match.</li>';
+  const m=box.querySelector('.amore');m.hidden=L.length<=n;m.textContent=`Show more (${L.length-n} left)`;
+  box.querySelector('.acount').textContent=`${Math.min(n,L.length)} of ${L.length} answers`}
+document.addEventListener('click',e=>{const c=e.target.closest('.abox .tchip');if(c){const box=c.closest('.abox');box.dataset.k=c.dataset.k;box.querySelectorAll('.tchip').forEach(x=>x.classList.toggle('on',x==c));paintBox(box,false);return}
+  const m=e.target.closest('.abox .amore');if(m)paintBox(m.closest('.abox'),true)});
+document.addEventListener('input',e=>{if(e.target.matches('.abox .asearch'))paintBox(e.target.closest('.abox'),false)});
+function revealHTML(q,r,dbl){
   const ok=r.m>=0,t=ok?(q.single?q.t:q.A[r.m].t):0;
   const title=ok?(q.single?'Correct!':TN[t]):(r.skipped?'Skipped':'Time\'s up');
   let h=`<h2 class="prompt" style="font-size:28px">${esc(q.p)}</h2>
-  <div class="row"><div class="big t${t} ${ok?'pop':''}">${title}${ok?'<span class="burst" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>':''}</div><div class="muted" style="font-size:20px">${ok?'“'+esc(r.ans)+'” · +'+ptsFor(q,r.m,r.hinted)+' pts'+(r.hinted?' (hint used)':''):(r.tries.length?r.tries.length+' wrong '+(r.tries.length>1?'guesses':'guess'):'')}</div></div>`;
-  if(ok&&key(r.ans)!=q.A[r.m].P[0].k)h+=`<p class="muted">Counted as <b>${esc(q.A[r.m].name)}</b>.</p>`;
-  if(ok&&!q.single&&q.A.length>BIG)h+=`<p class="muted rarity">One of ${tierCounts(q)[t]} <b class="t${t}">${TN[t]}</b> answers out of ${q.A.length}. ${t<=1?'Most players think of this one first.':t==2?'A solid answer, but plenty of people get there.':t==3?'Most players won\'t come up with this one.':'A deep cut. Very few players will name this.'}</p>`;
-  if(q.single){const a=q.A[0];h+=`<h3 style="margin-top:18px">Answer</h3><div class="chips"><span class="chip t${q.t} me"><b>${esc(a.name)}</b></span></div>${a.raw.length>1?`<p class="muted">Also accepted: ${a.raw.slice(1).map(esc).join(' · ')}</p>`:''}`}
-  else h+=`<h3 style="margin-top:18px">${q.A.length>BIG?q.A.length+' accepted answers':'Every accepted answer, rarest first'}</h3>${answersHTML(q,i=>i==r.m?'me':'',i=>i==r.m)}`;
-  if(q.n)h+=`<div class="note">${esc(q.n)}</div>`;
+  <div class="row"><div class="big t${t} ${ok?'pop':''}">${ok?SQ[t]+' ':''}${title}${ok&&t>=3?'<span class="burst" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>':''}</div><div class="muted" style="font-size:20px">${ok?'“'+esc(r.ans)+'” · +'+(r.p!=null?r.p:ptsFor(q,r.m,r.hinted))+' pts'+(dbl?' <span class="x2">✨ 2×</span>':'')+(r.hinted?' (hint used)':''):(r.tries.length?r.tries.length+' wrong '+(r.tries.length>1?'guesses':'guess'):'')}</div></div>`;
+  if(ok&&!q.single&&key(r.ans)!=q.A[r.m].P[0].k)h+=`<p class="muted">Counted as <b>${esc(q.A[r.m].name)}</b>.</p>`;
+  if(q.n)h+=`<div class="note">💡 ${esc(q.n)}</div>`;
+  h+=`<h3 style="margin-top:18px">${q.single?'Answer':'Every accepted answer'}</h3>${answerBox(q,r.m)}`;
   if(!ok)h+=`<p class="muted">Saved to Review Misses.</p>`;
   return h}
+function verdict(avg){return avg>=80?'Extremophile empire. Your culture survived everything.':avg>=55?'A thriving culture. Deep knowledge on display.':avg>=30?'A healthy plate. Solid recall with some rare finds.':avg>0?'A sparse little culture. Go for the rarer answers tomorrow.':'No growth today. Every miss is now in Review Misses.'}
 
 /* ---------- HOME ---------- */
 function renderHome(){
@@ -538,39 +565,40 @@ let D=null;
 function newDive(daily){
   const k=daily?`pp-d-${today()}-${exam}`:null;
   const r=daily?rng(today()+exam):Math.random;
-  const cats=daily&&today()>=LAUNCH&&BANK=='done'?dailyFor(exam,today()):shuffle(pool().filter(c=>!c.clin&&!c.gen),r).slice(0,7);
-  D={daily,key:k,cats,i:0,res:[],phase:'intro'};
-  if(daily){const saved=store.get(k,null);if(saved&&saved.res.length==7){D.res=saved.res;D.phase='done'}}
+  const cats=daily?dailyFor(exam,today()):shuffle(pool(),r).slice(0,7);
+  D={daily,key:k,cats,i:0,res:[],phase:'intro',dbl:Math.floor((daily?rng(today()+exam+'|2x')():Math.random())*7)};
+  if(daily){const saved=store.get(k,null);if(saved&&saved.res&&saved.res.length==7&&saved.res.every((x,n)=>x.cat==cats[n].id)){D.res=saved.res;D.phase='done'}}
 }
 function renderDive(){
-  stop();const pts=D.res.reduce((s,r)=>s+r.p,0);setGauge(D.res.map(r=>r.t));
+  stop();const pts=D.res.reduce((s,r)=>s+r.p,0);setGauge(D.res.map(r=>r.t));document.getElementById('cfu').textContent=(pts*10).toLocaleString()+' CFU';
   const lab=D.daily?'Daily Culture · '+today():'Practice Culture';
   if(D.phase=='intro'){
     app.innerHTML=`<span class="tag">${lab} · ${exName()}</span>
     <h2 class="prompt">Seven prompts, one minute each. Culture the answers nobody else thinks of.</h2>
-    <p class="muted">Every prompt has at least 30 correct answers, and many have thousands. Keep guessing until you land one, and your first correct answer locks in.</p>
-    <div class="note"><b>How rarity works:</b> it's about how well known an answer is, not luck. We rank answers by how widely they're covered (for example, how many Wikipedia languages have an article on them). For “name a bone,” the few answers nearly everyone says first (femur, skull, ribs) are Common. Textbook answers most people still reach (tibia, clavicle) are Uncommon. Answers you'd only reach by really knowing the material are Rare (hyoid, calcaneus), and the deep cuts are Exotic (pisiform, sella turcica) or Extremophile (fabella). Name the obscure answer you know, not the first one that comes to mind.</div>
+    <p class="muted">Every prompt has at least 30 correct answers, all taken from the topics on the ${exName()}. Keep guessing until you land one; your first correct answer locks in.</p>
+    <p class="x2line">✨ Prompt ${D.dbl+1} is worth <b>double points</b>${D.daily?' today':''}.</p>
+    <div class="note"><b>How rarity works:</b> every answer is checked against free OpenStax college textbooks. Answers those books mention all the time (insulin, femur) are Common; ones that show up only a few times are Rare, Exotic or Extremophile. Name the deep cut you know, not the first thing that comes to mind.</div>
     ${legend()}
-    <div class="row"><button class="go" id="start">Start culturing</button>${D.daily?`<span class="muted">Everyone studying the ${exName()} gets the same 7 prompts today. New prompts every day at midnight Eastern.</span>`:''}</div>`;
+    <div class="row"><button class="go" id="start">Start culturing</button>${D.daily?`<span class="muted">Everyone studying for the ${exName()} gets the same 7 prompts today. New prompts every day at midnight Eastern.</span>`:''}</div>`;
     document.getElementById('start').onclick=()=>{D.phase='ask';renderDive()};return}
-  const c=D.cats[D.i];
+  const c=D.cats[D.i],x2=D.i==D.dbl;
   if(D.phase=='ask'){
-    ask(c,`<span class="tag">${esc(c.s)} · ${D.i+1} of 7${c.A.length>BIG?' · '+c.A.length+' answers':''}</span>`,`<p class="muted">Culture so far: ${(pts*10).toLocaleString()} CFU</p>`,r=>{markMiss(c.id,r.m<0);D.res.push({cat:c.id,ans:r.ans,m:r.m,t:r.m<0?0:c.A[r.m].t,p:ptsFor(c,r.m),tries:r.tries});D.phase='reveal';renderDive()});return}
+    ask(c,`<span class="tag">${esc(c.s)} · ${D.i+1} of 7${x2?' · <span class="x2">✨ Double points</span>':''}</span>`,`<p class="muted">Culture so far: ${(pts*10).toLocaleString()} CFU</p>`,r=>{markMiss(c.id,r.m<0);D.res.push({cat:c.id,ans:r.ans,m:r.m,t:r.m<0?0:c.A[r.m].t,p:ptsFor(c,r.m)*(x2?2:1),tries:r.tries});D.phase='reveal';renderDive()});return}
   if(D.phase=='reveal'){
     const r=D.res[D.res.length-1];
-    app.innerHTML=`<span class="tag">${esc(c.s)} · ${D.i+1} of 7</span>${revealHTML(c,r)}
+    app.innerHTML=`<span class="tag">${esc(c.s)} · ${D.i+1} of 7</span>${revealHTML(c,r,x2)}
     <div class="row" style="margin-top:16px"><button class="go" id="nx">${D.i<6?'Next prompt':'See my culture'}</button><span class="muted">or press Enter</span></div>`;
-    const b=document.getElementById('nx');b.focus();b.onclick=()=>{if(D.i<6){D.i++;D.phase='ask'}else{D.phase='done';if(D.daily)store.set(D.key,{res:D.res})}renderDive()};return}
+    const b=document.getElementById('nx');b.focus({preventScroll:true});b.onclick=()=>{if(D.i<6){D.i++;D.phase='ask'}else{D.phase='done';if(D.daily)store.set(D.key,{res:D.res})}renderDive()};return}
   const sq=D.res.map(r=>SQ[r.t]).join('');const depth=pts*10;
-  const zone=depth>=5600?'an extremophile empire':depth>=4200?'a full bacterial lawn':depth>=2800?'a thriving culture':depth>=1400?'a healthy culture':'a sparse little plate';
-  const share=`Petri Party · ${lab} (${exName()})\n${sq}\n${depth.toLocaleString()} CFU grown\n${location.href.split('#')[0]}`;
-  app.innerHTML=`<span class="tag">${lab} · ${exName()}</span>
-  <div class="row" style="gap:20px;align-items:center;margin:12px 0">${dishSVG(D.res.map(r=>r.t),'dish mini')}<div><div class="big">${depth.toLocaleString()} CFU</div><p style="font-size:20px;margin:6px 0 0">You grew ${zone}. ${pts} of 700 points.</p></div></div>
-  <p class="squares" aria-label="Results by prompt">${sq}</p>
-  <table class="stack"><thead><tr><th>Prompt</th><th>Your answer</th><th>Tier</th></tr></thead><tbody>
-  ${D.res.map(r=>{const c=BYID[r.cat];return `<tr><td>${esc(c?c.p:'')}</td><td>${esc(r.m>=0?r.ans:'—')}</td><td class="t${r.t}"><b>${TN[r.t]}</b></td></tr>`}).join('')}</tbody></table>
-  <div class="row" style="margin-top:18px"><button class="go" id="cp">Copy result to share</button><button id="again">${D.daily?'Practice culture':'Grow another'}</button><button id="unl">Go unlimited</button><span id="cpm" class="muted"></span></div>
-  ${D.daily?`<p class="muted">A fresh ${exName()} culture is plated in ${untilReset()}, at midnight Eastern.</p>`:''}`;
+  const share=`🧫 Petri Party · ${exName()} ${D.daily?today():'practice'}\n${sq} ${depth.toLocaleString()} CFU (✨2× on #${D.dbl+1})\n${location.href.split('#')[0]}`;
+  app.innerHTML=`<div class="summary"><span class="tag">${lab} · ${exName()}</span>
+  <div class="row" style="gap:20px;align-items:center;justify-content:center;margin:12px 0">${dishSVG(D.res.map(r=>r.t),'dish mini')}<div><div class="bigscore">${depth.toLocaleString()}<small> CFU</small></div><p class="muted" style="margin:4px 0 0">${pts} points</p></div></div>
+  <p class="emrow" aria-label="Results by prompt">${sq}</p><p class="x2line">✨ Prompt ${D.dbl+1} counted double</p>
+  <p class="verdict">${verdict(pts/8)}</p>
+  <div class="srows">${D.res.map((r,n)=>{const q=BYID[r.cat];if(!q)return '';return `<details class="srow-d"><summary class="srow"><span class="tdot t${r.t}"></span><span class="sq">${esc(q.p)}</span><span class="sa">${r.m>=0?esc(r.ans):'—'}</span><b>${r.p}${n==D.dbl?' ✨':''}</b></summary>
+    ${q.n?`<p class="note">💡 ${esc(q.n)}</p>`:''}<p class="mine">${r.m>=0?`You said “${esc(r.ans)}” · ${SQ[r.t]} ${TN[r.t]}`:'You missed this one. Here is everything that counted:'}</p>${answerBox(q,r.m)}</details>`}).join('')}</div>
+  <div class="row" style="margin-top:18px;justify-content:center"><button class="go" id="cp">📋 Share result</button><button id="again">${D.daily?'Practice culture':'Grow another'}</button><button id="unl">♾️ Endless</button><span id="cpm" class="muted"></span></div>
+  ${D.daily?`<p class="muted" style="text-align:center">Next Daily Culture in <b id="cd">${untilReset()}</b>, at midnight Eastern.</p>`:''}</div>`;
   const cpm=document.getElementById('cpm');
   document.getElementById('cp').onclick=()=>{navigator.clipboard.writeText(share).then(()=>cpm.textContent='Copied!',()=>cpm.textContent='Copy blocked, so select the squares above instead')};
   document.getElementById('again').onclick=()=>go('practice');
@@ -698,8 +726,8 @@ function renderGuide(q=''){
   stop();setGauge([]);
   const all=poolAll();const nq=key(q);const MAX=120;
   let hits=all.filter(c=>!c.single&&(!nq||key(c.p).includes(nq)));const via=new Map();
-  if(nq.length>=3&&window.PP_BANK){const inv=answerIndex();PP_BANK.A.forEach((s,k)=>{if(via.size>MAX)return;const nm=s.split('|')[0];if(key(nm).includes(nq))(inv.get(k)||[]).forEach(c=>{if(fits(c)&&!via.has(c.id))via.set(c.id,nm)})});
-    all.forEach(c=>{if(!c.gen&&!c.single&&!via.has(c.id)&&c.A.some(a=>a.P.some(x=>x.k.includes(nq))))via.set(c.id,'')});
+  if(nq.length>=3){
+    all.forEach(c=>{if(!c.single&&!via.has(c.id)){const a=c.A.find(a=>a.P.some(x=>x.k.includes(nq)));if(a)via.set(c.id,a.name)}});
     const seen=new Set(hits.map(c=>c.id));via.forEach((nm,id)=>{if(!seen.has(id))hits.push(BYID[id])})}
   const singles=all.filter(c=>c.single&&(!nq||key(c.p).includes(nq)||c.A.some(a=>a.P.some(x=>x.k.includes(nq)))));
   const subs=[...new Set(hits.map(c=>c.s))].sort();const total=hits.length;hits=hits.slice(0,nq?MAX:Infinity);
@@ -708,8 +736,8 @@ function renderGuide(q=''){
   <h2 class="prompt">Every question and every accepted answer.</h2>
   <input id="q" type="search" value="${esc(q)}" placeholder="Search a prompt or an answer, like 'kinase' or 'cornea'" aria-label="Search the Lab Manual">
   ${legend()}
-  ${nq?`<p class="muted">${total>MAX?`Showing the first ${MAX} of ${total.toLocaleString()} matches.`:`${total} matching prompt${total==1?'':'s'}.`}</p>`+shown.map(c=>lazy(`${esc(c.p)} <span class="tag">${(c.N||c.A.length).toLocaleString()} answers</span>${via.get(c.id)?` <span class="muted">· has “${esc(via.get(c.id))}”</span>`:''}`,()=>answersHTML(c,()=>'')+(c.n?`<div class="note">${esc(c.n)}</div>`:''))).join('')
-  :subs.map(s=>{const ms=hits.filter(c=>c.s==s);return lazy(`<b>${esc(s)}</b> <span class="tag">${ms.length.toLocaleString()} prompts</span>`,()=>ms.map(c=>lazy(`${esc(c.p)} <span class="tag">${(c.N||c.A.length).toLocaleString()} answers</span>`,()=>answersHTML(c,()=>'')+(c.n?`<div class="note">${esc(c.n)}</div>`:''))).join(''),'subj')}).join('')}
+  ${nq?`<p class="muted">${total>MAX?`Showing the first ${MAX} of ${total.toLocaleString()} matches.`:`${total} matching prompt${total==1?'':'s'}.`}</p>`+shown.map(c=>lazy(`${esc(c.p)} <span class="tag">${(c.N||c.A.length).toLocaleString()} answers</span>${via.get(c.id)?` <span class="muted">· has “${esc(via.get(c.id))}”</span>`:''}`,()=>answerBox(c)+(c.n?`<div class="note">${esc(c.n)}</div>`:''))).join('')
+  :subs.map(s=>{const ms=hits.filter(c=>c.s==s);return lazy(`<b>${esc(s)}</b> <span class="tag">${ms.length.toLocaleString()} prompts</span>`,()=>ms.map(c=>lazy(`${esc(c.p)} <span class="tag">${(c.N||c.A.length).toLocaleString()} answers</span>`,()=>answerBox(c)+(c.n?`<div class="note">${esc(c.n)}</div>`:''))).join(''),'subj')}).join('')}
   ${singles.length?lazy(`<b>Quick-recall questions</b> <span class="tag">${singles.length}</span>`,()=>`<table class="stack"><thead><tr><th>Question</th><th>Answer</th></tr></thead><tbody>${singles.map(c=>`<tr><td>${esc(c.p)}</td><td class="t${c.t}"><b>${esc(c.A[0].name)}</b></td></tr>`).join('')}</tbody></table>`,'subj'):''}
   ${!total&&!singles.length?'<p class="muted">Nothing matches that search.</p>':''}`;
   const qi=document.getElementById('q');let tmo;qi.oninput=()=>{clearTimeout(tmo);tmo=setTimeout(()=>{const v=qi.value,pos=qi.selectionStart;renderGuide(v);const n=document.getElementById('q');n.focus();n.setSelectionRange(pos,pos)},250)};

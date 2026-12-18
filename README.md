@@ -14,11 +14,11 @@ Live at **petriparty.xyz**: the root is a landing page where you pick your exam,
 
 Static site, no build step: `index.html` (app), `bank.js` and `broad.js` (hand-written prompts) and `data/bank.js` (generated prompts).
 
-## Generated question bank
+## Question bank
 
-`tools/build.py` builds 1,000+ "name a ___" prompts per exam from public data, mainly Wikidata (taxonomy, chemical compounds with RDKit functional groups, elements, enzyme classes, human proteins by biological process, anatomy, units, psychology). Every prompt has at least 30 accepted answers; rarity is ranked by how many Wikipedia languages cover each answer (top 5% Common, next 15% Uncommon, next 40% Rare, the rest Exotic, the 3 rarest Extremophile).
+Prompts live in `tools/textbook/prompts.py`: each one is tagged to the exams whose official content outline covers it (no plant content anywhere). `tools/textbook/build.py` checks every candidate answer against free OpenStax textbooks (biology, anatomy & physiology, microbiology, chemistry, organic chemistry, physics, psychology, sociology, statistics) and keeps only answers that appear in them. Answers are ranked by how often the textbooks mention them: the most-mentioned 5% are Common, the next 15% Uncommon, the next 40% Rare, the rest Exotic, and the 3 rarest Extremophile. Prompts need at least 30 accepted answers.
 
-It runs in GitHub Actions (`.github/workflows/build-bank.yml`) when `tools/` changes on the `bank-build` branch, or by hand from the Actions tab, and pushes the result to the `bank-data` branch for review before it's copied into `data/` on `main`.
+To rebuild: clone the `openstax/osbooks-*` repositories, run `tools/textbook/extract.py` in that folder to make the plain-text books, then `python tools/textbook/build.py PATH/TO/txt`. It writes `data/prompts.js` and `tools/textbook/report.txt`.
 
 The Daily Culture rotates 7 prompts a day from 7 different topic families and doesn't repeat a prompt until every prompt for that exam has been used.
 

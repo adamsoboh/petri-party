@@ -1,0 +1,274 @@
+OK    69 kept /   81  [mdoa] Name a biomolecule: an amino acid, sugar, lipid or nucleotide
+      top: Glucose; Nucleotide; Fatty acid; Phospholipid; Histidine; Steroid  | rarest: Xanthine; Glutamine; Sphingolipid; Mannose
+      not in books: Terpene; ADP; AMP; Trehalose; Xylose; Dextrin; Hypoxanthine; Inosine; Sphingomyelin; Ceramide; Cerebroside; Ganglioside
+OK    60 kept /   67  [mdoa] Name an enzyme or molecule of glycolysis, the Krebs cycle or the electron transport chain
+      top: Water; Oxygen; Glucose; Carbon dioxide; Pyruvate; Citrate  | rarest: Fumarase; Malate dehydrogenase; Phosphoglucose isomerase; Phosphoglycerate mutase
+      not in books: NADH; FADH2; NAD+; FAD; ATP; ADP; Cis-aconitate
+OK    43 kept /   46  [mdoa] Name a metabolic pathway or process
+      top: Transcription; Translation; Glycolysis; Protein synthesis; DNA replication; Fermentation  | rarest: Deamination; Transamination; Heme synthesis; Cori cycle
+      not in books: Glycogenesis; Pyruvate oxidation; Ketosis
+OK   158 kept /  306  [mdoa] Name an enzyme
+      top: DNA polymerase; RNA polymerase; Kinase; Renin; NADH dehydrogenase; Reverse transcriptase  | rarest: Glucose-6-phosphate isomerase; Thiolase; Phenylalanine hydroxylase; Ribonuclease P
+      not in books: Lyase; Papain; Bromelain; Cytochrome P450; Tyrosinase; Invertase; Diastase; Zymase; Chitinase; Glucose oxidase; Lipoxygenase; Glutathione reductase; Butyrylcholinesterase; Choline acetyltransferase; Glutamate decarboxylase; Glutaminase; Glutamine synthetase; Asparaginase; Histone acetyltransferase; Sirtuin; mTOR; AMPK; JAK; PI3K; Akt …
+OK   187 kept /  375  [mdoa] Name a protein that is not an enzyme
+      top: Receptors; Antibody; Complement proteins; Antigens; Protein S; Hemoglobin  | rarest: Sonic hedgehog; Myosin V; Arf; Dishevelled
+      not in books: Whey; Soy protein; Egg white protein; Ovalbumin; Fibroin; Laminin; Vimentin; Haptoglobin; Tau; Huntingtin; CFTR; Surfactant protein; Myelin basic protein; Synaptotagmin; SNARE proteins; Streptavidin; Avidin; Neuroglobin; Cytoglobin; Hemopexin; Alpha-fetoprotein; Alpha-1 antitrypsin; Alpha-2 macroglobulin; Thrombomodulin; ICAM …
+OK    40 kept /   50  [mdoa] Name an enzyme or protein-structure term
+      top: Domain; Substrate; Hydrogen bond; Subunit; Polypeptide; Phosphorylation  | rarest: Holoenzyme; Ribozyme; Zymogen activation; Optimal temperature
+      not in books: Lock and key; Uncompetitive inhibition; Isozyme; Km; Vmax; Michaelis-Menten; Apoenzyme; Turnover number; Optimal pH; Suicide inhibition
+OK   120 kept /  184  [mdoa] Name a vitamin, mineral or other nutrient
+      top: Protein; Water; Glucose; Fiber; Calcium; Amino acids  | rarest: Glutamine; Rubidium; Probiotics; Flavonoids
+      not in books: Prebiotics; Sugar alcohols; BCAAs; Whey; Methylfolate; Anthocyanins; Resveratrol; Quercetin; Catechins; Curcumin; Sulforaphane; Isoflavones; Lignans; Fructooligosaccharides; Beta-glucan; Psyllium; Hemicellulose; Dextrin; Maltodextrin; MCT; Arachidonic acid; GLA; CLA; Lauric acid; Folinic acid …
+OK   167 kept /  228  [mdoa] Name a part of a cell
+      top: Genes; Chromosome; Receptor; Genome; Nucleus; mRNA  | rarest: Glycogen granules; Apicoplast; Frustule; Nucleomorph
+      not in books: DNA; RNA; Stress fibers; Lamellipodia; Filopodia; Late endosome; Early endosome; Trans-Golgi network; Cis-Golgi; Flagellar motor; Residual body; Lipofuscin; Secretory granule; Zymogen granule; Nuclear matrix; Aster; Cell cortex; Coated vesicle; Primary lysosome; Dense core vesicle; Axoneme; Focal adhesion; Cajal body; Stress granule; P-body …
+OK   171 kept /  269  [mdoa] Name a type of cell in the human body
+      top: Neuron; Egg; Blood cell; Sperm; T cell; Gamete  | rarest: Proerythroblast; Nodal cell; K cell; Spermatogonial stem cell
+      not in books: Brown fat cell; White fat cell; Neural stem cell; Promyelocyte; Band cell; Monoblast; Plasmablast; Th17 cell; Gamma delta T cell; NKT cell; Innate lymphoid cell; Follicular dendritic cell; Plasmacytoid dendritic cell; Type I pneumocyte; Ductal cell; Serous cell; Cholangiocyte; Foam cell; Reed-Sternberg cell; Primordial germ cell; Cumulus cell; Luteal cell; Proximal tubule cell; Sebocyte; Corneocyte …
+OK    51 kept /   56  [mdoa] Name a phase, event or structure in mitosis, meiosis or the cell cycle
+      top: Meiosis; S phase; Gamete; Haploid; Diploid; Mitosis  | rarest: Metaphase II; G1 phase; G2 phase; G0 phase
+      not in books: G1 checkpoint; G2 checkpoint; MPF; Aster; Chromatin condensation
+OK    56 kept /   60  [mdoa] Name a membrane-transport or cell-signaling term
+      top: Receptor; Diffusion; Ligand; Concentration gradient; Active transport; Kinase  | rarest: Gated channel; Plasmolysis; Protein kinase A; Signal cascade
+      not in books: Uniport; G protein-coupled receptor; IP3; Synaptic signaling
+OK    68 kept /   78  [mdoa] Name a molecule, enzyme or structure in DNA replication, transcription or translation
+      top: mRNA; Ribosome; tRNA; Codon; Promoter; RNA polymerase  | rarest: Silencer; Aminoacyl-tRNA synthetase; circRNA; Signal peptide
+      not in books: DNA; RNA; Clamp loader; DNA polymerase delta; DNA polymerase alpha; DNA polymerase epsilon; lncRNA; snoRNA; piRNA; tmRNA
+OK    55 kept /   60  [mdoa] Name a genetics or inheritance term
+      top: Gene; Chromosome; Allele; Trait; Genome; Mutation  | rarest: Barr body; Penetrance; F2 generation; Polygenic inheritance
+      not in books: Pleiotropy; F1 generation; Expressivity; Genomic imprinting; Mitochondrial inheritance
+OK    41 kept /   52  [mdoa] Name a type of mutation or chromosomal change
+      top: Transition; Inversion; Insertion; Duplication; Translocation; Nondisjunction  | rarest: Trinucleotide repeat expansion; Triploidy; Deamination; Missense
+      not in books: Missense mutation; Germline mutation; Somatic mutation; Loss-of-function mutation; Gain-of-function mutation; Depurination; Conditional mutation; Chromosomal mutation; Base excision repair; Cri du chat; Splice site mutation
+OK    53 kept /   57  [mdoa] Name a molecular biology or biotechnology technique or tool
+      top: Plasmid; Stem cells; Microscopy; Vector; Primer; Cloning  | rarest: Green fluorescent protein; Monoclonal antibody; Sanger sequencing; Karyotyping
+      not in books: ELISA; Gene cloning; Knockout; Site-directed mutagenesis
+OK    43 kept /  247  [a] Name a genetic disorder
+      top: Down syndrome; Cystic fibrosis; Sickle cell anemia; Huntington disease; Hemophilia; SCID  | rarest: Retinitis pigmentosa; Mucopolysaccharidosis; Sanfilippo syndrome; Adrenoleukodystrophy
+      not in books: Beta thalassemia; Alpha thalassemia; Familial ALS; Lactose intolerance (genetic); Deafness (genetic); Patau syndrome; Hemochromatosis; Gaucher disease; Spinal muscular atrophy; Prader-Willi syndrome; Angelman syndrome; Williams syndrome; Cri du chat; DiGeorge syndrome; Rett syndrome; Becker muscular dystrophy; BRCA mutation; Lynch syndrome; G6PD deficiency; Maple syrup urine disease; Wilson disease; Alpha-1 antitrypsin deficiency; Von Willebrand disease; Factor V Leiden; XYY syndrome …
+OK    84 kept /  128  [mdoa] Name a hormone
+      top: Insulin; Estrogen; Progesterone; Testosterone; Norepinephrine; Adrenaline  | rarest: Estrone; Peptide YY; CRH; AMH
+      not in books: DHEA; Androstenedione; Dihydrotestosterone; Thromboxane; Prostacyclin; IGF-2; Neurotensin; Reverse T3; Brain-derived neurotrophic factor; MSH; BNP; GLP-1; Amylin; Kisspeptin; Activin; Orexin; Enkephalin; Pregnenolone; Calcitonin gene-related peptide; Urocortin; Apelin; Visfatin; Chemerin; Allopregnanolone; 17-hydroxyprogesterone …
+OK   161 kept /  177  [mdoa] Name an organ or gland in the human body
+      top: Bones; Heart; Brain; Muscles; Lungs; Skin  | rarest: Cisterna chyli; Carotid body; Area postrema; Montgomery glands
+      not in books: Liver lobes; Bartholin glands; Ceruminous glands; Meibomian glands; Crypts of Lieberkuhn; Peyer patches; Taenia coli; Urachus; Organ of Zuckerkandl; Paraganglia; Subfornical organ; Brunner glands; Skene glands; Glands of Moll; Glomus body; Bulb of the vestibule
+OK   203 kept /  312  [mdoa] Name a part of the brain or nervous system
+      top: Brain; Neurons; Nerves; Cerebral cortex; Axon; Spinal cord  | rarest: Septal nuclei; Superior temporal gyrus; Anterior commissure; Hypoglossal nucleus
+      not in books: Broca area; Wernicke area; Supplementary motor area; Dorsolateral prefrontal cortex; Anterior cingulate cortex; Dentate gyrus; Periaqueductal gray; Corpora quadrigemina; Vomiting center; Inferior frontal gyrus; Arcuate fasciculus; Optic radiation; Musculocutaneous nerve; Obturator nerve; Common peroneal nerve; Recurrent laryngeal nerve; Tentorium cerebelli; Epidural space; Subdural space; Dural venous sinuses; Paraventricular nucleus; Supraoptic nucleus; Arcuate nucleus; Ventromedial hypothalamus; Lateral hypothalamus …
+OK    96 kept /  239  [mdoa] Name a part of the eye or ear
+      top: Lens; Eye socket; Retina; Helix; Cones; Cochlea  | rarest: Fornix; Umbo; Cone of light; Retinal blood vessels
+      not in books: Tear film; Tear glands; Lower eyelid; Lens capsule; Trabecular meshwork; Canal of Schlemm; Lacrimal sac; Nasolacrimal duct; Retinal pigment epithelium; Earwax; Tragus; Endolymph; Tarsal plate; Meibomian glands; Caruncle; Limbus; Lens nucleus; Lens cortex; Iris dilator; Iris sphincter; Ciliary processes; Episclera; Uvea; Hyaloid membrane; Optic cup …
+OK    66 kept /   67  [mdoa] Name a part of the heart or circulatory system, or a heart term
+      top: Heart; Plasma; Vein; Artery; Ventricle; Blood pressure  | rarest: Aortic valve; T wave; Coronary circulation; Bundle of His
+      not in books: Frank-Starling law
+OK    53 kept /   53  [mdoa] Name a part of the respiratory system or a breathing term
+      top: Oxygen; Lung; Carbon dioxide; Hemoglobin; Alveolus; Bicarbonate  | rarest: Spirometer; Hypoventilation; Boyle's law; Type II pneumocytes
+OK    69 kept /   71  [mdoa] Name a part of the digestive system, or a digestive enzyme or secretion
+      top: Stomach; Liver; Mouth; Small intestine; Bicarbonate; Pancreas  | rarest: Trypsinogen; Haustra; Gastric lipase; Enteropeptidase
+      not in books: Peyer's patches; Isomaltase
+OK    53 kept /   53  [mdoa] Name a part of the kidney or urinary system, or a kidney term
+      top: Kidney; Secretion; Urine; Nephron; Reabsorption; Ammonia  | rarest: Detrusor muscle; External urethral sphincter; Diuresis; Internal urethral sphincter
+OK    60 kept /   61  [mdoa] Name a part of the reproductive system, or a reproductive hormone or process
+      top: Ovum; Sperm; Gamete; Fertilization; Follicle; Uterus  | rarest: Polar body; Follicular phase; Myometrium; Corpus albicans
+      not in books: Graafian follicle
+OK    71 kept /   71  [mdoa] Name an immune cell, molecule or immune-system term
+      top: Pathogen; Antigen; T cell; Antibody; Complement; Vaccine  | rarest: Toll-like receptor; Langerhans cell; Cell-mediated immunity; Kupffer cell
+OK    63 kept /   63  [mdoa] Name a tissue type or a skin (integumentary) structure
+      top: Blood; Bone; Neuron; Connective tissue; Skeletal muscle; Cartilage  | rarest: Elastic tissue; Stratified cuboidal epithelium; Stratified columnar epithelium; Glandular epithelium
+OK    62 kept /   64  [mdoa] Name a neuron part, neurotransmitter or nerve-signal term
+      top: Receptor; Neuron; Axon; Neurotransmitter; Action potential; Synapse  | rarest: Spatial summation; All-or-none; Temporal summation; Voltage-gated potassium channel
+      not in books: Enkephalin; Anandamide
+OK    65 kept /   67  [mdoa] Name a muscle-contraction or skeletal-system term
+      top: Joint; Calcium; Cartilage; Ligament; Muscle fiber; Actin  | rarest: T tubule; Concentric contraction; Yellow bone marrow; Slow-twitch fiber
+      not in books: ATP; Fast-twitch fiber
+OK    57 kept /   60  [mdoa] Name a structure or tissue that comes from ectoderm, mesoderm or endoderm
+      top: Blood; Bone; Heart; Brain; Nervous system; Neurons  | rarest: Dentin; Stomach lining; Intestinal lining; Lining of the digestive tract
+      not in books: Lining of the respiratory tract; Mouth lining; Anus lining
+OK    58 kept /   59  [mdoa] Name a stage, structure or process of embryonic development
+      top: Embryo; Stem cell; Fetus; Zygote; Placenta; Cleavage  | rarest: Fertilization membrane; Spiral cleavage; Morphogenesis; Radial cleavage
+      not in books: Acrosome reaction
+OK   202 kept /  230  [a] Name a bone, or part of a bone, in the human body
+      top: Spine; Skull; Ribs; Femur; Hip; Bone marrow  | rarest: Anatomical neck; Intercondylar fossa; Spine of scapula; Pterygoid process
+      not in books: Jugular notch; Hip socket; Sharpey fibers; Bregma; Nasion; Radial head; Ulnar styloid; Tibial plateau; Orbital floor; Petrous bone; Fabella; Os trigonum; Wormian bone; Os acromiale; Os peroneum; Clivus; Hamulus; Gerdy tubercle; Lister tubercle; Os vesalianum; Accessory navicular; Os odontoideum; Inca bone; Os intermetatarseum; Bipartite patella …
+OK   181 kept /  245  [a] Name a muscle in the human body
+      top: Heart; Smooth muscle; Tongue; Diaphragm; Intercostals; Core muscles  | rarest: Tensor fasciae latae; Ciliary muscle; Inferior pharyngeal constrictor; Muscularis externa
+      not in books: Hip abductors; Platysma; Gemellus inferior; Triceps surae; Iris sphincter; Dilator pupillae; Nasalis; Puborectalis; Bulbospongiosus; Ischiocavernosus; Vocalis; Suboccipital muscles; Longus colli; Zygomaticus major; Risorius; Stapedius; Tensor tympani; Flexor digitorum brevis; Abductor hallucis; Adductor hallucis; Flexor hallucis brevis; Quadratus plantae; Plantar interossei; Tensor veli palatini; Levator veli palatini …
+OK   142 kept /  251  [a] Name a blood vessel (artery or vein)
+      top: Arteries; Veins; Capillary; Aorta; Arteriole; Carotid artery  | rarest: Intercostal arteries; Inferior sagittal sinus; Confluence of sinuses; Right renal artery
+      not in books: Spider veins; Umbilical artery; Facial artery; Temporal artery; Left gastric vein; Ophthalmic vein; Retinal vein; Retromandibular vein; Inferior thyroid artery; Occipital artery; Superficial temporal artery; Middle colic artery; Right colic artery; Left colic artery; Ileocolic artery; Sigmoid arteries; Superior rectal artery; Appendicular artery; Short gastric arteries; Proper hepatic artery; Interlobar artery; Arcuate artery; Interlobular artery; Segmental artery; Left main coronary artery …
+OK    42 kept /   64  [a] Name a nerve or nerve plexus
+      top: Cranial nerve; Facial nerve; Optic nerve; Spinal nerve; Accessory; Olfactory  | rarest: Ulnar nerve; Axillary nerve; Ventral root; Cauda equina
+      not in books: Obturator nerve; Common fibular nerve; Deep fibular nerve; Superficial fibular nerve; Sural nerve; Musculocutaneous nerve; Long thoracic nerve; Recurrent laryngeal nerve; Lumbosacral plexus; Ophthalmic nerve; Maxillary nerve; Mandibular nerve; Chorda tympani; Gluteal nerve; Superior gluteal nerve; Inferior gluteal nerve; Genitofemoral nerve; Ilioinguinal nerve; Iliohypogastric nerve; Lateral femoral cutaneous nerve; Thoracodorsal nerve; Suprascapular nerve
+OK    57 kept /   59  [a] Name a joint, ligament or type of joint
+      top: Knee joint; Synovial joint; Elbow joint; Suture; Symphysis; Hip joint  | rarest: Acetabular labrum; Iliofemoral ligament; Medial collateral ligament; Lateral collateral ligament
+      not in books: Inguinal ligament; Plantar fascia
+OK    50 kept /   55  [mdoa] Name a part of a bacterial cell or a virus
+      top: Chromosome; Genome; Plasma membrane; Cytoplasm; Cell wall; Ribosome  | rarest: Carboxysome; Envelope protein; Axial filament; Tail sheath
+      not in books: Inclusion body; Nucleocapsid; O antigen; Gas vesicle; Mesosome
+OK    58 kept /   69  [a] Name a microbiology lab technique, stain or growth medium
+      top: Agar; Sterilization; Gram stain; Electron microscope; Broth; Disinfection  | rarest: Oxidase test; Beta-hemolysis; API strip; Plaque assay
+      not in books: Nutrient agar; Thayer-Martin agar; Enriched medium; Streak plate; Coagulase test; Alpha-hemolysis; Gamma-hemolysis; Hanging drop; Bacteriophage typing; PCR; ELISA
+OK   150 kept /  257  [a] Name a bacterium (genus or species)
+      top: E. coli; Streptococcus; Staphylococcus; Strep bacteria; Bacillus; Chlamydia trachomatis  | rarest: Spirillum minus; Geobacillus stearothermophilus; Epulopiscium; Halothiobacillus
+      not in books: Gut bacteria; Wolbachia; Streptococcus thermophilus; Bacillus thuringiensis; Acetobacter; Nitrobacter; Xanthomonas; Mycobacterium marinum; Mycobacterium avium; Mycobacterium ulcerans; Streptococcus sanguinis; Streptococcus bovis; Vibrio parahaemolyticus; Citrobacter; Morganella; Providencia; Cronobacter; Salmonella enteritidis; Clostridium sordellii; Orientia tsutsugamushi; Klebsiella oxytoca; Proteus mirabilis; Burkholderia pseudomallei; Mycobacterium smegmatis; Streptomyces griseus …
+OK    74 kept /  229  [a] Name a virus
+      top: Influenza; Bacteriophage; Herpes; Measles virus; Rabies; Ebola  | rarest: Parainfluenza virus; Togavirus; Circovirus; Pithovirus
+      not in books: HIV; Common cold virus; Stomach virus; HSV-1; HSV-2; Shingles virus; Monkeypox; HIV-1; HIV-2; Coxsackie; Lassa virus; Nipah virus; Hendra virus; SARS; MERS; Coxsackievirus; HTLV; HHV-8; Hepatitis E; Tick-borne encephalitis virus; H3N2; H7N9; Human coronavirus 229E; Human coronavirus OC43; Human coronavirus NL63 …
+OK   195 kept /  264  [a] Name an infectious disease
+      top: Pneumonia; Flu; Meningitis; Tuberculosis; Herpes; Measles  | rarest: Yaws; Pinta; Bejel; Chromoblastomycosis
+      not in books: Athlete foot; MRSA; RSV; Hand foot and mouth disease; Mpox; SARS; MERS; Croup; Bronchiolitis; Mastitis; Hepatitis E; Stye; Candida auris; Traveler diarrhea; Group B strep infection; Cerebral malaria; Molluscum contagiosum; Herpangina; Peritonsillar abscess; Mastoiditis; Peptic ulcer from h pylori; Lassa fever; Actinomycosis; Nocardiosis; Paracoccidioidomycosis …
+OK    63 kept /   64  [a] Name a disease-causing fungus, protozoan or parasitic worm
+      top: Candida albicans; Tapeworm; Fluke; Leishmania; Plasmodium; Trypanosoma  | rarest: Toxocara; Plasmodium vivax; Balantidium; Onchocerca
+      not in books: Wuchereria
+OK    53 kept /   57  [do] Name an animal phylum or class
+      top: Aves; Mammalia; Insecta; Vertebrata; Amphibia; Reptilia  | rarest: Ophiuroidea; Polyplacophora; Oligochaeta; Hemichordata
+      not in books: Bryozoa; Brachiopoda; Onychophora; Merostomata
+OK    58 kept /   60  [do] Name a body-plan feature used to classify animals
+      top: Tissues; Coelom; Exoskeleton; Endotherm; Notochord; Vertebral column  | rarest: Schizocoely; Radial cleavage; Determinate cleavage; Cephalization
+      not in books: Complete digestive tract; Incomplete digestive tract
+OK    67 kept /   68  [do] Name a group, example or structure of protists, fungi or prokaryotes
+      top: Bacteria; Virus; Prokaryote; Fungus; Protist; Archaea  | rarest: Spirillum; Foraminifera; Kinetoplastid; Septate hyphae
+      not in books: Unikonta
+OK    63 kept /   68  [mdoa] Name an evolution term or mechanism
+      top: Species; Population; Evolution; Mutation; Extinction; Adaptation  | rarest: Inclusive fitness; Gradualism; Hybrid sterility; Biological species concept
+      not in books: Disruptive selection; Balancing selection; Heterozygote advantage; Comparative anatomy; Outbreeding
+OK    76 kept /   78  [doa] Name an ecology term
+      top: Population; Ecosystem; Habitat; Biodiversity; Community; Biome  | rarest: r-selected; K-selected; Phosphorus cycle; Resource partitioning
+      not in books: 10 percent rule; Ecological succession
+OK    47 kept /   55  [doa] Name an animal behavior term
+      top: Play; Communication; Reflex; Migration; Classical conditioning; Operant conditioning  | rarest: Schooling; Spatial learning; Navigation; Echolocation
+      not in books: Sign stimulus; Insight learning; Territoriality; Dominance hierarchy; Waggle dance; Agonistic behavior; Polygamy; Herd behavior
+OK   108 kept /  118  [mdoa] Name a chemical element
+      top: Hydrogen; Carbon; Oxygen; Sodium; Nitrogen; Iron  | rarest: Meitnerium; Roentgenium; Livermorium; Thulium
+      not in books: Erbium; Ytterbium; Bohrium; Darmstadtium; Nihonium; Moscovium; Tennessine; Oganesson; Protactinium; Hassium
+OK    58 kept /   58  [mdoa] Name a metal (element)
+      top: Sodium; Iron; Copper; Calcium; Aluminum; Magnesium  | rarest: Tantalum; Niobium; Hafnium; Gadolinium
+OK    61 kept /   61  [mdoa] Name an ion or polyatomic ion
+      top: Phosphate; Hydrogen ion; Oxide; Chloride; Hydroxide; Anion  | rarest: Iodate; Bromate; Thiocyanate; Arsenate
+OK   322 kept /  454  [mdoa] Name a chemical compound (name or formula)
+      top: Water; Alcohol; Salt; Hydrochloric acid; Protein; Diethyl ether  | rarest: Propylene glycol; Fructose-1,6-bisphosphate; Lewisite; Prussian blue
+      not in books: Cortisol; Serotonin; DNA; RNA; Fool gold; THC; CBD; LSD; Psilocybin; Melatonin; Histamine; Acetylcholine; GABA; FAD; ADP; AMP; GTP; Lecithin; Uric acid; Ammonium hydroxide; Sodium phosphate; Sodium iodide; Sodium bromide; Copper chloride; Zinc chloride …
+OK   159 kept /  294  [mdoa] Name an acid or a base
+      top: Water; Nucleic acids; Amino acid; Carbon dioxide (acidic); Proton; Fatty acid  | rarest: Hypophosphorous acid; Morpholine; Piperidine; Hypoiodous acid
+      not in books: Battery acid; Muriatic acid; Caustic soda; Caustic potash; Limewater; Ammonium hydroxide; Oven cleaner; Window cleaner; Hand soap; Antacid tablets; Hyaluronic acid; Rubidium hydroxide; Potassium tert-butoxide; Thiocyanic acid; Cyanic acid; Selenic acid; Hypobromous acid; Arsenic acid; Silicic acid; Peracetic acid; mCPBA; Pyrophosphoric acid; Polyphosphoric acid; Sulfamic acid; Sulfanilic acid …
+OK    72 kept /  127  [mdoa] Name a substance that is a gas at room temperature
+      top: Hydrogen; Oxygen; Nitrogen; Air; Chlorine; Carbon dioxide  | rarest: LPG; Hydrogen telluride; Dimethylamine; Dichlorine monoxide
+      not in books: Arsine; Nitrogen trifluoride; Carbonyl sulfide; Fluoromethane; Methyl bromide; Ethylamine; Difluoromethane; Fluoroform; R-22; R-12; R-134a; Isobutylene; Diazomethane; Phosphorus trifluoride; Chlorine monoxide; Vinyl fluoride; Methyl nitrite; Perfluoropropane; Syngas; Biogas; Landfill gas; Coal gas; Oxygen difluoride; Germane; Stibine …
+OK    53 kept /   58  [mdoa] Name a type of chemical reaction or a reaction term
+      top: Equilibrium; Product; Reactant; Oxidation; Ionization; Catalyst  | rarest: Isomerization; Single replacement; Dehydration; Complexation
+      not in books: Synthesis reaction; Elimination reaction; Inhibitor; Saponification; Esterification
+OK    64 kept /   67  [mdoa] Name a thermodynamics or thermochemistry term
+      top: Temperature; Pressure; System; Heat; Work; Volume  | rarest: Enthalpy of fusion; Enthalpy of reaction; Third law of thermodynamics; Open system
+      not in books: Hess's law; Path function; Helmholtz free energy
+OK    61 kept /   64  [mdoa] Name a chemical bonding or intermolecular-force term
+      top: Ionic bond; Covalent bond; Double bond; Resonance; Molecular orbital; Hydrogen bond  | rarest: sp2; VSEPR; Delocalized electrons; Dipole-induced dipole
+      not in books: Ion-dipole interaction; See-saw; Expanded octet
+OK    59 kept /   59  [mdoa] Name an atomic-structure or quantum term
+      top: Electron; Ion; Orbital; Wavelength; Frequency; Proton  | rarest: Schrödinger equation; Electron cloud; Hund's rule; Absorption spectrum
+OK    56 kept /   65  [mdoa] Name a solution, equilibrium or kinetics term
+      top: Solution; Concentration; Equilibrium; Equilibrium constant; Solubility; Solute  | rarest: Colligative property; pKa; Tyndall effect; Henry's law
+      not in books: Normality; Van 't Hoff factor; Le Chatelier's principle; pH; Ka; Kb; Kw; Endpoint; Raoult's law
+OK    49 kept /   53  [mdoa] Name an electrochemistry or redox term
+      top: Charge; Ion; Current; Voltage; Cell potential; Oxidation  | rarest: Faraday's law; Electron transfer; Balancing redox reactions; Activity series
+      not in books: Faraday's constant; Lithium-ion battery; Overpotential; Electrolytic conduction
+OK    43 kept /   53  [mdoa] Name a periodic-table group, family or trend
+      top: Group; Metals; Density; Periodic table; Atomic mass; Atomic number  | rarest: Post-transition metals; Carbon group; Oxygen group; Heavy metals
+      not in books: s-block; p-block; d-block; f-block; Diatomic elements; Boron group; Nitrogen group; Coinage metals; Platinum group; Synthetic elements
+OK   205 kept /  335  [mdoa] Name a unit of measurement or a metric prefix
+      top: Point; Mole; Second; Section; Newton; Molarity  | rarest: Gill; Richter scale; Butt; Helen
+      not in books: Kilobyte; Megabyte; Gigabyte; Tablespoon; Byte; Cubic inch; Gigawatt; Kilohm; Microfarad; Kilohertz; Terabyte; Petabyte; Frames per second; Bits per second; G-force; Megapascal; Millimolar; Micromolar; Nanomolar; Milliequivalent; International unit; Osmole; Milliosmole; Millisievert; Micromole …
+OK    98 kept /  280  [mdoa] Name a named law, rule or principle in science
+      top: Natural selection; Theory of relativity; Rate law; Conservation of energy; Ideal gas law; Second law of thermodynamics  | rarest: Impulse-momentum theorem; Radioactive decay law; Stokes law; Bohr effect
+      not in books: Boyle law; Charles law; Hooke law; Archimedes principle; Pascal principle; Coulomb law; Snell law; Le Chatelier principle; Avogadro law; Dalton law; Kepler laws; Mirror equation; Bronsted-Lowry theory; Arrhenius acid-base theory; Lock and key model; Chemiosmotic theory; Ten percent rule; Fundamental theorem of calculus; Bayes theorem; Law of large numbers; Central limit theorem; Q=mcΔT; Gay-Lussac law; Graham law; Raoult law …
+OK   133 kept /  450  [mdoa] Name a piece of lab equipment
+      top: Distillation apparatus; Microscope; Mask; Scale; Spring; Electron microscope  | rarest: Crucible; Silica gel; Durham tube; Wire loop
+      not in books: Lab coat; Test tube rack; Tongs; Spatula; Fume hood; Volumetric flask; Ice bucket; Alcohol lamp; Apron; Safety glasses; First aid kit; Spill kit; Fire blanket; Pipette tips; Pipette bulb; Transfer pipette; Volumetric pipette; Graduated pipette; Test tube holder; Beaker tongs; Crucible tongs; Clay triangle; Tripod; Iron ring; Utility clamp …
+OK    62 kept /   64  [mdoa] Name an organic functional group or class of organic compound
+      top: Alcohol; Alkene; Carbonyl; Carboxyl; Ketone; Aldehyde  | rarest: Oxime; Phosphate ester; Hydrazone; Isocyanate
+      not in books: Hemiketal; Carbamate
+OK    50 kept /   74  [mdoa] Name an organic reaction or mechanism
+      top: Reduction; Elimination; Hydrolysis; Nucleophilic addition; Oxidation; Aldol condensation  | rarest: Hell-Volhard-Zelinsky; SN1; SN2; Transesterification
+      not in books: E1; E2; Hydrohalogenation; Dihydroxylation; Dieckmann condensation; Diels-Alder reaction; Friedel-Crafts alkylation; Friedel-Crafts acylation; Wolff-Kishner reduction; Clemmensen reduction; Cope elimination; Gabriel synthesis; Strecker synthesis; Baeyer-Villiger oxidation; Pinacol rearrangement; Suzuki coupling; Heck reaction; Birch reduction; Hell-Volhard-Zelinsky reaction; Anti-Markovnikov addition; Methyl shift; Diels-Alder; Friedel-Crafts; Swern oxidation
+OK    50 kept /   77  [mdoa] Name an organic reagent (oxidizer, reducer, base, catalyst…)
+      top: H2; HBr; Grignard reagent; HCl; Pyridine; Cl2  | rarest: DMSO; TBAF; DCC; NaOCl
+      not in books: PCC; CrO3; t-BuOK; Raney nickel; FeBr3; FeCl3; NBS; PCl5; Zn(Hg); Tollens' reagent; Fehling's solution; Benedict's reagent; Lucas reagent; NaCN; NaN3; Diazomethane; Dess-Martin periodinane; Swern oxidation; TMSCl; Swern reagent; PDC; NaIO4; Na in NH3; Zn(Hg) and HCl; NaBH3CN …
+OK    79 kept /   81  [mdoa] Name an organic compound
+      top: Benzene; Glucose; Ethene; Acetic acid; Ethanol; Methane  | rarest: Furan; Oxalic acid; Acetyl chloride; Anthracene
+      not in books: tert-Butanol; Butanone
+OK    49 kept /   58  [mdoa] Name a stereochemistry, isomer or conformation term
+      top: Conformation; Chirality center; Cis; Trans; Isomer; Enantiomer  | rarest: Polarimeter; Boat conformation; Enantiomeric excess; Retention
+      not in books: Cahn-Ingold-Prelog rules; Geometric isomer; Haworth projection; Wedge-dash; Ring flip; Alpha anomer; Beta anomer; Relative configuration; Atropisomer
+OK    48 kept /   73  [mdoa] Name a spectroscopy or lab technique, or an NMR/IR term
+      top: Boiling point; Mass spectrometry; Titration; Melting point; NMR; Splitting  | rarest: Carbonyl stretch; Recrystallization; Reflux; Polarimetry
+      not in books: Spin-spin splitting; n+1 rule; O-H stretch; M+1 peak; UV-Vis spectroscopy; Chromophore; Beer-Lambert law; Simple distillation; Vacuum distillation; Liquid-liquid extraction; Separatory funnel; Vacuum filtration; Thin-layer chromatography; Gas chromatography; HPLC; Rf value; Centrifugation; SDS-PAGE; Western blot; Southern blot; Northern blot; ELISA; Size-exclusion chromatography; Affinity chromatography; Isoelectric focusing
+OK    54 kept /   66  [mdoa] Name an organic chemistry concept (intermediates, resonance, reactivity)
+      top: Aromatic; Intermediate; Resonance; Nucleophile; Carbocation; Radical  | rarest: pKa; Kinetic product; Thermodynamic product; Walden inversion
+      not in books: Oxocarbenium ion; Nitrene; Arenium ion; Hückel's rule; Polar protic solvent; Markovnikov's rule; Zaitsev's rule; Hofmann product; Regioselectivity; Stereoselectivity; Keto-enol tautomerism; Retrosynthesis
+OK    60 kept /   62  [mo] Name a physical quantity
+      top: Force; Energy; Mass; Charge; Velocity; Current  | rarest: Sound intensity level; Power of a lens; Spring constant; Electric dipole moment
+      not in books: Electric flux; Current density
+OK    59 kept /   63  [mo] Name a mechanics term (motion, forces, energy)
+      top: Velocity; Acceleration; Power; Kinetic energy; Friction; Vector  | rarest: Apparent weight; Newton's second law; Newton's third law; Kepler's laws
+      not in books: Translational equilibrium; Rotational equilibrium; Hooke's law; Uniform motion
+OK    57 kept /   62  [mo] Name a fluids or heat-physics term
+      top: Temperature; Heat; Pressure; Radiation; Fluid; Density  | rarest: Coefficient of expansion; Continuity equation; Stefan-Boltzmann law; Hydraulic lift
+      not in books: Archimedes' principle; Pascal's principle; Poiseuille's law; Hydrostatic pressure; Venturi effect
+OK    63 kept /   69  [mo] Name an electricity or magnetism term
+      top: Charge; Current; Voltage; Power; Resistance; Magnetic field  | rarest: Kirchhoff's laws; Kirchhoff's loop rule; Diamagnetic; Transistor
+      not in books: Coulomb's law; Kirchhoff's junction rule; Paramagnetic; Ampere's law; Gauss's law; Conductance
+OK    83 kept /   87  [mo] Name a waves, sound or light term
+      top: Wave speed; Wavelength; Frequency; Sound; Lens; Photon  | rarest: Lens power; Thin-film interference; Principal axis; Compton scattering
+      not in books: Snell's law; Young's double-slit experiment; Huygens' principle; Birefringence
+OK    58 kept /   63  [mo] Name an atomic or nuclear physics term
+      top: Proton; Photon; Neutron; Quantum; Isotope; Quark  | rarest: Sievert; Work function; Carbon dating; Absorption spectrum
+      not in books: Beta-minus decay; Dosimetry; Neutron emission; Proton emission; Internal conversion
+OK    78 kept /  219  [ma] Name a psychological disorder
+      top: Anxiety; Depression; Dissociative identity disorder; Schizophrenia; Autism; Bipolar disorder  | rarest: Cynophobia; Ophidiophobia; Hypomania; Mass psychogenic illness
+      not in books: Alzheimer disease; ADD; Complex PTSD; Trypophobia; Germaphobia; Cannabis use disorder; Nicotine addiction; Parkinson disease dementia; Internet addiction; Gaming disorder; Atypical depression; Psychotic depression; Perinatal depression; Postpartum anxiety; Health anxiety; Misophonia; Bruxism; Trichotillomania; Tourette syndrome; Schizoaffective disorder; Delusional disorder; Brief psychotic disorder; Cyclothymic disorder; PMDD; Separation anxiety disorder …
+OK    56 kept /   71  [ma] Name a learning or memory term
+      top: Discrimination; Recall; Classical conditioning; Operant conditioning; Amnesia; Conditioned stimulus  | rarest: Chunking; Forgetting curve; Long-term potentiation; Avoidance learning
+      not in books: Insight learning; Habituation; Sensitization; Maintenance rehearsal; Serial position effect; Primacy effect; Recency effect; Spacing effect; Iconic memory; Echoic memory; Escape learning; Instinctive drift; Dishabituation; Prospective memory; Retrospective memory
+OK    46 kept /   64  [ma] Name a sensation or perception term
+      top: Perception; Sensation; Pitch; Cones; Cochlea; Proximity  | rarest: Nociceptor; Interposition; Relative size; Phantom limb
+      not in books: Weber's law; Retinal disparity; Convergence; Texture gradient; Motion parallax; Perceptual constancy; Size constancy; Shape constancy; Color constancy; Feature detectors; Parallel processing; Frequency theory; Volley theory; Gate control theory; Kinesthesis; Change blindness; Cocktail party effect; Synesthesia
+OK    54 kept /   70  [ma] Name a social psychology concept
+      top: Role; Discrimination; Status; Attitude; Prejudice; Stereotype  | rarest: Availability heuristic; Peer pressure; Situational attribution; Asch conformity experiment
+      not in books: Attribution theory; Door-in-the-face; Stereotype threat; Out-group homogeneity; Mere exposure effect; Social identity theory; Social comparison; Representativeness heuristic; Framing effect; Overconfidence; Belief perseverance; Spotlight effect; Optimism bias; False consensus effect; Base rate fallacy; Sunk cost fallacy
+OK   234 kept /  679  [ma] Name a sociology concept or theory
+      top: Culture; Family; Education; Gender; Role; Power  | rarest: Ideal self; Relative deprivation; Diffusion of innovations; Hindsight
+      not in books: Primary socialization; Secondary socialization; Social reproduction; Classical conditioning; Operant conditioning; Placebo effect; Cognitive dissonance; Peer pressure; Fight or flight; Groupthink; Social loafing; Halo effect; Negative reinforcement; Habituation; Maslow hierarchy of needs; Attachment theory; Defense mechanism; Repression; Short-term memory; Long-term memory; Working memory; Selective attention; Availability heuristic; Fundamental attribution error; Hindsight bias …
+OK    58 kept /   64  [ma] Name a developmental psychology stage, term or theorist
+      top: Identity vs. role confusion; Freud; Industry vs. inferiority; Attachment; Erikson; Temperament  | rarest: Conventional morality; Postconventional morality; Authoritative parenting; Neglectful parenting
+      not in books: Zone of proximal development; Theory of mind; Insecure attachment; Imprinting; Latency stage; Preconventional morality
+OK    65 kept /   74  [ma] Name a personality, motivation, emotion or stress term
+      top: Stress; Stressor; Distress; Coping; Amygdala; Hypothalamus  | rarest: Type A personality; Instinct theory; Self-determination theory; Ghrelin
+      not in books: Id; Intellectualization; Trait theory; Psychodynamic theory; Type B personality; Drive reduction theory; Incentive theory; Basic emotions; Undoing
+OK    60 kept /   67  [ma] Name a sleep, consciousness or drug-related term
+      top: Alcohol; Dopamine; REM sleep; Hypnosis; Consciousness; Addiction  | rarest: Morphine; Vegetative state; Alpha waves; Activation-synthesis theory
+      not in books: Altered state of consciousness; LSD; THC; Reward pathway; Mesolimbic pathway; Coma; EEG
+OK    47 kept /   64  [ma] Name a thinking, language or intelligence term
+      top: Language; Intelligence; Concept; Cognition; Schema; Validity  | rarest: General intelligence; Framing; Achievement test; Language acquisition device
+      not in books: Representativeness heuristic; Overconfidence; Belief perseverance; Wechsler scale; Normal curve; Aptitude test; Pragmatics; Holophrastic stage; Telegraphic speech; Universal grammar; Linguistic relativity; Nativist theory; Interactionist theory; Broca's area; Wernicke's area; Aphasia; Bilingualism
+OK    70 kept /   70  [ma] Name a psychologist or sociologist
+      top: Sigmund Freud; Karl Marx; Emile Durkheim; Max Weber; B. F. Skinner; Erik Erikson  | rarest: Michel Foucault; Amos Tversky; George Miller; Konrad Lorenz
+OK    58 kept /   64  [ma] Name a research-methods or study-design term
+      top: Sample; Population; Hypothesis; Theory; Experiment; Survey  | rarest: Cross-sectional study; Demand characteristics; Response bias; Pilot study
+      not in books: Correlational study; Selection bias; Social desirability bias; Internal validity; External validity; Statistical significance
+OK    68 kept /   74  [ma] Name a statistics term
+      top: Mean; Sample; Probability; Population; Standard deviation; Statistic  | rarest: Positively skewed; Negatively skewed; Weighted mean; Sensitivity
+      not in books: ANOVA; Quantitative variable; Five-number summary; Specificity; Midrange; Mean absolute deviation
+LOW   24 kept /  231  [a] Name a type of graph, chart or data display
+      not in books: Map; Pictograph; Flowchart; Timeline; Tally chart; Column chart; Horizontal bar chart; Grouped bar chart; Stacked bar chart; Line plot; Multi-line graph; Step chart; Doughnut chart; Sunburst chart; Gauge chart; Progress bar; Pictogram; Population pyramid; Lollipop chart; Error bars; Density plot; Correlation matrix; Mind map; Concept map; Fishbone diagram …
+OK    56 kept /   66  [a] Name a medical-terminology prefix
+      top: pro-; per-; tri-; pre-; mal-; dia-  | rarest: retro-; tachy-; brady-; cyan-
+      not in books: a-; ab-; ad-; bi-; di-; ec-; eu-; re-; brachy-; xanth-
+OK    62 kept /   71  [a] Name a medical-terminology suffix
+      top: -ase; -ary; -ous; -ose; -ole; -oid  | rarest: -ostomy; -phagia; -centesis; -phobia
+      not in books: -algia; -dynia; -rrhaphy; -tripsy; -ia; -ic; -al; -ac; -ectasis
+OK    70 kept /   76  [a] Name a medical-terminology root (combining form)
+      top: ren-; hem-; cyt-; col-; neur-; oste-  | rarest: phleb-; rhin-; hyster-; orchi-
+      not in books: oophor-; spondyl-; lapar-; or-; stomat-; proct-
+MCAT: 73 prompts
+DAT: 60 prompts
+OAT: 66 prompts
+PA-CAT: 83 prompts
