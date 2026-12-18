@@ -91,6 +91,10 @@ footer{text-align:center;font-size:13px;line-height:1.6;opacity:.75;padding:18px
 #dishbox.levelup{animation:lvup .9s ease-out}
 @keyframes lvup{0%{transform:scale(1)}30%{transform:scale(1.08) rotate(-3deg)}60%{transform:scale(.97) rotate(2deg)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.col.xtrm,.sparkles .sp,.bubbles i,.bloom,#dishbox.levelup{animation:none!important}.sparkles .sp{opacity:.8}.bloom{opacity:.5}}
+/* page is always at least two screens tall (one full scroll), footer pinned to the bottom */
+body{display:flex;flex-direction:column;min-height:200vh}
+body>:not(script):not(style){width:100%}
+body>main{flex:1 0 auto}
 </style>
 </head>
 <body>
