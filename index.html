@@ -446,20 +446,24 @@ const fmtD=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+Str
 function dayStreak(){const set=new Set(ST.days);let d=today();if(!set.has(d))d=prevDay(d);let n=0;while(set.has(d)){n++;d=prevDay(d)}return n}
 const BYID=Object.fromEntries(CATS.concat(SINGLES).map(q=>[q.id,q]));
 let BANK='done';const loadBank=f=>f&&f();
-// Daily rotation: from launch day, 7 prompts a day from 7 different families, no prompt repeats until every prompt has run.
+// Daily rotation: from launch day, 7 prompts a day (4 broad + 3 textbook-topic), each from a different family; no prompt repeats until its group has run.
 const dayIndex=ds=>{const [y,m,d]=ds.split('-').map(Number);return Math.round((Date.UTC(y,m-1,d)-Date.UTC(2026,11,18))/864e5)};
-function dailyFor(ex,ds){
-  const pl=CATS.filter(c=>c.x.includes(ex)).sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
+const isTopic=c=>c.id.startsWith('tk');
+function rotation(pl,ex,tag,per,last){
   const fams={};pl.forEach(c=>(fams[c.f]=fams[c.f]||[]).push(c));const names=Object.keys(fams).sort();
-  let cycle=0,q={};const refill=()=>names.forEach(f=>q[f]=shuffle(fams[f].slice(),rng(ex+'|'+f+'|'+cycle)));refill();
-  let out=[];const last=dayIndex(ds);
+  let cycle=0,q={};const refill=()=>names.forEach(f=>q[f]=shuffle(fams[f].slice(),rng(ex+'|'+tag+f+'|'+cycle)));refill();
+  let out=[];
   for(let d=0;d<=last;d++){
-    if(names.reduce((s,f)=>s+q[f].length,0)<7){cycle++;refill()}
-    const r=rng(ex+'|day|'+d);
+    if(names.reduce((s,f)=>s+q[f].length,0)<per){cycle++;refill()}
+    const r=rng(ex+'|'+tag+'day|'+d);
     const order=names.filter(f=>q[f].length).map(f=>[f,Math.sqrt(q[f].length)*(0.3+r())]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
-    const pick=[];for(let i=0;pick.length<7&&i<200;i++){const f=order[i%order.length];if(q[f].length)pick.push(q[f].shift())}
+    const pick=[];for(let i=0;pick.length<per&&i<200;i++){const f=order[i%order.length];if(q[f].length)pick.push(q[f].shift())}
     out=pick}
   return out}
+function dailyFor(ex,ds){
+  const pl=CATS.filter(c=>c.x.includes(ex)).sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0),last=dayIndex(ds);
+  const a=rotation(pl.filter(c=>!isTopic(c)),ex,'',4,last),b=rotation(pl.filter(isTopic),ex,'k',3,last);
+  return shuffle(a.concat(b),rng(ex+'|mix|'+ds))}
 window.__dailyFor=dailyFor;
 
 /* ---------- QUESTION RUNNER ---------- */
@@ -577,7 +581,7 @@ function renderDive(){
     <h2 class="prompt">Seven prompts, one minute each. Culture the answers nobody else thinks of.</h2>
     <p class="muted">Every prompt has at least 30 correct answers, all taken from the topics on the ${exName()}. Keep guessing until you land one; your first correct answer locks in.</p>
     <p class="x2line">✨ Prompt ${D.dbl+1} is worth <b>double points</b>${D.daily?' today':''}.</p>
-    <div class="note"><b>How rarity works:</b> every answer is checked against free OpenStax college textbooks. Answers those books mention all the time (insulin, femur) are Common; ones that show up only a few times are Rare, Exotic or Extremophile. Name the deep cut you know, not the first thing that comes to mind.</div>
+    <div class="note"><b>How rarity works:</b> every answer is checked against free OpenStax college textbooks. Answers those books mention all the time (insulin, femur) are Common; ones that show up only a few times are Rare, Exotic or Extremophile. Name the deep cut you know, not the first thing that comes to mind. Prompts that say “key term from …” come from one textbook section: any term the book highlights there counts.</div>
     ${legend()}
     <div class="row"><button class="go" id="start">Start culturing</button>${D.daily?`<span class="muted">Everyone studying for the ${exName()} gets the same 7 prompts today. New prompts every day at midnight Eastern.</span>`:''}</div>`;
     document.getElementById('start').onclick=()=>{D.phase='ask';renderDive()};return}
