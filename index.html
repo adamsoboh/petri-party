@@ -510,14 +510,15 @@ function paintBox(box,more){
 document.addEventListener('click',e=>{const c=e.target.closest('.abox .tchip');if(c){const box=c.closest('.abox');box.dataset.k=c.dataset.k;box.querySelectorAll('.tchip').forEach(x=>x.classList.toggle('on',x==c));paintBox(box,false);return}
   const m=e.target.closest('.abox .amore');if(m)paintBox(m.closest('.abox'),true)});
 document.addEventListener('input',e=>{if(e.target.matches('.abox .asearch'))paintBox(e.target.closest('.abox'),false)});
-function revealHTML(q,r,dbl){
+function revealHTML(q,r,dbl,noList){
   const ok=r.m>=0,t=ok?(q.single?q.t:q.A[r.m].t):0;
   const title=ok?(q.single?'Correct!':TN[t]):(r.skipped?'Skipped':'Time\'s up');
   let h=`<h2 class="prompt" style="font-size:28px">${esc(q.p)}</h2>
   <div class="row"><div class="big t${t} ${ok?'pop':''}">${ok?SQ[t]+' ':''}${title}${ok&&t>=3?'<span class="burst" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>':''}</div><div class="muted" style="font-size:20px">${ok?'“'+esc(r.ans)+'” · +'+(r.p!=null?r.p:ptsFor(q,r.m,r.hinted))+' pts'+(dbl?' <span class="x2">✨ 2×</span>':'')+(r.hinted?' (hint used)':''):(r.tries.length?r.tries.length+' wrong '+(r.tries.length>1?'guesses':'guess'):'')}</div></div>`;
   if(ok&&!q.single&&key(r.ans)!=q.A[r.m].P[0].k)h+=`<p class="muted">Counted as <b>${esc(q.A[r.m].name)}</b>.</p>`;
   if(q.n)h+=`<div class="note">💡 ${esc(q.n)}</div>`;
-  h+=`<h3 style="margin-top:18px">${q.single?'Answer':'Every accepted answer'}</h3>${answerBox(q,r.m)}`;
+  if(noList)h+=`<p class="muted">You'll see every accepted answer at the end of today's culture.</p>`;
+  else h+=`<h3 style="margin-top:18px">${q.single?'Answer':'Every accepted answer'}</h3>${answerBox(q,r.m)}`;
   if(!ok)h+=`<p class="muted">Saved to Review Misses.</p>`;
   return h}
 function verdict(avg){return avg>=80?'Extremophile empire. Your culture survived everything.':avg>=55?'A thriving culture. Deep knowledge on display.':avg>=30?'A healthy plate. Solid recall with some rare finds.':avg>0?'A sparse little culture. Go for the rarer answers tomorrow.':'No growth today. Every miss is now in Review Misses.'}
@@ -590,7 +591,7 @@ function renderDive(){
     ask(c,`<span class="tag">${esc(c.s)} · ${D.i+1} of 7${x2?' · <span class="x2">✨ Double points</span>':''}</span>`,`<p class="muted">Culture so far: ${(pts*10).toLocaleString()} CFU</p>`,r=>{markMiss(c.id,r.m<0);D.res.push({cat:c.id,ans:r.ans,m:r.m,t:r.m<0?0:c.A[r.m].t,p:ptsFor(c,r.m)*(x2?2:1),tries:r.tries});D.phase='reveal';renderDive()});return}
   if(D.phase=='reveal'){
     const r=D.res[D.res.length-1];
-    app.innerHTML=`<span class="tag">${esc(c.s)} · ${D.i+1} of 7</span>${revealHTML(c,r,x2)}
+    app.innerHTML=`<span class="tag">${esc(c.s)} · ${D.i+1} of 7</span>${revealHTML(c,r,x2,D.daily)}
     <div class="row" style="margin-top:16px"><button class="go" id="nx">${D.i<6?'Next prompt':'See my culture'}</button><span class="muted">or press Enter</span></div>`;
     const b=document.getElementById('nx');b.focus({preventScroll:true});b.onclick=()=>{if(D.i<6){D.i++;D.phase='ask'}else{D.phase='done';if(D.daily)store.set(D.key,{res:D.res})}renderDive()};return}
   const sq=D.res.map(r=>SQ[r.t]).join('');const depth=pts*10;
