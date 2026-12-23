@@ -242,6 +242,12 @@
       <p class="muted small">Today and Best are Daily Culture scores in CFU. 🔥 is the current Daily streak and ♾️ the best Endless streak.</p>
       <h4>Your friends (${fl.length})</h4>${fl.length ? `<ul class="afr">${fl.map(f => `<li>${av(f)}<span>${esc(f.display_name || f.username || f.friend_code)}${f.username ? ` <small>@${esc(f.username)}</small>` : ""}</span><button class="linkbtn" data-arm="${esc(f.username || f.friend_code)}">Remove</button></li>`).join("")}</ul>` : `<p class="muted">Share your invite link or code to add your first friend.</p>`}`;
   }
+  async function signIn(onFail) {
+    if (!sb) { toast("Sign-in is still loading, try again in a second."); return onFail && onFail(); }
+    const back = location.origin + location.pathname + "#progress";
+    const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: back } });
+    if (error) { toast(errText(error)); onFail && onFail(); }
+  }
   let delSure = false;
   async function paint() {
     const el = $("#acct"); if (!el) return;
@@ -250,9 +256,8 @@
     let head = "";
     if (user && profile) head = `<div class="ahead">${av(profile)}<div><b>${esc(profile.display_name || (profile.username ? "@" + profile.username : "Your account"))}</b>${profile.username ? `<small>@${esc(profile.username)}</small>` : ""}<small class="muted">Signed in as ${esc(user.email || "")} · synced across your devices</small></div><button class="sm" data-aact="signout">Sign out</button></div>`;
     else if (user) head = `<div class="ahead"><div><b>Signing in…</b></div></div>`;
-    let html = `<section class="acctbox">${head}${statsHTML()}`;
+    let html = `<section class="acctbox">${head}${CFG && !user && ready ? signInHTML() : ""}${statsHTML()}`;
     if (!CFG) html += `<p class="muted small">These stats are saved in this browser.</p>`;
-    else if (!user) html += ready ? signInHTML() : "";
     else if (profile && !profile.username) html += usernameHTML();
     html += `<div id="afriends">${user && profile && profile.username ? `<p class="muted">Loading friends…</p>` : ""}</div>`;
     if (user && profile) html += `<p class="muted small apriv">Your account is shared with <a href="https://www.animeparty.top/account/" target="_blank" rel="noopener">Anime Party</a>, where you can change your picture and display name. <a href="/privacy">Privacy</a> · <button class="linkbtn" data-aact="delete">${delSure ? "Tap again to permanently delete your account (both sites)" : "Delete my account"}</button></p>`;
@@ -264,19 +269,14 @@
   function openAcct() { if (typeof go === "function") go("progress"); setTimeout(() => { const a = $("#acct"); if (a) a.scrollIntoView({ behavior: "smooth", block: "start" }); }, 50); }
 
   document.addEventListener("click", async e => {
-    if (e.target.closest("#acctBtn")) return openAcct();
+    if (e.target.closest("#acctBtn")) { const b = e.target.closest("#acctBtn"); if (!user && sb) { b.disabled = true; b.textContent = "Opening Google…"; return signIn(() => { b.disabled = false; paintButton(); }); } return openAcct(); }
     const o = e.target.closest("[data-open-acct]"); if (o) { e.preventDefault(); return openAcct(); }
     const t = e.target.closest("#acct button, #friendsToday button"); if (!t) return;
     if (t.dataset.ax) { asel = t.dataset.ax; return paint(); }
     if (t.dataset.arm) { if (!t.dataset.sure) { t.dataset.sure = 1; t.textContent = "Tap again to remove"; return; } await sb.rpc("remove_friend", { who: t.dataset.arm }); leaderCache = {}; return paint(); }
     if (t.dataset.pick) { const f = $("[data-aform=add] input"); f.value = t.dataset.pick; $("#sugg").innerHTML = ""; return; }
     const a = t.dataset.aact;
-    if (a === "google") {
-      t.disabled = true;
-      const back = location.origin + location.pathname + "#progress";
-      const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: back } });
-      if (error) { t.disabled = false; toast(errText(error)); }
-    }
+    if (a === "google") { t.disabled = true; signIn(() => { t.disabled = false; }); }
     if (a === "signout") { await sb.auth.signOut(); paint(); }
     if (a === "copycode") copy(profile.friend_code, "Friend code copied");
     if (a === "copylink") copy(inviteLink(), "Invite link copied");
