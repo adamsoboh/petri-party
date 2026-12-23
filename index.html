@@ -156,6 +156,13 @@ button.sm{min-height:34px;padding:0 12px;font-size:14px}
 #pptoast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:99}
 #pptoast.show{opacity:1;transform:translateX(-50%)}
 @media (max-width:640px){.atiles{grid-template-columns:repeat(2,minmax(0,1fr))}.agrid{grid-template-columns:1fr}.arecent{grid-template-columns:1fr}.acctbtn span{display:none}.acctbtn:not(.in){padding:0 12px}}
+.ppmodal{position:fixed;inset:0;background:rgba(20,16,32,.55);display:none;align-items:center;justify-content:center;z-index:98;padding:16px}
+.ppmodal.open{display:flex}
+.ppmcard{position:relative;background:var(--card,var(--surf));color:var(--ink);border:3px solid var(--edge);border-radius:22px;box-shadow:0 6px 0 var(--edge);padding:22px 22px 16px;max-width:380px;width:100%;text-align:center}
+.ppmcard h3{margin:0 0 6px;font-family:'Lilita One',system-ui;font-weight:400;font-size:24px}
+.ppmcard .gsi{display:flex;justify-content:center;min-height:44px;margin:14px 0 10px}
+.ppx{position:absolute;top:10px;right:10px;min-height:34px;width:34px;padding:0;border-radius:50%}
+.asignin .gsi{min-height:44px;min-width:200px;display:flex;justify-content:center}
 /* page is always at least two screens tall (one full scroll), footer pinned to the bottom */
 body{display:flex;flex-direction:column;min-height:200vh}
 body>:not(script):not(style){width:100%}
@@ -885,6 +892,7 @@ function renderProgress(confirmReset){
 }
 
 /* ---------- NAV ---------- */
+window.PP_GAME={exam:()=>exam,view:()=>view,setST:v=>{ST=v},pathmode:PATHMODE,slug:SLUG,go:v=>go(v),setExam:k=>setExam(k)};
 window.__ppTest={cats:()=>CATS,match:(v,c)=>match(v,c),answer:()=>U&&U.deck[U.i]?U.deck[U.i].A[0].raw[0]:null,go:v=>go(v),endRound:()=>endRound(false)};
 const VIEWS=['home','daily','practice','unlimited','cards','review','party','guide','progress'];
 function go(v){

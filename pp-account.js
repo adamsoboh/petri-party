@@ -13,7 +13,8 @@
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
     del(k) { try { localStorage.removeItem(k); } catch (e) {} }
   };
-  const curEx = () => (typeof exam !== "undefined" && exam) || "m";
+  const PG = () => window.PP_GAME || {};
+  const curEx = () => (PG().exam && PG().exam()) || "m";
   const tday = () => today();
   const addDays = (d, n) => { const t = new Date(d + "T12:00:00Z"); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
   const cfu = p => (p * 10).toLocaleString();
@@ -92,7 +93,7 @@
   }
   function applyLocal(s) {
     LS.set("pp-stats", s.stats); LS.set("pp-miss", s.miss); LS.set("pp-ubest", s.ubest);
-    try { ST = s.stats; } catch (e) {}  // the game's in-memory copy
+    if (PG().setST) PG().setST(s.stats);  // the game's in-memory copy
   }
   async function syncSave() {
     const { data } = await sb.from("app_saves").select("data").eq("user_id", user.id).eq("app", "petri").maybeSingle();
@@ -122,7 +123,7 @@
       const { data } = await sb.from("daily_scores").select("save").eq("user_id", user.id).eq("game", gid(e)).eq("day", tday()).maybeSingle();
       if (data && data.save && Array.isArray(data.save.res)) {
         LS.set(key, data.save);
-        if (e === curEx() && typeof view !== "undefined" && (view === "daily" || view === "home")) go(view);
+        const v = PG().view && PG().view(); if (e === curEx() && (v === "daily" || v === "home")) PG().go(v);
       }
     }
   }
@@ -217,7 +218,7 @@
   const GICON = `<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>`;
   function signInHTML() {
     return `<div class="asignin"><div><b>Save your progress on every device</b><p class="muted">Sign in with Google to keep your streaks, scores and Review Misses in sync, and add friends to a leaderboard. Your scores from this browser come with you.</p></div>
-      <button class="gbtn" data-aact="google">${GICON}<span>Sign in with Google</span></button></div>`;
+      <div class="gsi"></div></div>`;
   }
   function usernameHTML() {
     const guess = (user.email || "").split("@")[0].toLowerCase().replace(/[^a-z0-9_]/g, "").slice(0, 20);
@@ -248,6 +249,46 @@
     const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: back } });
     if (error) { toast(errText(error)); onFail && onFail(); }
   }
+  // Google Identity Services button (popup / FedCM). Google then names this site, petriparty.xyz, instead of the database's address.
+  let gsiReady = null, gsiInit = null, rawNonce = null;
+  const sha256 = async t => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))).map(b => b.toString(16).padStart(2, "0")).join("");
+  function loadGsi() {
+    return gsiReady || (gsiReady = new Promise((res, rej) => { const s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client"; s.async = true; s.onload = res; s.onerror = rej; document.head.appendChild(s); }));
+  }
+  async function initGsi() {
+    if (gsiInit) return gsiInit;
+    return (gsiInit = (async () => {
+      await loadGsi();
+      rawNonce = Array.from(crypto.getRandomValues(new Uint8Array(16))).map(b => b.toString(16).padStart(2, "0")).join("");
+      google.accounts.id.initialize({ client_id: window.AP_GOOGLE_CLIENT, nonce: await sha256(rawNonce), use_fedcm_for_button: true, ux_mode: "popup", context: "signin",
+        callback: async resp => {
+          const { error } = await sb.auth.signInWithIdToken({ provider: "google", token: resp.credential, nonce: rawNonce });
+          if (error) { toast("Sign-in failed: " + errText(error)); gsiInit = null; mountGoogle(); }
+          else { toast("Signed in ✓"); closeModal(); }
+        } });
+    })());
+  }
+  async function mountGoogle() {
+    const boxes = document.querySelectorAll(".gsi:not([data-done])"); if (!boxes.length || !sb) return;
+    try { if (!window.AP_GOOGLE_CLIENT) throw 0; await initGsi(); }
+    catch (e) { boxes.forEach(b => { b.dataset.done = 1; b.innerHTML = `<button class="gbtn" data-aact="google">${GICON}<span>Sign in with Google</span></button>`; }); return; }
+    boxes.forEach(b => { b.dataset.done = 1; b.innerHTML = ""; google.accounts.id.renderButton(b, { theme: "outline", size: "large", shape: "pill", text: "signin_with", logo_alignment: "left", width: Math.min(280, Math.max(200, b.clientWidth || 260)) }); });
+  }
+  function signInModal() {
+    let m = $("#ppSignin");
+    if (!m) {
+      m = document.createElement("div"); m.id = "ppSignin"; m.className = "ppmodal"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-label", "Sign in");
+      m.innerHTML = `<div class="ppmcard"><button class="ppx" data-close aria-label="Close">✕</button><h3>Sign in to Petri Party</h3>
+        <p class="muted">Keep your streaks, scores and Review Misses on every device, and compete with friends.</p><div class="gsi"></div>
+        <p class="muted small">One account works on Petri Party and <a href="https://www.animeparty.top/" target="_blank" rel="noopener">Anime Party</a>. <a href="/privacy">Privacy</a></p></div>`;
+      m.addEventListener("click", e => { if (e.target === m || e.target.closest("[data-close]")) closeModal(); });
+      document.body.appendChild(m);
+    }
+    const g = m.querySelector(".gsi"); delete g.dataset.done;
+    m.classList.add("open"); mountGoogle();
+  }
+  function closeModal() { const m = $("#ppSignin"); if (m) m.classList.remove("open"); }
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
   let delSure = false;
   async function paint() {
     const el = $("#acct"); if (!el) return;
@@ -262,14 +303,27 @@
     html += `<div id="afriends">${user && profile && profile.username ? `<p class="muted">Loading friends…</p>` : ""}</div>`;
     if (user && profile) html += `<p class="muted small apriv">Your account is shared with <a href="https://www.animeparty.top/account/" target="_blank" rel="noopener">Anime Party</a>, where you can change your picture and display name. <a href="/privacy">Privacy</a> · <button class="linkbtn" data-aact="delete">${delSure ? "Tap again to permanently delete your account (both sites)" : "Delete my account"}</button></p>`;
     el.innerHTML = html + `</section>`;
+    mountGoogle();
     if (user && profile && profile.username) { const f = await friendsHTML(); const box = $("#afriends"); if (box) box.innerHTML = f; }
   }
   function repaint() { if ($("#acct")) paint(); }
   window.addEventListener("pp:progress", () => { asel = null; delSure = false; paint(); });
-  function openAcct() { if (typeof go === "function") go("progress"); setTimeout(() => { const a = $("#acct"); if (a) a.scrollIntoView({ behavior: "smooth", block: "start" }); }, 50); }
+  function lastExam() {
+    let best = null;
+    for (let i = 0; i < localStorage.length; i++) { const m = /^pp-d-(\d{4}-\d\d-\d\d)-([mdoa])$/.exec(localStorage.key(i) || ""); if (m && (!best || m[1] > best[0])) best = [m[1], m[2]]; }
+    return best ? best[1] : "m";
+  }
+  function openAcct() {
+    const g = PG();
+    if (g.exam && !g.exam()) {
+      const k = lastExam();
+      if (g.pathmode) { location.href = "/" + g.slug[k] + "#progress"; return; }
+      g.setExam(k);
+    }
+    if (g.go) g.go("progress"); setTimeout(() => { const a = $("#acct"); if (a) a.scrollIntoView({ behavior: "smooth", block: "start" }); }, 50); }
 
   document.addEventListener("click", async e => {
-    if (e.target.closest("#acctBtn")) { const b = e.target.closest("#acctBtn"); if (!user && sb) { b.disabled = true; b.textContent = "Opening Google…"; return signIn(() => { b.disabled = false; paintButton(); }); } return openAcct(); }
+    if (e.target.closest("#acctBtn")) { const b = e.target.closest("#acctBtn"); if (!user && sb) return signInModal(); return openAcct(); }
     const o = e.target.closest("[data-open-acct]"); if (o) { e.preventDefault(); return openAcct(); }
     const t = e.target.closest("#acct button, #friendsToday button"); if (!t) return;
     if (t.dataset.ax) { asel = t.dataset.ax; return paint(); }
@@ -331,7 +385,7 @@
   if (inv) {
     LS.set("pp-pendingAdd", inv.toUpperCase().replace(/[^A-Z0-9_]/g, ""));
     const u = new URL(location.href); u.searchParams.delete("add"); history.replaceState(null, "", u.pathname + (u.searchParams.toString() ? "?" + u.searchParams : "") + "#progress");
-    if (typeof exam !== "undefined" && exam) setTimeout(openAcct, 0);
+    setTimeout(openAcct, 0);
   }
   window.PP_ACCOUNT = { localDays, statsFor, open: openAcct };
   init();
