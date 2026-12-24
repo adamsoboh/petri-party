@@ -63,7 +63,7 @@
     sb.auth.onAuthStateChange((ev, session) => {
       const was = user && user.id; user = session ? session.user : null;
       if (user && user.id !== was) setTimeout(onSignedIn, 0);
-      if (!user) { profile = null; remoteRows = null; remoteEndless = {}; }
+      if (!user) { asks = { incoming: [], outgoing: [] }; asksKey = ""; profile = null; remoteRows = null; remoteEndless = {}; }
       paintButton(); repaint();
     });
     if (authCode) {
@@ -76,7 +76,7 @@
     await loadProfile(); await sync();
     const pend = LS.get("pp-pendingAdd", null);
     if (pend && profile && profile.username) { LS.del("pp-pendingAdd"); await addFriend(pend, true); }
-    paintButton(); repaint(); fillFriendsToday();
+    paintButton(); repaint(); fillFriendsToday(); loadAsks();
   }
   async function loadProfile() {
     const { data } = await sb.from("profiles").select("id, username, friend_code, display_name, avatar_kind, avatar_value, avatar_bg").eq("id", user.id).maybeSingle();
@@ -146,10 +146,38 @@
   const errText = e => (e && (e.message || e.error_description)) || "Something went wrong";
   async function addFriend(who, quiet) {
     if (!sb || !user) { LS.set("pp-pendingAdd", who); return openAcct(); }
-    const { data, error } = await sb.rpc("add_friend", { who });
-    toast(error ? errText(error) : `Added ${data} as a friend 🎉`);
-    if (!error) { leaderCache = {}; repaint(); fillFriendsToday(); }
+    const { data, error } = await sb.rpc("dolled_friend_request", { who });
+    toast(error ? errText(error) : data.status === "friends" ? `You and ${data.name} are now friends 🎉` : data.status === "already" ? `You're already friends with ${data.name}` : `Request sent to ${data.name}. You're friends once they accept 💌`);
+    if (!error) { const i = $("[data-aform=add] input"); if (i) i.value = ""; leaderCache = {}; await refreshFriends(); fillFriendsToday(); }
     return !error;
+  }
+  // adding someone sends a request they accept or decline (the same requests on all the Party sites)
+  let asks = { incoming: [], outgoing: [] }, asksKey = "";
+  async function loadAsks() {
+    if (!sb || !user) return;
+    const { data, error } = await sb.rpc("dolled_friend_requests");
+    if (!error && data) asks = data;
+    asksKey = JSON.stringify(asks); paintButton();
+  }
+  // redraw only the friends block, keeping a half-typed name
+  async function refreshFriends() {
+    if (!user || !profile || !profile.username || !$("#afriends")) return;
+    const typed = ($("[data-aform=add] input") || {}).value;
+    const h = await friendsHTML(), box = $("#afriends");
+    if (!box) return;
+    box.innerHTML = h;
+    const i = $("[data-aform=add] input"); if (i && typed) i.value = typed;
+  }
+  setInterval(async () => {
+    if (!sb || !user || document.visibilityState !== "visible" || (document.activeElement && document.activeElement.matches("[data-aform=add] input"))) return;
+    const was = asksKey; await loadAsks();
+    if (asksKey !== was) { leaderCache = {}; refreshFriends(); }
+  }, 45000);
+  function asksHTML() {
+    const row = (p, buttons) => `<li>${av(p)}<span>${esc(p.display_name || p.username || "A player")}${p.display_name && p.username ? ` <small>@${esc(p.username)}</small>` : ""}</span>${buttons}</li>`;
+    const inc = asks.incoming || [], out = asks.outgoing || [];
+    return (inc.length ? `<h4>Friend requests (${inc.length})</h4><ul class="afr">${inc.map(p => row(p, `<button class="sm go" data-reqyes="${+p.id}">Accept</button><button class="sm" data-reqno="${+p.id}">Decline</button>`)).join("")}</ul>` : "")
+      + (out.length ? `<h4>Waiting for an answer</h4><ul class="afr">${out.map(p => row(p, `<button class="linkbtn" data-reqcancel="${+p.id}">Cancel request</button>`)).join("")}</ul>` : "");
   }
   let leaderCache = {};
   async function leaderboard(g) {
@@ -171,6 +199,9 @@
     const b = $("#acctBtn"); if (!b) return;
     b.innerHTML = user ? (profile ? `${av(profile)}<span>${esc(profile.username ? "@" + profile.username : "Account")}</span>` : "Account") : "Sign in";
     b.classList.toggle("in", !!user);
+    const waiting = user ? (asks.incoming || []).length : 0;
+    b.classList.toggle("new", waiting > 0);
+    b.setAttribute("aria-label", waiting ? "Your account: you have a friend request" : "Your account");
   }
   function rowsFor() {
     const map = {};
@@ -234,11 +265,13 @@
   }
   async function friendsHTML() {
     const e = asel || curEx();
-    const [lb, fl] = await Promise.all([leaderboard(gid(e)), friendList()]);
+    const [lb, fl] = await Promise.all([leaderboard(gid(e)), friendList(), loadAsks()]);
     const pend = LS.get("pp-pendingAdd", null);
     return `<h3 class="ah">Friends</h3>
       <div class="ame">Your friend code <code>${esc(profile.friend_code)}</code><button class="sm" data-aact="copylink">Copy invite link</button><button class="sm" data-aact="copycode">Copy code</button></div>
-      <form class="aform" data-aform="add"><div class="addrow"><input name="who" autocomplete="off" placeholder="Friend code or username" value="${esc(pend || "")}" aria-label="Friend code or username"><button class="go">Add friend</button></div><div class="sugg" id="sugg"></div></form>
+      <form class="aform" data-aform="add"><div class="addrow"><input name="who" autocomplete="off" placeholder="Friend code or username" value="${esc(pend || "")}" aria-label="Friend code or username"><button class="go">Send request</button></div><div class="sugg" id="sugg"></div></form>
+      <p class="muted small">They choose whether to accept.</p>
+      ${asksHTML()}
       <h4>Today's ${EXN[e]} leaderboard</h4>${lbTable(lb)}
       <p class="muted small">Today and Best are Daily Culture scores in CFU. 🔥 is the current Daily streak and ♾️ the best Endless streak.</p>
       <h4>Your friends (${fl.length})</h4>${fl.length ? `<ul class="afr">${fl.map(f => `<li>${av(f)}<span>${esc(f.display_name || f.username || f.friend_code)}${f.username ? ` <small>@${esc(f.username)}</small>` : ""}</span><button class="linkbtn" data-arm="${esc(f.username || f.friend_code)}">Remove</button></li>`).join("")}</ul>` : `<p class="muted">Share your invite link or code to add your first friend.</p>`}`;
@@ -320,13 +353,24 @@
       if (g.pathmode) { location.href = "/" + g.slug[k] + "#progress"; return; }
       g.setExam(k);
     }
-    if (g.go) g.go("progress"); setTimeout(() => { const a = $("#acct"); if (a) a.scrollIntoView({ behavior: "smooth", block: "start" }); }, 50); }
+    if (g.go) g.go("progress");
+    const waiting = (asks.incoming || []).length;      // go straight to the requests if someone is waiting
+    setTimeout(() => { const a = (waiting && $("#afriends")) || $("#acct"); if (a) a.scrollIntoView({ behavior: "smooth", block: "start" }); }, waiting ? 600 : 50); }
 
   document.addEventListener("click", async e => {
     if (e.target.closest("#acctBtn")) { const b = e.target.closest("#acctBtn"); if (!user && sb) return signInModal(); return openAcct(); }
     const o = e.target.closest("[data-open-acct]"); if (o) { e.preventDefault(); return openAcct(); }
     const t = e.target.closest("#acct button, #friendsToday button"); if (!t) return;
     if (t.dataset.ax) { asel = t.dataset.ax; return paint(); }
+    if (t.dataset.reqyes || t.dataset.reqno) {
+      t.disabled = true; const yes = !!t.dataset.reqyes;
+      const { error } = await sb.rpc("dolled_friend_answer", { request: +(t.dataset.reqyes || t.dataset.reqno), accept: yes });
+      toast(error ? errText(error) : yes ? "You're friends now 🎉" : "Request declined"); leaderCache = {}; await loadAsks(); return refreshFriends();
+    }
+    if (t.dataset.reqcancel) {
+      t.disabled = true; const { error } = await sb.rpc("dolled_friend_cancel", { request: +t.dataset.reqcancel });
+      toast(error ? errText(error) : "Request cancelled"); return refreshFriends();
+    }
     if (t.dataset.arm) { if (!t.dataset.sure) { t.dataset.sure = 1; t.textContent = "Tap again to remove"; return; } await sb.rpc("remove_friend", { who: t.dataset.arm }); leaderCache = {}; return paint(); }
     if (t.dataset.pick) { const f = $("[data-aform=add] input"); f.value = t.dataset.pick; $("#sugg").innerHTML = ""; return; }
     const a = t.dataset.aact;

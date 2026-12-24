@@ -101,6 +101,7 @@ footer{text-align:center;font-size:13px;line-height:1.6;opacity:.75;padding:18px
 /* ---------- accounts ---------- */
 .acctbtn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px}
 .acctbtn.in{padding-left:6px}
+.acctbtn{position:relative}.acctbtn.new::after{content:"";position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:#e02f5b;border:2px solid #fff}
 .pav{display:inline-flex;width:28px;height:28px;border-radius:50%;overflow:hidden;flex:none;border:2px solid var(--edge);background:var(--surf)}
 .pav img,.pav svg{width:100%;height:100%;object-fit:cover;display:block}
 .pav .emo{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#211a33}
@@ -147,7 +148,8 @@ button.sm{min-height:34px;padding:0 12px;font-size:14px}
 .lbp{display:inline-flex;align-items:center;gap:8px}
 .afr{list-style:none;padding:0;margin:0}
 .afr li{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--edge);font-weight:700}
-.afr li span{flex:1}.afr small{color:var(--dim)}
+.afr li span{flex:1 1 130px;min-width:0;overflow-wrap:anywhere}.afr li .pav{flex:0 0 auto}.afr li{flex-wrap:wrap}.afr small{color:var(--dim)}
+@media (max-width:420px){.alb th,.alb td{padding-left:3px;padding-right:3px;font-size:13px}.alb .lbp{gap:4px;overflow-wrap:anywhere}}
 .linkbtn{background:none;border:0;box-shadow:none;padding:0;min-height:0;color:inherit;text-decoration:underline;font:inherit;font-weight:800;cursor:pointer}
 .small{font-size:13px}
 .apriv{margin-top:18px}
