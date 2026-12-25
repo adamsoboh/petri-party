@@ -72,13 +72,25 @@
       case "crown": return `<path d="M30 36 l4 -18 l9 10 l7 -14 l7 14 l9 -10 l4 18z" fill="#ffd166" ${S}/><circle cx="50" cy="28" r="2.5" fill="#e84a5f"/>`;
       case "flower": return `<g transform="translate(70 38)"><circle r="4" cy="-6" fill="#ff9dbb" ${S}/><circle r="4" cx="6" cy="-1" fill="#ff9dbb" ${S}/><circle r="4" cx="4" cy="6" fill="#ff9dbb" ${S}/><circle r="4" cx="-4" cy="6" fill="#ff9dbb" ${S}/><circle r="4" cx="-6" cy="-1" fill="#ff9dbb" ${S}/><circle r="3" fill="#ffd166"/></g>`;
       case "scar": return `<path d="M30 54 l10 16 M33 58 l4 -2 M36 63 l4 -2" stroke="#b8324f" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+      case "keffiyehback": return `<path d="M20 50 q-10 24 -8 44 l20 -4 l4 -34z M80 50 q10 24 8 44 l-20 -4 l-4 -34z" fill="#fff" ${S}/><path d="M17 64 l14 14 M15 76 l13 13 M26 62 l-12 16 M83 64 l-14 14 M85 76 l-13 13 M74 62 l12 16" stroke="#c8323c" stroke-width="1.4"/>`;
+      case "keffiyeh": return `<path d="M21 52 q0 -32 29 -32 q29 0 29 32 q-29 -12 -58 0z" fill="#fff" ${S}/><path d="M30 40 l10 -16 M40 40 l14 -18 M52 40 l14 -16 M64 42 l9 -11 M34 26 l12 14 M48 22 l14 18 M62 26 l10 14" stroke="#c8323c" stroke-width="1.4"/><path d="M24 39 q26 -11 52 0" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><path d="M26 34 q24 -10 48 0" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`;
+      case "mustache": return `<path d="M50 70 q-6 -5 -12 -1 q-4 3 -8 0 q2 8 11 7 q6 -1 9 -4 q3 3 9 4 q9 1 11 -7 q-4 3 -8 0 q-6 -4 -12 1z" fill="#e6e6ee" ${S}/>`;
+      case "scarfback": return `<path d="M17 62 q-2 -44 33 -44 q35 0 33 44 q0 22 8 32 h-82 q8 -10 8 -32z" fill="#2f7a72" ${S}/>`;
+      case "scarf": return `<path d="M22 56 q3 -31 28 -31 q25 0 28 31 q-10 -17 -28 -17 q-18 0 -28 17z" fill="#2f7a72" ${S}/><circle cx="50" cy="31" r="2.2" fill="#ffd166"/><circle cx="39" cy="34" r="1.6" fill="#ffd166"/><circle cx="61" cy="34" r="1.6" fill="#ffd166"/>`;
+      case "goggles": return `<path d="M22 44 q28 -10 56 0" fill="none" stroke="${INK}" stroke-width="5"/><circle cx="38" cy="41" r="8" fill="#bff3ff" ${S}/><circle cx="62" cy="41" r="8" fill="#bff3ff" ${S}/><path d="M34 39 l4 -3 M58 39 l4 -3" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`;
+      case "bigbow": return `<path d="M50 30 l-22 -14 q-6 12 0 24z M50 30 l22 -14 q6 12 0 24z" fill="#ff5c8a" ${S}/><circle cx="50" cy="30" r="6" fill="#ff5c8a" ${S}/>`;
+      case "yarnback": return `<g fill="#d9534f" ${S}><circle cx="20" cy="56" r="10"/><circle cx="18" cy="72" r="9"/><circle cx="21" cy="87" r="8"/><circle cx="80" cy="56" r="10"/><circle cx="82" cy="72" r="9"/><circle cx="79" cy="87" r="8"/></g>`;
+      case "yarn": return `<g fill="#d9534f" ${S}><circle cx="30" cy="42" r="10"/><circle cx="70" cy="42" r="10"/><circle cx="42" cy="36" r="10"/><circle cx="58" cy="36" r="10"/></g>`;
+      case "stitch": return `<path d="M62 73 l10 -5 M65 69 l2 5 M69 67 l2 5" stroke="${INK}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+      case "wingsback": return `<path d="M30 66 q-28 -30 -26 2 q-4 26 28 14z M70 66 q28 -30 26 2 q4 26 -28 14z" fill="#d9c8ff" ${S}/>`;
     }
     return "";
   }
   function chibi(o) {
     const sk = SKIN[o.skin || "l"], [hb, hf] = hair(o.hair, o.hc);
-    const behind = (o.acc || []).filter(a => a === "halo").map(acc).join("");
-    const front = (o.acc || []).filter(a => a !== "halo").map(acc).join("");
+    const isBehind = a => a === "halo" || /back$/.test(a);
+    const behind = (o.acc || []).filter(isBehind).map(acc).join("");
+    const front = (o.acc || []).filter(a => !isBehind(a)).map(acc).join("");
     return `<g style="--hc:${o.hc}">${behind}${hb}${ears(sk)}${head(sk)}${o.noblush ? "" : blush}${eyes(o.eyes || "big", o.iris || "#5ab8ff")}${mouth(o.mouth || "smile")}${hf}${front}</g>`;
   }
 
@@ -96,6 +108,19 @@
     sakura: () => `<g transform="translate(50 56)">${[0, 72, 144, 216, 288].map(a => `<ellipse rx="15" ry="22" cy="-20" fill="#ffc2d6" ${S} transform="rotate(${a})"/>`).join("")}<circle r="20" fill="#ffe0ea" ${S}/></g>${face(-6, "#e84a5f", "smile")}`,
     penguin: () => `<ellipse cx="50" cy="56" rx="32" ry="32" fill="#2f3a52" ${S}/><path d="M26 62 q0 -22 24 -22 q24 0 24 22 q0 22 -24 22 q-24 0 -24 -22z" fill="#fff"/><path d="M44 66 l6 6 l6 -6z" fill="#ffb03a" ${S}/><g transform="translate(0 -10)">${eyes("big", "#5ab8ff")}</g>`
   };
+
+  /* Hungry Jido, Petri Party and Dolled & Done */
+  Object.assign(CREATURES, {
+    dallah: () => `<path d="M30 40 q-22 -6 -24 -22 q14 4 28 14z" fill="#e0a93b" ${S}/><path d="M68 40 q24 0 20 24 q-3 12 -18 12" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M68 40 q24 0 20 24 q-3 12 -18 12" fill="none" stroke="#e0a93b" stroke-width="3" stroke-linecap="round"/><path d="M34 30 q16 -8 32 0 l-5 12 q17 20 9 40 l-4 8 h-32 l-4 -8 q-8 -20 9 -40z" fill="#f2c14e" ${S}/><path d="M36 30 q2 -14 14 -16 q12 2 14 16z" fill="#e0a93b" ${S}/><circle cx="50" cy="11" r="4" fill="#f2c14e" ${S}/>${face(-2, INK, "smile")}`,
+    falafel: () => `<circle cx="50" cy="56" r="32" fill="#b5762f" ${S}/><g fill="#6e8b2f"><circle cx="34" cy="38" r="3"/><circle cx="62" cy="34" r="2.5"/><circle cx="72" cy="56" r="3"/><circle cx="30" cy="70" r="2.5"/><circle cx="60" cy="82" r="3"/><circle cx="48" cy="44" r="2"/></g>${face(0, "#8a5a22", "open")}`,
+    olive: () => `<path d="M52 24 q2 -12 12 -14" fill="none" ${S}/><path d="M56 18 q14 -14 30 -4 q-14 14 -30 4z" fill="#5fae5f" ${S}/><ellipse cx="50" cy="58" rx="27" ry="34" fill="#8a9a3b" ${S}/><ellipse cx="37" cy="40" rx="5" ry="9" fill="#fff" opacity=".45" transform="rotate(25 37 40)"/>${face(0, INK, "cat")}`,
+    pomegranate: () => `<path d="M40 30 l-4 -18 l9 8 l5 -10 l5 10 l9 -8 l-4 18z" fill="#c8323c" ${S}/><circle cx="50" cy="60" r="32" fill="#c8323c" ${S}/><ellipse cx="34" cy="46" rx="6" ry="9" fill="#fff" opacity=".35" transform="rotate(30 34 46)"/>${face(0, INK, "grin")}`,
+    microbe: () => `<g stroke="${INK}" stroke-width="3" stroke-linecap="round"><path d="M50 22 v-12 M74 32 l9 -9 M82 56 h12 M74 80 l9 8 M50 88 v9 M26 80 l-9 8 M18 56 h-12 M26 32 l-9 -9"/></g><circle cx="50" cy="56" r="32" fill="#7be08a" ${S}/><g fill="#4fbd66"><circle cx="34" cy="40" r="4"/><circle cx="68" cy="44" r="3"/><circle cx="62" cy="78" r="5"/></g>${face(-2, INK, "grin")}`,
+    petri: () => `<circle cx="50" cy="54" r="38" fill="#e8fbff" ${S}/><circle cx="50" cy="54" r="30" fill="#ffe9a8" ${S}/><g ${S}><circle cx="34" cy="38" r="6" fill="#ff8fb4"/><circle cx="66" cy="36" r="4" fill="#7be08a"/><circle cx="70" cy="70" r="6" fill="#b69cff"/><circle cx="32" cy="72" r="4" fill="#7fd3ff"/></g>${face(-4, INK, "smile")}`,
+    flask: () => `<path d="M40 14 h20 v26 l24 40 q4 10 -8 10 h-52 q-12 0 -8 -10 l24 -40z" fill="#eefcff" ${S}/><path d="M29 62 q11 -6 21 0 q10 6 21 0 l11 19 q2 6 -5 6 h-54 q-7 0 -5 -6z" fill="#3ddc97"/><path d="M36 14 h28" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><circle cx="46" cy="30" r="3" fill="#3ddc97"/><circle cx="54" cy="22" r="2" fill="#3ddc97"/>${face(4, INK, "open")}`,
+    brain: () => `<path d="M50 24 q14 -10 24 4 q18 2 14 22 q10 16 -6 26 q-4 18 -22 10 q-10 8 -20 0 q-18 8 -22 -10 q-16 -10 -6 -26 q-4 -20 14 -22 q10 -14 24 -4z" fill="#ff9dbb" ${S}/><path d="M50 26 v16 M30 34 q10 0 8 10 M70 34 q-10 0 -8 10 M18 56 q10 -6 14 2 M82 56 q-10 -6 -14 2" fill="none" stroke="#d9628a" stroke-width="3" stroke-linecap="round"/>${face(2, INK, "smile")}`,
+    teddy: () => `<g fill="#c48a5a" ${S}><circle cx="25" cy="32" r="12"/><circle cx="75" cy="32" r="12"/><ellipse cx="50" cy="58" rx="32" ry="29"/></g><circle cx="25" cy="32" r="5" fill="#f1c9a5"/><circle cx="75" cy="32" r="5" fill="#f1c9a5"/><ellipse cx="50" cy="71" rx="14" ry="11" fill="#f1c9a5" ${S}/><g transform="translate(0 -6)">${eyes("big", "#6b3f22")}</g><ellipse cx="50" cy="67" rx="4" ry="3" fill="${INK}"/><g transform="translate(0 0)">${mouth("cat")}</g><path d="M50 90 l-14 -7 v14z M50 90 l14 -7 v14z" fill="#ff5c8a" ${S}/><circle cx="50" cy="90" r="4" fill="#ff5c8a" ${S}/>`
+  });
 
   /* ---------- the set ---------- */
   const SET = [
@@ -120,8 +145,21 @@
     ["blossom", "Blossom", "#ffe3ec", { hair: "bob", hc: "#c4475f", eyes: "happy", acc: ["flower"], mouth: "smile", skin: "l" }],
     ["slime", "Slime", "#e3f4ff"], ["onigiri", "Onigiri", "#dcfbf0"], ["ghost", "Ghost", "#efe7ff"], ["panda", "Panda", "#dcfbf0"],
     ["cat", "Cat", "#fff1d6"], ["dragon", "Dragon", "#fffbe0"], ["robot", "Robot", "#e3f4ff"], ["bunny", "Bunny", "#ffe3ec"],
-    ["sakura", "Sakura sprite", "#fff5f8"], ["penguin", "Penguin", "#d9f1ff"]
+    ["sakura", "Sakura sprite", "#fff5f8"], ["penguin", "Penguin", "#d9f1ff"],
+    ["jido", "Jido", "#f6e3c1", { hair: "none", hc: "#000", eyes: "happy", acc: ["keffiyehback", "keffiyeh", "mustache"], mouth: "", skin: "m" }],
+    ["teta", "Teta", "#ffe3d1", { hair: "none", hc: "#000", eyes: "happy", acc: ["scarfback", "scarf", "glasses"], mouth: "smile", skin: "m" }],
+    ["dallah", "Coffee pot", "#1f5c5a"], ["falafel", "Falafel", "#efe3c8"], ["olive", "Olive", "#f6eedd"], ["pomegranate", "Pomegranate", "#fff1d6"],
+    ["scientist", "Scientist", "#dcfbf0", { hair: "messy", hc: "#7a4a2b", iris: "#3ddc97", acc: ["goggles"], mouth: "grin", skin: "d" }],
+    ["microbe", "Microbe", "#efe7ff"], ["petri", "Petri dish", "#d9f1ff"], ["flask", "Flask", "#fff1d6"], ["brain", "Big brain", "#e3f4ff"],
+    ["dolly", "Dolly", "#ffe3ec", { hair: "twintails", hc: "#ffcf6b", iris: "#ff5c8a", acc: ["bigbow"], mouth: "smile" }],
+    ["ragdoll", "Rag doll", "#e3f4ff", { hair: "none", hc: "#000", iris: "#6b3f22", acc: ["yarnback", "yarn", "stitch"], mouth: "smile" }],
+    ["fairy", "Fairy", "#dcfbf0", { hair: "long", hc: "#b69cff", iris: "#3ddc97", acc: ["wingsback", "flower"], mouth: "open", skin: "d" }],
+    ["teddy", "Teddy", "#ffe3ec"]
   ];
+  /* which game each character belongs to, for pickers that group them */
+  const THEME = {};
+  [["Hungry Jido", "jido teta dallah falafel olive pomegranate"], ["Petri Party", "scientist microbe petri flask brain"], ["Dolled & Done", "dolly ragdoll fairy teddy"]]
+    .forEach(([name, ids]) => ids.split(" ").forEach(id => THEME[id] = name));
   const BY = {}; SET.forEach(s => BY[s[0]] = s);
   function svg(id) {
     const s = BY[id] || BY.ninja;
@@ -144,5 +182,5 @@
     const n = (p.display_name || p.username || "?").trim();
     return `<span class="emo letter" style="background:${esc(bg || "#ffd166")}">${esc(Array.from(n)[0].toUpperCase())}</span>`;
   }
-  window.AP_AVATARS = { list: SET.map(s => ({ id: s[0], name: s[1] })), svg, html, colors: COLORS, uploadUrl };
+  window.AP_AVATARS = { list: SET.map(s => ({ id: s[0], name: s[1], theme: THEME[s[0]] || "Anime Party" })), svg, html, colors: COLORS, uploadUrl };
 })();
